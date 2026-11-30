@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,291 +7,255 @@
 <meta name="theme-color" content="#06132c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>CYS Connect • Membership</title>
+<title>CYS Connect</title>
 
 <style>
 :root {
     --navy:#06132c;
-    --navy-2:#091b3b;
-    --navy-3:#102956;
+    --navy2:#091b3b;
+    --navy3:#102956;
     --gold:#d7b66d;
-    --gold-light:#f1d99b;
+    --goldLight:#f1d99b;
     --white:#fff;
     --text:#f9f8f4;
-    --muted:rgba(255,255,255,.67);
-    --muted-2:rgba(255,255,255,.46);
-    --glass-border:rgba(255,255,255,.125);
-    --shadow:0 20px 60px rgba(0,0,0,.25);
+    --muted:rgba(255,255,255,.66);
+    --muted2:rgba(255,255,255,.43);
+    --border:rgba(255,255,255,.12);
+    --glass:rgba(255,255,255,.055);
 }
 * { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
 body {
     min-height:100vh;
-    background:
-        radial-gradient(circle at 10% 0%,rgba(215,182,109,.13),transparent 30%),
-        radial-gradient(circle at 90% 15%,rgba(56,92,170,.22),transparent 32%),
-        linear-gradient(180deg,var(--navy),var(--navy-2) 55%,#071631);
     color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
-    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 10% 0%,rgba(215,182,109,.13),transparent 30%),
+      radial-gradient(circle at 90% 15%,rgba(56,92,170,.22),transparent 32%),
+      linear-gradient(180deg,var(--navy),var(--navy2) 55%,#071631);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
     padding-bottom:calc(35px + env(safe-area-inset-bottom));
 }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
 a { color:inherit; text-decoration:none; }
-button,input { font:inherit; }
-.container { width:min(1180px,calc(100% - 36px)); margin:0 auto; }
-
+.hidden { display:none !important; }
+.container { width:min(1180px,calc(100% - 30px)); margin:auto; }
 header {
-    position:sticky;
-    top:0;
-    z-index:50;
-    padding:calc(15px + env(safe-area-inset-top)) 18px 15px;
-    background:rgba(6,19,44,.62);
-    backdrop-filter:blur(24px) saturate(150%);
-    -webkit-backdrop-filter:blur(24px) saturate(150%);
-    border-bottom:1px solid rgba(255,255,255,.075);
+    position:sticky; top:0; z-index:30;
+    padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
+    background:rgba(6,19,44,.78);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(22px);
 }
 .header-inner {
-    max-width:1180px;
-    margin:0 auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
+    max-width:1180px; margin:auto;
+    display:flex; align-items:center; justify-content:space-between;
 }
 .brand { display:flex; align-items:center; gap:12px; }
 .brand-mark {
-    width:42px; height:42px; border-radius:14px;
-    display:grid; place-items:center;
+    width:42px; height:42px; display:grid; place-items:center;
+    border-radius:14px; font-size:20px;
     background:linear-gradient(145deg,rgba(241,217,155,.25),rgba(215,182,109,.07));
     border:1px solid rgba(241,217,155,.25);
-    font-size:20px;
 }
-.brand-text strong { display:block; font-size:15px; }
-.brand-text span {
-    display:block; color:var(--muted-2); font-size:10px;
-    margin-top:2px; letter-spacing:.4px;
-}
-.hero { padding:68px 0 22px; }
+.brand strong { font-size:15px; }
+.brand small { display:block; color:var(--muted2); font-size:10px; margin-top:3px; }
+
+.hero { padding:48px 0 20px; }
 .hero-inner {
-    padding:42px;
-    border-radius:34px;
+    padding:36px; border-radius:30px;
     background:
-        radial-gradient(circle at 82% 20%,rgba(215,182,109,.16),transparent 34%),
-        linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
-    border:1px solid rgba(255,255,255,.12);
-    box-shadow:var(--shadow);
-    backdrop-filter:blur(20px);
+      radial-gradient(circle at 82% 20%,rgba(215,182,109,.16),transparent 34%),
+      linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+    border:1px solid var(--border);
 }
 .eyebrow {
-    color:var(--gold-light);
-    text-transform:uppercase;
-    letter-spacing:2.4px;
-    font-size:10px;
-    font-weight:700;
-    margin-bottom:15px;
-}
-.hero h1 {
-    max-width:760px;
-    font-size:clamp(42px,7vw,78px);
-    line-height:.96;
-    letter-spacing:-3.5px;
-    font-weight:750;
-}
-.hero h1 span { color:var(--gold-light); }
-.hero p {
-    max-width:670px;
-    margin-top:23px;
-    color:var(--muted);
-    font-size:16px;
-    line-height:1.7;
-}
-.membership-section { margin:24px 0 50px; }
-.membership-card {
-    padding:30px;
-    border-radius:27px;
-    background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
-    border:1px solid var(--glass-border);
-    box-shadow:var(--shadow);
-}
-.section-label {
-    color:var(--gold-light);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.7px;
-    text-transform:uppercase;
-}
-.membership-card h2 {
-    margin-top:12px;
-    font-size:25px;
-    letter-spacing:-.8px;
-}
-.description {
-    margin-top:10px;
-    color:var(--muted);
-    line-height:1.65;
-    font-size:14px;
-    max-width:700px;
-}
-.status-panel {
-    margin-top:23px;
-    padding:18px;
-    border-radius:18px;
-    background:rgba(0,0,0,.13);
-    border:1px solid rgba(255,255,255,.075);
-}
-.status-heading {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:13px;
-    font-weight:750;
-}
-.status-dot {
-    width:9px; height:9px; border-radius:50%;
-    background:var(--gold);
-    box-shadow:0 0 0 4px rgba(215,182,109,.12);
-}
-.status-copy {
-    margin-top:8px;
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.6;
-}
-.actions {
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:20px;
-}
-.primary-button,.secondary-button,.small-button {
-    min-height:48px;
-    padding:0 20px;
-    border-radius:15px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    font-size:13px;
-    font-weight:700;
-    transition:transform .2s ease;
-    border:0;
-}
-.primary-button {
-    color:#211a0d;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    box-shadow:0 12px 28px rgba(215,182,109,.16);
-}
-.secondary-button,.small-button {
-    color:white;
-    background:rgba(255,255,255,.07);
-    border:1px solid var(--glass-border);
-}
-.primary-button:hover,.secondary-button:hover,.small-button:hover {
-    transform:translateY(-2px);
-}
-button:disabled { opacity:.48; cursor:not-allowed; transform:none !important; }
-.field-label {
-    display:block;
-    color:var(--muted-2);
-    font-size:11px;
-    font-weight:700;
-    margin:18px 0 8px;
-}
-.text-input {
-    width:100%;
-    min-height:48px;
-    padding:0 14px;
-    color:var(--white);
-    background:rgba(0,0,0,.18);
-    border:1px solid var(--glass-border);
-    border-radius:14px;
-    outline:none;
-    font-size:14px;
-}
-.text-input:focus { border-color:rgba(241,217,155,.65); }
-.text-input::placeholder { color:rgba(255,255,255,.35); }
-.admin-section { margin-top:22px; }
-.admin-heading {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
+    color:var(--goldLight); text-transform:uppercase;
+    letter-spacing:2px; font-size:10px; font-weight:800;
     margin-bottom:13px;
 }
-.admin-heading h3 { font-size:17px; }
-.count {
-    color:var(--gold-light);
-    background:rgba(215,182,109,.12);
-    border:1px solid rgba(215,182,109,.2);
-    border-radius:999px;
-    padding:5px 9px;
-    font-size:10px;
-    font-weight:800;
+.hero h1 { font-size:clamp(42px,7vw,72px); line-height:.98; letter-spacing:-3px; }
+.hero h1 span { color:var(--goldLight); }
+.hero p { max-width:650px; color:var(--muted); line-height:1.7; margin-top:17px; }
+
+.card {
+    padding:25px; border-radius:24px;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    border:1px solid var(--border);
+    margin:18px 0;
 }
-.list { display:grid; gap:10px; }
-.list-item {
-    padding:15px;
-    border-radius:16px;
-    background:rgba(0,0,0,.13);
-    border:1px solid rgba(255,255,255,.075);
+.card h2 { font-size:23px; letter-spacing:-.6px; }
+.card h3 { font-size:16px; }
+.description { color:var(--muted); font-size:13px; line-height:1.65; margin-top:8px; }
+.section-label {
+    color:var(--goldLight); font-size:10px; font-weight:800;
+    letter-spacing:1.7px; text-transform:uppercase; margin-bottom:9px;
 }
-.item-top {
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:12px;
+.status-panel {
+    margin-top:18px; padding:16px; border-radius:16px;
+    background:rgba(0,0,0,.15); border:1px solid rgba(255,255,255,.07);
 }
-.item-name { font-size:13px; font-weight:750; overflow-wrap:anywhere; }
-.item-meta { color:var(--muted-2); font-size:11px; margin-top:5px; overflow-wrap:anywhere; }
-.item-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.small-button { min-height:36px; padding:0 13px; border-radius:11px; font-size:11px; }
-.small-button.approve {
-    color:#211a0d;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    border:0;
+.status-heading { display:flex; align-items:center; gap:9px; font-weight:750; font-size:13px; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:var(--gold); }
+.status-copy { color:var(--muted); font-size:12px; line-height:1.6; margin-top:7px; }
+
+.primary,.secondary,.small {
+    min-height:44px; padding:0 17px; border-radius:13px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:750; border:0;
+    transition:transform .15s ease;
 }
-.empty-state {
-    padding:20px 14px;
-    text-align:center;
-    color:var(--muted-2);
-    font-size:12px;
-    line-height:1.6;
-    border:1px dashed rgba(255,255,255,.13);
-    border-radius:15px;
+.primary { color:#211a0d; background:linear-gradient(135deg,var(--goldLight),var(--gold)); }
+.secondary,.small { color:white; background:rgba(255,255,255,.07); border:1px solid var(--border); }
+.primary:hover,.secondary:hover,.small:hover { transform:translateY(-1px); }
+button:disabled { opacity:.45; cursor:not-allowed; transform:none !important; }
+.actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:17px; }
+
+.field-label { display:block; color:var(--muted2); font-size:11px; font-weight:700; margin:15px 0 7px; }
+.field {
+    width:100%; min-height:45px; padding:11px 13px;
+    color:white; background:rgba(0,0,0,.2);
+    border:1px solid var(--border); border-radius:12px; outline:none;
 }
+.field:focus { border-color:rgba(241,217,155,.65); }
+textarea.field { min-height:85px; resize:vertical; }
+.field::placeholder { color:rgba(255,255,255,.35); }
+.divider { height:1px; background:rgba(255,255,255,.09); margin:22px 0; }
 .notice {
-    display:none;
-    margin-top:15px;
-    padding:12px 14px;
-    border-radius:13px;
-    background:rgba(215,182,109,.10);
-    border:1px solid rgba(215,182,109,.20);
-    color:var(--gold-light);
-    font-size:12px;
-    line-height:1.5;
+    display:none; margin-top:14px; padding:12px 14px;
+    border-radius:12px; background:rgba(215,182,109,.1);
+    border:1px solid rgba(215,182,109,.2);
+    color:var(--goldLight); font-size:12px; line-height:1.5;
 }
 .notice.show { display:block; }
-.hidden { display:none !important; }
-.loading { color:var(--muted-2); font-size:13px; padding:12px 0; }
-.divider { height:1px; background:rgba(255,255,255,.08); margin:24px 0; }
-
-@media (max-width:800px) {
-    .hero { padding-top:38px; }
-    .hero-inner { padding:29px 24px; border-radius:27px; }
-    .hero h1 { letter-spacing:-2.4px; }
+.empty {
+    padding:20px; text-align:center; color:var(--muted2);
+    font-size:12px; line-height:1.6;
+    border:1px dashed var(--border); border-radius:14px;
 }
-@media (max-width:540px) {
-    .container { width:min(100% - 24px,1180px); }
+.list { display:grid; gap:9px; }
+.list-item {
+    padding:14px; border-radius:14px;
+    background:rgba(0,0,0,.13); border:1px solid rgba(255,255,255,.075);
+}
+.item-name { font-size:13px; font-weight:750; overflow-wrap:anywhere; }
+.item-meta { font-size:11px; color:var(--muted2); margin-top:5px; overflow-wrap:anywhere; }
+.item-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; }
+.small { min-height:34px; padding:0 12px; font-size:11px; border-radius:10px; }
+.small.gold { color:#211a0d; background:var(--goldLight); border:0; }
+
+.messaging-grid {
+    display:grid; grid-template-columns:310px minmax(0,1fr);
+    gap:14px; min-height:620px;
+}
+.chat-sidebar,.chat-main {
+    min-width:0; border:1px solid var(--border);
+    border-radius:20px; background:rgba(0,0,0,.13);
+    overflow:hidden;
+}
+.sidebar-top { padding:18px; border-bottom:1px solid var(--border); }
+.sidebar-top h3 { font-size:17px; }
+.sidebar-top p { color:var(--muted2); font-size:11px; margin-top:5px; }
+.chat-list { padding:9px; display:grid; gap:6px; }
+.chat-row {
+    display:flex; align-items:center; gap:11px;
+    padding:12px; border-radius:13px; cursor:pointer;
+    border:1px solid transparent;
+}
+.chat-row:hover,.chat-row.active {
+    background:rgba(255,255,255,.075); border-color:var(--border);
+}
+.avatar {
+    flex:0 0 39px; width:39px; height:39px;
+    display:grid; place-items:center; border-radius:14px;
+    color:var(--goldLight); background:rgba(215,182,109,.13);
+    font-weight:800; font-size:14px;
+}
+.chat-row-copy { min-width:0; flex:1; }
+.chat-row-title { font-size:12px; font-weight:750; }
+.chat-row-preview {
+    font-size:10px; color:var(--muted2); margin-top:4px;
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.unread-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--goldLight); flex:0 0 auto;
+}
+.chat-main { display:flex; flex-direction:column; min-height:620px; }
+.chat-top {
+    padding:16px 18px; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.chat-top-title { font-size:14px; font-weight:800; }
+.chat-top-subtitle { font-size:10px; color:var(--muted2); margin-top:4px; }
+.chat-top-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.chat-top-actions button { min-height:32px; padding:0 10px; font-size:10px; }
+.messages {
+    flex:1; min-height:360px; max-height:520px; overflow-y:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+}
+.message { max-width:min(78%,520px); align-self:flex-start; }
+.message.mine { align-self:flex-end; }
+.message-author { color:var(--goldLight); font-size:10px; margin:0 0 5px 4px; }
+.message-bubble {
+    padding:11px 13px; border-radius:15px 15px 15px 4px;
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.07);
+    font-size:13px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap;
+}
+.message.mine .message-bubble {
+    color:#211a0d; background:linear-gradient(135deg,var(--goldLight),var(--gold));
+    border:0; border-radius:15px 15px 4px 15px;
+}
+.message-time { font-size:9px; color:var(--muted2); margin:4px 4px 0; }
+.message-tools { display:flex; gap:8px; margin:5px 4px 0; }
+.message-tools button {
+    color:var(--muted2); background:none; border:0; font-size:10px;
+    text-decoration:underline;
+}
+.composer {
+    padding:13px; border-top:1px solid var(--border);
+    display:flex; align-items:flex-end; gap:9px;
+}
+.composer textarea {
+    flex:1; min-height:44px; max-height:120px; resize:vertical;
+    color:white; background:rgba(0,0,0,.2);
+    border:1px solid var(--border); border-radius:13px;
+    padding:12px; outline:none; font-size:13px;
+}
+.composer textarea:focus { border-color:rgba(241,217,155,.65); }
+.composer button { min-height:44px; }
+.member-choice {
+    display:flex; align-items:center; gap:10px;
+    padding:11px; border-radius:12px; background:rgba(0,0,0,.13);
+    border:1px solid rgba(255,255,255,.07); margin-top:7px;
+}
+.member-choice input { accent-color:var(--gold); width:17px; height:17px; }
+.member-choice span { font-size:12px; }
+.badge {
+    display:inline-block; padding:4px 8px; border-radius:999px;
+    background:rgba(215,182,109,.12); color:var(--goldLight);
+    font-size:9px; font-weight:800;
+}
+.admin-report { margin-top:9px; padding:10px; border-radius:10px; background:rgba(0,0,0,.2); font-size:11px; line-height:1.5; }
+
+@media(max-width:800px) {
+    .messaging-grid { grid-template-columns:1fr; min-height:0; }
+    .chat-sidebar { max-height:300px; overflow-y:auto; }
+    .chat-main { min-height:570px; }
+    .messages { min-height:330px; }
+}
+@media(max-width:540px) {
+    .container { width:calc(100% - 22px); }
     header { padding-left:12px; padding-right:12px; }
-    .brand-text span { display:none; }
-    .hero { padding-top:25px; }
-    .hero-inner { padding:27px 21px; }
-    .hero h1 { font-size:46px; letter-spacing:-2.8px; }
-    .hero p { font-size:14px; }
-    .membership-card { padding:22px; }
+    .hero { padding-top:28px; }
+    .hero-inner { padding:25px 21px; border-radius:24px; }
+    .hero h1 { letter-spacing:-2px; }
+    .card { padding:19px; }
     .actions { flex-direction:column; }
-    .primary-button,.secondary-button { width:100%; }
-    .item-top { flex-direction:column; }
+    .actions button,.actions a { width:100%; }
+    .chat-top { align-items:flex-start; }
+    .chat-top-actions { justify-content:flex-end; }
+    .message { max-width:88%; }
+    .composer { padding:9px; }
 }
 </style>
 </head>
@@ -300,132 +265,161 @@ button:disabled { opacity:.48; cursor:not-allowed; transform:none !important; }
     <div class="header-inner">
         <a href="index.html" class="brand">
             <div class="brand-mark">✝</div>
-            <div class="brand-text">
+            <div>
                 <strong>Catholic Youth Society</strong>
-                <span>Faith • Community • Friendship</span>
+                <small>Faith • Community • Friendship</small>
             </div>
         </a>
-        <a class="secondary-button" href="profile.html">My Profile</a>
+        <a class="secondary" href="profile.html">My Profile</a>
     </div>
 </header>
 
 <main class="container">
-    <section class="hero">
-        <div class="hero-inner">
-            <div class="eyebrow">CYS Member Community</div>
-            <h1>CYS <span>Connect.</span></h1>
-            <p>
-                A private space for approved Catholic Youth Society members.
-                Request access or use an invitation from a CYS administrator
-                to become a member.
-            </p>
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">Catholic Youth Society</div>
+        <h1>CYS <span>Connect.</span></h1>
+        <p>A place for approved CYS members to grow in faith and friendship.</p>
+    </div>
+</section>
+
+<!-- MEMBERSHIP ACCESS -->
+<section class="card" id="membershipCard">
+    <div class="section-label">Membership access</div>
+    <h2 id="panelTitle">Checking your membership…</h2>
+    <p class="description" id="panelDescription">Please wait while we check your account.</p>
+    <div class="status-panel">
+        <div class="status-heading"><span class="status-dot"></span><span id="statusTitle">Checking account</span></div>
+        <p class="status-copy" id="statusCopy">Your membership status will appear here.</p>
+    </div>
+    <div id="signedOutActions" class="actions hidden">
+        <a class="primary" href="profile.html">Sign in to your CYS account</a>
+    </div>
+    <div id="requestActions" class="actions hidden">
+        <button class="primary" id="requestButton">Request to Join</button>
+    </div>
+    <div id="pendingActions" class="actions hidden"><span class="badge">REQUEST PENDING</span></div>
+    <div id="inviteActions" class="actions hidden"><button class="primary" id="acceptInviteButton">Accept Invitation</button></div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+</section>
+
+<!-- MESSAGING -->
+<section id="messagingSection" class="card hidden">
+    <div class="section-label">Member messaging</div>
+    <h2>Your conversations</h2>
+    <p class="description">Message another approved member or create a group conversation.</p>
+
+    <div class="actions">
+        <button class="primary" id="newGroupButton">＋ Create a Group</button>
+    </div>
+
+    <div id="groupCreator" class="hidden">
+        <div class="divider"></div>
+        <h3>Create a group conversation</h3>
+        <label class="field-label" for="groupName">Group name</label>
+        <input class="field" id="groupName" maxlength="50" placeholder="e.g. CYS Bible Study">
+        <p class="description">Choose between 2 and 7 other approved members. You will also be included.</p>
+        <div id="groupMemberChoices" style="margin-top:12px;"></div>
+        <div class="actions">
+            <button class="primary" id="createGroupButton">Create Group</button>
+            <button class="secondary" id="cancelGroupButton">Cancel</button>
         </div>
-    </section>
+    </div>
 
-    <section class="membership-section">
-        <div class="membership-card">
-            <div class="section-label">Membership access</div>
-            <h2 id="panelTitle">Checking your membership</h2>
-            <p class="description" id="panelDescription">
-                Please wait while we securely check your CYS Connect access.
-            </p>
+    <div class="divider"></div>
 
-            <div class="status-panel">
-                <div class="status-heading">
-                    <span class="status-dot"></span>
-                    <span id="statusTitle">Checking account…</span>
-                </div>
-                <p class="status-copy" id="statusCopy">
-                    Your membership status will appear here.
-                </p>
+    <div class="messaging-grid">
+        <aside class="chat-sidebar">
+            <div class="sidebar-top">
+                <h3>Messages</h3>
+                <p>Your direct and group conversations</p>
+            </div>
+            <div id="chatList" class="chat-list">
+                <div class="empty">Loading conversations…</div>
+            </div>
+        </aside>
+
+        <section class="chat-main">
+            <div id="chatPlaceholder" class="empty" style="margin:auto;max-width:300px;">
+                <div style="font-size:30px;margin-bottom:10px;">✉</div>
+                <strong>Select a conversation</strong>
+                <p style="margin-top:7px;">Choose a conversation or start a new message from the member directory.</p>
             </div>
 
-            <div id="signedOutActions" class="actions hidden">
-                <a class="primary-button" href="profile.html">Go to CYS Profile to Sign In</a>
-            </div>
-
-            <div id="memberActions" class="actions hidden">
-                <div class="status-copy">Your CYS Connect membership is active.</div>
-            </div>
-
-            <div id="requestActions" class="actions hidden">
-                <button class="primary-button" id="requestButton" type="button">Request to Join</button>
-            </div>
-
-            <div id="pendingActions" class="actions hidden">
-                <button class="secondary-button" type="button" disabled>Request Pending</button>
-            </div>
-
-            <div id="rejectedActions" class="actions hidden">
-                <button class="secondary-button" type="button" disabled>Request Not Approved</button>
-            </div>
-
-            <div id="inviteActions" class="actions hidden">
-                <button class="primary-button" id="acceptInviteButton" type="button">Accept Invitation</button>
-            </div>
-
-            <div id="notice" class="notice" role="status" aria-live="polite"></div>
-
-            <div id="adminPanel" class="admin-section hidden">
-                <div class="divider"></div>
-                <div class="section-label">Administrator tools</div>
-                <h2 style="margin-top:10px;">Membership management</h2>
-                <p class="description">
-                    Review requests and create invitations. Only CYS administrators
-                    can approve membership or issue invitations.
-                </p>
-
-                <div class="admin-section">
-                    <div class="admin-heading">
-                        <h3>Invite a member</h3>
+            <div id="activeChat" class="hidden" style="display:flex;flex:1;min-height:0;flex-direction:column;">
+                <div class="chat-top">
+                    <div style="min-width:0;">
+                        <div class="chat-top-title" id="activeChatTitle">Conversation</div>
+                        <div class="chat-top-subtitle" id="activeChatSubtitle"></div>
                     </div>
-                    <label class="field-label" for="inviteEmail">CYS account email address</label>
-                    <input class="text-input" id="inviteEmail" type="email"
-                        placeholder="member@example.com" autocomplete="email">
-                    <div class="actions">
-                        <button class="primary-button" id="createInviteButton" type="button">Create Invitation Link</button>
-                    </div>
-                    <div id="inviteLinkArea" class="hidden">
-                        <label class="field-label" for="inviteLink">Share this private invitation link</label>
-                        <input class="text-input" id="inviteLink" type="text" readonly>
-                        <div class="actions">
-                            <button class="secondary-button" id="copyInviteButton" type="button">Copy Invitation Link</button>
-                        </div>
+                    <div class="chat-top-actions">
+                        <button class="secondary small" id="blockButton">Block</button>
                     </div>
                 </div>
-
-                <div class="divider"></div>
-                <div class="admin-heading">
-                    <h3>Pending join requests</h3>
-                    <span class="count" id="requestCount">0 REQUESTS</span>
+                <div class="messages" id="messages">
+                    <div class="empty">Loading messages…</div>
                 </div>
-                <div class="list" id="requestList">
-                    <div class="loading">Loading requests…</div>
-                </div>
-
-                <div class="divider"></div>
-                <div class="admin-heading">
-                    <h3>Recent invitations</h3>
-                </div>
-                <div class="list" id="invitationList">
-                    <div class="loading">Loading invitations…</div>
-                </div>
+                <form class="composer" id="messageForm">
+                    <textarea id="messageInput" maxlength="2000" rows="1" placeholder="Write a message…" required></textarea>
+                    <button class="primary" id="sendButton" type="submit">Send</button>
+                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
+</section>
+
+<!-- MEMBER DIRECTORY -->
+<section id="directorySection" class="card hidden">
+    <div class="section-label">CYS community</div>
+    <h2>Member directory</h2>
+    <p class="description">Find another approved CYS member to start a direct conversation.</p>
+    <input id="memberSearch" class="field" style="margin-top:15px;" placeholder="Search members by name…">
+    <div id="memberDirectory" class="list" style="margin-top:13px;">
+        <div class="empty">Loading members…</div>
+    </div>
+</section>
+
+<!-- ADMIN REPORT REVIEW -->
+<section id="adminReports" class="card hidden">
+    <div class="section-label">Safety and moderation</div>
+    <h2>Message reports</h2>
+    <p class="description">Reports submitted by CYS members appear here for administrator review.</p>
+    <div id="reportList" class="list" style="margin-top:14px;">
+        <div class="empty">Loading reports…</div>
+    </div>
+</section>
+
+<!-- ADMIN MEMBERSHIP TOOLS -->
+<section id="adminPanel" class="card hidden">
+    <div class="section-label">Administrator tools</div>
+    <h2>Membership management</h2>
+    <label class="field-label" for="inviteEmail">Invite a member by email</label>
+    <input class="field" id="inviteEmail" type="email" placeholder="member@example.com">
+    <div class="actions">
+        <button class="primary" id="createInviteButton">Create Invitation Link</button>
+    </div>
+    <div id="inviteLinkArea" class="hidden">
+        <label class="field-label" for="inviteLink">Invitation link</label>
+        <input class="field" id="inviteLink" readonly>
+        <div class="actions"><button class="secondary" id="copyInviteButton">Copy Link</button></div>
+    </div>
+    <div class="divider"></div>
+    <h3>Pending join requests</h3>
+    <div id="requestList" class="list" style="margin-top:12px;"></div>
+    <div class="divider"></div>
+    <h3>Recent invitations</h3>
+    <div id="invitationList" class="list" style="margin-top:12px;"></div>
+</section>
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
 import {
     getFirestore, doc, getDoc, setDoc, addDoc, collection, query,
-    where, onSnapshot, serverTimestamp, writeBatch, runTransaction, limit
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
-import {
-    getAuth, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+    where, orderBy, onSnapshot, serverTimestamp, writeBatch,
+    runTransaction, limit, updateDoc
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDEK03cCOFNwDNPasvBHRK70h2Jxv_R12Y",
@@ -436,517 +430,658 @@ const firebaseConfig = {
     appId: "1:72928387427:web:e3662e1a2911293b40b356"
 };
 
-// This is the same Firebase project and authentication system as profile.html.
+const ADMIN_UID = "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-
-const ADMIN_UID = "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
-
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
-let activeInviteId = new URLSearchParams(window.location.search).get("invite");
-let unsubscribeRequests = null;
-let unsubscribeInvites = null;
+let activeInviteId = new URLSearchParams(location.search).get("invite");
+let memberProfiles = {};
+let chats = [];
+let activeChatId = null;
+let stopChats = null;
+let stopDirectory = null;
+let stopMessages = null;
+let stopReports = null;
+let stopRequests = null;
+let stopInvites = null;
+let readListeners = {};
+let readTimes = {};
+let blockedUsers = new Set();
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[c]);
 }
-
-function showNotice(message) {
+function notice(message) {
     $("notice").textContent = message;
     $("notice").classList.add("show");
 }
-
 function clearNotice() {
     $("notice").textContent = "";
     $("notice").classList.remove("show");
 }
-
-function hideAllActions() {
-    [
-        "signedOutActions",
-        "memberActions",
-        "requestActions",
-        "pendingActions",
-        "rejectedActions",
-        "inviteActions"
-    ].forEach(id => $(id).classList.add("hidden"));
-}
-
-function setPanel(title, description, status, detail) {
+function setPanel(title,description,status,detail) {
     $("panelTitle").textContent = title;
     $("panelDescription").textContent = description;
     $("statusTitle").textContent = status;
     $("statusCopy").textContent = detail;
 }
-
-function friendlyError(error) {
+function fail(error) {
     console.error(error);
-
     if (error?.code === "permission-denied") {
-        return "Firebase blocked this action. Check that the CYS Connect Firestore rules have been published.";
+        return "Firebase denied this action. Check that the updated Firestore rules have been published.";
     }
-
-    if (error?.code === "auth/network-request-failed") {
-        return "Network connection problem. Please try again.";
+    if (error?.code === "failed-precondition") {
+        return "Firestore needs an index for this query. Check the error in your browser console.";
     }
-
     return error?.message || "Something went wrong. Please try again.";
 }
-
-function stopAdminListeners() {
-    if (unsubscribeRequests) unsubscribeRequests();
-    if (unsubscribeInvites) unsubscribeInvites();
-
-    unsubscribeRequests = null;
-    unsubscribeInvites = null;
+function isAdmin() {
+    return currentUser?.uid === ADMIN_UID;
+}
+function approved() {
+    return !!currentUser;
+}
+function initials(name) {
+    return String(name || "?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+}
+function dateLabel(timestamp) {
+    if (!timestamp?.toDate) return "";
+    return timestamp.toDate().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+}
+function stopListener(name) {
+    if (name === "chats" && stopChats) stopChats();
+    if (name === "directory" && stopDirectory) stopDirectory();
+    if (name === "messages" && stopMessages) stopMessages();
+    if (name === "reports" && stopReports) stopReports();
+    if (name === "requests" && stopRequests) stopRequests();
+    if (name === "invites" && stopInvites) stopInvites();
+}
+function stopAllListeners() {
+    ["chats","directory","messages","reports","requests","invites"].forEach(stopListener);
+    Object.values(readListeners).forEach(fn=>fn());
+    readListeners = {};
 }
 
 async function refreshMembership(user) {
     clearNotice();
-    hideAllActions();
-    $("adminPanel").classList.add("hidden");
 
     if (!user) {
-        setPanel(
-            "Sign in to continue",
-            "CYS Connect membership is linked to your existing CYS account.",
-            "Not signed in",
-            "Sign in on your CYS Profile page. Then return here; your account session will carry over."
-        );
-
+        setPanel("Sign in to continue","CYS Connect uses your existing CYS account.","Not signed in","Sign in on your CYS Profile page, then return here.");
         $("signedOutActions").classList.remove("hidden");
+        $("messagingSection").classList.add("hidden");
+        $("directorySection").classList.add("hidden");
+        $("adminPanel").classList.add("hidden");
+        $("adminReports").classList.add("hidden");
         return;
     }
 
-    const isAdmin = user.uid === ADMIN_UID;
+    try {
+        const memberSnap = await getDoc(doc(db,"cysMembers",user.uid));
+        const memberApproved = memberSnap.exists() && memberSnap.data().status === "approved";
+        if (!memberApproved && !isAdmin()) {
+            setPanel("Membership required","Only approved CYS members can use messaging.","Not approved","Your account does not currently have approved CYS Connect membership.");
+            $("messagingSection").classList.add("hidden");
+            $("directorySection").classList.add("hidden");
+            $("requestActions").classList.remove("hidden");
+            return;
+        }
 
-    if (isAdmin) {
-        $("adminPanel").classList.remove("hidden");
-        startAdminListeners();
+        setPanel("Welcome to CYS Connect","Your account is approved for CYS messaging.","Membership approved","You can now message approved CYS members.");
+        $("messagingSection").classList.remove("hidden");
+        $("directorySection").classList.remove("hidden");
+
+        await syncChatProfile(user);
+        startDirectory();
+        startChats();
+        startBlockedList();
+
+        if (isAdmin()) {
+            $("adminPanel").classList.remove("hidden");
+            $("adminReports").classList.remove("hidden");
+            startAdminTools();
+            startReports();
+        }
+    } catch(error) {
+        setPanel("Unable to check membership","We couldn't verify your membership.","Check unsuccessful",fail(error));
+    }
+}
+
+// Publish only a display name to the private CYS member directory.
+async function syncChatProfile(user) {
+    const userSnap = await getDoc(doc(db,"users",user.uid));
+    const savedName = userSnap.exists() ? userSnap.data().displayName : "";
+    const displayName = String(savedName || user.displayName || user.email?.split("@")[0] || "CYS Member").trim().slice(0,60);
+    await setDoc(doc(db,"cysChatProfiles",user.uid), {
+        uid:user.uid,
+        displayName,
+        updatedAt:serverTimestamp()
+    },{merge:true});
+    memberProfiles[user.uid] = {uid:user.uid,displayName};
+}
+
+function startDirectory() {
+    stopListener("directory");
+    stopDirectory = onSnapshot(collection(db,"cysChatProfiles"),snapshot=>{
+        memberProfiles = {};
+        snapshot.forEach(d=>memberProfiles[d.id]=d.data());
+        renderDirectory();
+        renderGroupChoices();
+        renderChats();
+        if (activeChatId) updateChatHeader();
+    },error=>notice(fail(error)));
+}
+
+function renderDirectory() {
+    const search = $("memberSearch").value.trim().toLowerCase();
+    const people = Object.values(memberProfiles)
+        .filter(p=>p.uid !== currentUser.uid)
+        .filter(p=>(p.displayName || "").toLowerCase().includes(search))
+        .sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||""));
+
+    if (!people.length) {
+        $("memberDirectory").innerHTML = '<div class="empty">No other members found.</div>';
+        return;
     }
 
+    $("memberDirectory").innerHTML = people.map(p=>`
+        <div class="list-item">
+            <div style="display:flex;align-items:center;gap:11px;">
+                <div class="avatar">${esc(initials(p.displayName))}</div>
+                <div style="flex:1;min-width:0;">
+                    <div class="item-name">${esc(p.displayName || "CYS Member")}</div>
+                    <div class="item-meta">Approved CYS member</div>
+                </div>
+                <button class="small gold" data-message-user="${esc(p.uid)}">Message</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+$("memberSearch").addEventListener("input",renderDirectory);
+$("memberDirectory").addEventListener("click",async event=>{
+    const uid = event.target.dataset.messageUser;
+    if (uid) await openDirectMessage(uid);
+});
+
+async function openDirectMessage(otherUid) {
+    if (!currentUser || otherUid === currentUser.uid) return;
+    if (blockedUsers.has(otherUid)) {
+        notice("You have blocked this member. Unblock them before starting a conversation.");
+        return;
+    }
     try {
-        const memberSnap = await getDoc(doc(db, "cysMembers", user.uid));
-
-        if (memberSnap.exists() && memberSnap.data().status === "approved") {
-            setPanel(
-                "You're a CYS Connect member",
-                "Your membership has been approved. Your CYS Connect access is active.",
-                "Membership approved",
-                "This account is authorized to access CYS Connect."
-            );
-
-            $("memberActions").classList.remove("hidden");
-            return;
+        const memberSnap = await getDoc(doc(db,"cysMembers",otherUid));
+        if (!memberSnap.exists() || memberSnap.data().status !== "approved") {
+            throw new Error("That account is not an approved CYS member.");
         }
-
-        if (isAdmin) {
-            setPanel(
-                "Administrator access",
-                "Your account is configured as the initial CYS Connect administrator.",
-                "Administrator",
-                "You can approve requests and create invitations."
-            );
-
-            $("memberActions").classList.remove("hidden");
-            return;
+        const ids = [currentUser.uid,otherUid].sort();
+        const chatId = "dm_" + ids.join("_");
+        const chatRef = doc(db,"cysChats",chatId);
+        const existing = await getDoc(chatRef);
+        if (!existing.exists()) {
+            await setDoc(chatRef,{
+                type:"direct",
+                memberIds:ids,
+                createdBy:currentUser.uid,
+                createdAt:serverTimestamp(),
+                groupName:"",
+                lastMessage:"",
+                lastMessageBy:"",
+                lastMessageAt:serverTimestamp()
+            });
         }
+        await selectChat(chatId);
+    } catch(error) {
+        notice(fail(error));
+    }
+}
 
-        const requestSnap = await getDoc(doc(db, "membershipRequests", user.uid));
+function startChats() {
+    stopListener("chats");
+    const q = query(collection(db,"cysChats"),where("memberIds","array-contains",currentUser.uid));
+    stopChats = onSnapshot(q,snapshot=>{
+        chats = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+        chats.sort((a,b)=>(b.lastMessageAt?.toMillis?.()||0)-(a.lastMessageAt?.toMillis?.()||0));
+        renderChats();
+        updateReadListeners();
+    },error=>notice(fail(error)));
+}
 
-        if (requestSnap.exists()) {
-            const state = requestSnap.data().status;
+function chatTitle(chat) {
+    if (chat.type === "group") return chat.groupName || "Group conversation";
+    const other = (chat.memberIds || []).find(uid=>uid !== currentUser.uid);
+    return memberProfiles[other]?.displayName || "CYS Member";
+}
+function renderChats() {
+    if (!chats.length) {
+        $("chatList").innerHTML = '<div class="empty">No conversations yet. Choose a member below to start one.</div>';
+        return;
+    }
+    $("chatList").innerHTML = chats.map(chat=>{
+        const unread = isUnread(chat);
+        const preview = chat.lastMessage || (chat.type==="group"?"Group created":"Start your conversation");
+        return `
+          <div class="chat-row ${activeChatId===chat.id?"active":""}" data-open-chat="${esc(chat.id)}">
+            <div class="avatar">${esc(initials(chatTitle(chat)))}</div>
+            <div class="chat-row-copy">
+                <div class="chat-row-title">${esc(chatTitle(chat))}</div>
+                <div class="chat-row-preview">${esc(preview)}</div>
+            </div>
+            ${unread?'<span class="unread-dot" title="Unread messages"></span>':""}
+          </div>
+        `;
+    }).join("");
+}
+function isUnread(chat) {
+    if (!chat.lastMessageAt || chat.lastMessageBy === currentUser.uid) return false;
+    const read = readTimes[chat.id];
+    if (!read) return true;
+    return chat.lastMessageAt.toMillis() > read;
+}
+$("chatList").addEventListener("click",event=>{
+    const row = event.target.closest("[data-open-chat]");
+    if (row) selectChat(row.dataset.openChat);
+});
 
-            if (state === "pending") {
-                setPanel(
-                    "Request received",
-                    "Your request has been submitted to the CYS administrators.",
-                    "Awaiting admin approval",
-                    "You'll be able to access CYS Connect once an administrator approves your request."
-                );
+async function selectChat(chatId) {
+    const chat = chats.find(c=>c.id===chatId);
+    if (!chat) return;
+    activeChatId = chatId;
+    $("chatPlaceholder").classList.add("hidden");
+    $("activeChat").classList.remove("hidden");
+    updateChatHeader();
+    renderChats();
 
-                $("pendingActions").classList.remove("hidden");
-                return;
+    stopListener("messages");
+    const messagesQuery = query(
+        collection(db,"cysChats",chatId,"messages"),
+        orderBy("createdAt","asc"),
+        limit(100)
+    );
+    stopMessages = onSnapshot(messagesQuery,snapshot=>{
+        const items = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+        renderMessages(items);
+        markRead(chatId);
+    },error=>{
+        $("messages").innerHTML = `<div class="empty">${esc(fail(error))}</div>`;
+    });
+}
+function updateChatHeader() {
+    const chat = chats.find(c=>c.id===activeChatId);
+    if (!chat) return;
+    $("activeChatTitle").textContent = chatTitle(chat);
+    if (chat.type === "group") {
+        const names = (chat.memberIds||[]).map(uid=>memberProfiles[uid]?.displayName||"Member");
+        $("activeChatSubtitle").textContent = `${names.length} members • Group conversation`;
+        $("blockButton").classList.add("hidden");
+    } else {
+        $("activeChatSubtitle").textContent = "Direct conversation";
+        $("blockButton").classList.remove("hidden");
+    }
+}
+function renderMessages(items) {
+    if (!items.length) {
+        $("messages").innerHTML = '<div class="empty">This conversation is ready. Send the first message!</div>';
+        return;
+    }
+    $("messages").innerHTML = items.map(message=>{
+        const mine = message.senderId === currentUser.uid;
+        return `
+          <div class="message ${mine?"mine":""}">
+            ${mine?"":`<div class="message-author">${esc(message.senderName||"CYS Member")}</div>`}
+            <div class="message-bubble">${esc(message.text)}</div>
+            <div class="message-time">${esc(dateLabel(message.createdAt))}</div>
+            ${mine?"":`<div class="message-tools"><button data-report-message="${esc(message.id)}" data-report-user="${esc(message.senderId)}">Report message</button></div>`}
+          </div>
+        `;
+    }).join("");
+    $("messages").scrollTop = $("messages").scrollHeight;
+}
+async function markRead(chatId) {
+    try {
+        await setDoc(doc(db,"cysChats",chatId,"reads",currentUser.uid),{
+            uid:currentUser.uid,
+            lastReadAt:serverTimestamp()
+        },{merge:true});
+    } catch(error) { console.warn("Could not update read status:",error); }
+}
+
+function updateReadListeners() {
+    chats.forEach(chat=>{
+        if (readListeners[chat.id]) return;
+        readListeners[chat.id] = onSnapshot(
+            doc(db,"cysChats",chat.id,"reads",currentUser.uid),
+            snapshot=>{
+                readTimes[chat.id] = snapshot.exists()
+                    ? snapshot.data().lastReadAt?.toMillis?.() || 0
+                    : 0;
+                renderChats();
             }
+        );
+    });
+    Object.keys(readListeners).forEach(id=>{
+        if (!chats.some(c=>c.id===id)) {
+            readListeners[id]();
+            delete readListeners[id];
+            delete readTimes[id];
+        }
+    });
+}
 
-            if (state === "rejected" || state === "approved") {
-                setPanel(
-                    "Request not approved",
-                    "Your membership request was not approved.",
-                    "Not approved",
-                    "Please contact a CYS administrator if you believe this was a mistake."
-                );
+$("messageForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const text = $("messageInput").value.trim();
+    const chat = chats.find(c=>c.id===activeChatId);
+    if (!text || !chat) return;
 
-                $("rejectedActions").classList.remove("hidden");
-                return;
+    const button = $("sendButton");
+    button.disabled = true;
+    try {
+        const batch = writeBatch(db);
+        const messageRef = doc(collection(db,"cysChats",chat.id,"messages"));
+        const profile = memberProfiles[currentUser.uid] || {};
+        batch.set(messageRef,{
+            senderId:currentUser.uid,
+            senderName:profile.displayName || currentUser.displayName || "CYS Member",
+            text,
+            createdAt:serverTimestamp()
+        });
+        batch.update(doc(db,"cysChats",chat.id),{
+            lastMessage:text.slice(0,160),
+            lastMessageBy:currentUser.uid,
+            lastMessageAt:serverTimestamp()
+        });
+        await batch.commit();
+        $("messageInput").value = "";
+    } catch(error) {
+        notice(fail(error));
+    } finally {
+        button.disabled = false;
+        $("messageInput").focus();
+    }
+});
+
+$("newGroupButton").addEventListener("click",()=>{
+    $("groupCreator").classList.toggle("hidden");
+    renderGroupChoices();
+});
+$("cancelGroupButton").addEventListener("click",()=>$("groupCreator").classList.add("hidden"));
+
+function renderGroupChoices() {
+    const people = Object.values(memberProfiles)
+        .filter(p=>p.uid!==currentUser?.uid)
+        .sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||""));
+    if (!people.length) {
+        $("groupMemberChoices").innerHTML = '<div class="empty">No other member profiles are available yet.</div>';
+        return;
+    }
+    $("groupMemberChoices").innerHTML = people.map(p=>`
+        <label class="member-choice">
+            <input type="checkbox" value="${esc(p.uid)}" class="group-member-check">
+            <span>${esc(p.displayName||"CYS Member")}</span>
+        </label>
+    `).join("");
+}
+
+$("createGroupButton").addEventListener("click",async()=>{
+    const name = $("groupName").value.trim();
+    const selected = [...document.querySelectorAll(".group-member-check:checked")].map(el=>el.value);
+    if (!name) return notice("Enter a name for your group.");
+    if (selected.length < 2) return notice("Choose at least two other members for a group.");
+    if (selected.length > 7) return notice("Groups can have up to 8 members, including you.");
+    const ids = [...new Set([currentUser.uid,...selected])].sort();
+    const button = $("createGroupButton");
+    button.disabled = true;
+    try {
+        for (const uid of selected) {
+            const member = await getDoc(doc(db,"cysMembers",uid));
+            if (!member.exists() || member.data().status!=="approved") {
+                throw new Error("One of the selected accounts is not an approved CYS member.");
             }
         }
+        const chatRef = await addDoc(collection(db,"cysChats"),{
+            type:"group",
+            groupName:name,
+            memberIds:ids,
+            createdBy:currentUser.uid,
+            createdAt:serverTimestamp(),
+            lastMessage:"",
+            lastMessageBy:"",
+            lastMessageAt:serverTimestamp()
+        });
+        $("groupName").value = "";
+        $("groupCreator").classList.add("hidden");
+        setTimeout(()=>selectChat(chatRef.id),500);
+    } catch(error) {
+        notice(fail(error));
+    } finally {
+        button.disabled = false;
+    }
+});
 
-        if (activeInviteId) {
-            const inviteSnap = await getDoc(doc(db, "cysInvites", activeInviteId));
+// Block a direct-message partner. Blocking also prevents new direct messages.
+$("blockButton").addEventListener("click",async()=>{
+    const chat = chats.find(c=>c.id===activeChatId);
+    if (!chat || chat.type!=="direct") return;
+    const otherUid = chat.memberIds.find(uid=>uid!==currentUser.uid);
+    const otherName = memberProfiles[otherUid]?.displayName || "this member";
+    if (!confirm(`Block ${otherName}? You will no longer be able to send direct messages to each other.`)) return;
+    try {
+        await setDoc(doc(db,"cysBlocks",currentUser.uid,"blocked",otherUid),{
+            uid:otherUid,
+            createdAt:serverTimestamp()
+        });
+        blockedUsers.add(otherUid);
+        notice(`${otherName} has been blocked.`);
+    } catch(error) { notice(fail(error)); }
+});
 
-            if (!inviteSnap.exists()) {
-                setPanel(
-                    "Invitation not found",
-                    "This invitation link could not be found.",
-                    "Invalid invitation",
-                    "Check the link or ask a CYS administrator to create another one."
-                );
-                return;
-            }
+function startBlockedList() {
+    onSnapshot(collection(db,"cysBlocks",currentUser.uid,"blocked"),snapshot=>{
+        blockedUsers = new Set(snapshot.docs.map(d=>d.id));
+    },error=>console.warn("Block list:",error));
+}
 
+// Reporting messages.
+$("messages").addEventListener("click",async event=>{
+    const messageId = event.target.dataset.reportMessage;
+    const reportedUserId = event.target.dataset.reportUser;
+    if (!messageId || !reportedUserId) return;
+    const reason = prompt("Why are you reporting this message?\n\nEnter: harassment, inappropriate, spam, or other");
+    if (!reason) return;
+    const normalized = reason.trim().toLowerCase();
+    const allowed = ["harassment","inappropriate","spam","other"];
+    if (!allowed.includes(normalized)) {
+        notice("Please enter one of these reasons: harassment, inappropriate, spam, or other.");
+        return;
+    }
+    const details = prompt("Optional: add a little more information (or leave blank).") || "";
+    try {
+        await addDoc(collection(db,"cysMessageReports"),{
+            chatId:activeChatId,
+            messageId,
+            reportedBy:currentUser.uid,
+            reportedUserId,
+            reason:normalized,
+            details:details.slice(0,500),
+            status:"open",
+            createdAt:serverTimestamp()
+        });
+        notice("Thank you. Your report has been sent to CYS administrators.");
+    } catch(error) { notice(fail(error)); }
+});
+
+// Membership request and invitation handling.
+$("requestButton").addEventListener("click",async()=>{
+    if (!currentUser) return;
+    try {
+        await setDoc(doc(db,"membershipRequests",currentUser.uid),{
+            uid:currentUser.uid,email:currentUser.email||"",
+            displayName:currentUser.displayName||"",status:"pending",
+            createdAt:serverTimestamp()
+        });
+        $("requestActions").classList.add("hidden");
+        $("pendingActions").classList.remove("hidden");
+        notice("Your membership request has been submitted.");
+    } catch(error) { notice(fail(error)); }
+});
+
+$("acceptInviteButton").addEventListener("click",async()=>{
+    if (!currentUser || !activeInviteId) return;
+    try {
+        const inviteRef = doc(db,"cysInvites",activeInviteId);
+        await runTransaction(db,async tx=>{
+            const inviteSnap = await tx.get(inviteRef);
+            if (!inviteSnap.exists()) throw new Error("Invitation not found.");
             const invite = inviteSnap.data();
-            const accountEmail = (user.email || "").trim().toLowerCase();
-            const invitedEmail = String(invite.email || "").trim().toLowerCase();
+            if (invite.status!=="pending") throw new Error("This invitation is no longer available.");
+            if ((currentUser.email||"").toLowerCase() !== String(invite.email||"").toLowerCase()) {
+                throw new Error("Sign in with the invited email address.");
+            }
+            tx.update(inviteRef,{status:"accepted",acceptedBy:currentUser.uid,acceptedAt:serverTimestamp()});
+            tx.set(doc(db,"cysMembers",currentUser.uid),{
+                uid:currentUser.uid,email:currentUser.email||"",
+                displayName:currentUser.displayName||"",status:"approved",
+                joinedAt:serverTimestamp(),inviteId:activeInviteId
+            });
+        });
+        location.href = location.pathname;
+    } catch(error) { notice(fail(error)); }
+});
 
-            if (invite.status !== "pending") {
-                setPanel(
-                    "Invitation unavailable",
-                    "This invitation has already been used or is no longer active.",
-                    "Invitation unavailable",
-                    "Ask a CYS administrator for a new invitation."
-                );
-            } else if (!accountEmail || accountEmail !== invitedEmail) {
-                setPanel(
-                    "Use the invited account",
-                    "This invitation is linked to a specific email address.",
-                    "Email does not match",
-                    "Sign in with the CYS account whose email address received this invitation."
-                );
-            } else {
-                setPanel(
-                    "You've been invited",
-                    "This invitation is addressed to " + invite.email + ". Accept it to activate your membership.",
-                    "Invitation ready",
-                    "Your account email matches the invitation."
-                );
+// Administrator membership tools.
+function startAdminTools() {
+    if (stopRequests) stopRequests();
+    if (stopInvites) stopInvites();
 
+    stopRequests = onSnapshot(
+        query(collection(db,"membershipRequests"),where("status","==","pending"),limit(50)),
+        snapshot=>{
+            if (snapshot.empty) {
+                $("requestList").innerHTML='<div class="empty">No pending requests.</div>';
+                return;
+            }
+            $("requestList").innerHTML=snapshot.docs.map(d=>{
+                const data=d.data();
+                return `<div class="list-item">
+                    <div class="item-name">${esc(data.displayName||"CYS account")}</div>
+                    <div class="item-meta">${esc(data.email||"")} • ${esc(d.id)}</div>
+                    <div class="item-actions">
+                        <button class="small gold" data-approve="${esc(d.id)}">Approve</button>
+                        <button class="small" data-reject="${esc(d.id)}">Reject</button>
+                    </div>
+                </div>`;
+            }).join("");
+        },error=>$("requestList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
+    );
+
+    stopInvites = onSnapshot(
+        query(collection(db,"cysInvites"),limit(20)),
+        snapshot=>{
+            $("invitationList").innerHTML=snapshot.empty
+                ? '<div class="empty">No invitations yet.</div>'
+                : snapshot.docs.map(d=>`<div class="list-item">
+                    <div class="item-name">${esc(d.data().email||"")}</div>
+                    <div class="item-meta">${esc(d.data().status||"pending")}</div>
+                </div>`).join("");
+        },error=>$("invitationList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
+    );
+}
+
+$("requestList").addEventListener("click",async event=>{
+    const approveId=event.target.dataset.approve;
+    const rejectId=event.target.dataset.reject;
+    const uid=approveId||rejectId;
+    if (!uid) return;
+    try {
+        const ref=doc(db,"membershipRequests",uid);
+        const snap=await getDoc(ref);
+        if (!snap.exists()) throw new Error("Request not found.");
+        const data=snap.data();
+        const batch=writeBatch(db);
+        batch.update(ref,{status:approveId?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});
+        if (approveId) batch.set(doc(db,"cysMembers",uid),{
+            uid,email:data.email||"",displayName:data.displayName||"",
+            status:"approved",joinedAt:serverTimestamp(),approvedBy:currentUser.uid
+        });
+        await batch.commit();
+    } catch(error) { notice(fail(error)); }
+});
+
+$("createInviteButton").addEventListener("click",async()=>{
+    const email=$("inviteEmail").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return notice("Enter a valid email address.");
+    try {
+        const ref=await addDoc(collection(db,"cysInvites"),{
+            email,status:"pending",invitedBy:currentUser.uid,createdAt:serverTimestamp()
+        });
+        $("inviteLink").value=`${location.origin}${location.pathname}?invite=${ref.id}`;
+        $("inviteLinkArea").classList.remove("hidden");
+        $("inviteEmail").value="";
+        notice("Invitation created. Copy and share the link.");
+    } catch(error) { notice(fail(error)); }
+});
+$("copyInviteButton").addEventListener("click",async()=>{
+    try {
+        await navigator.clipboard.writeText($("inviteLink").value);
+        notice("Invitation link copied.");
+    } catch(error) { $("inviteLink").select(); document.execCommand("copy"); }
+});
+
+// Administrator report review.
+function startReports() {
+    if (stopReports) stopReports();
+    stopReports=onSnapshot(
+        query(collection(db,"cysMessageReports"),orderBy("createdAt","desc"),limit(50)),
+        snapshot=>{
+            if (snapshot.empty) {
+                $("reportList").innerHTML='<div class="empty">No message reports have been submitted.</div>';
+                return;
+            }
+            $("reportList").innerHTML=snapshot.docs.map(d=>{
+                const r=d.data();
+                return `<div class="list-item">
+                    <div class="item-top">
+                        <div class="item-name">${esc(r.reason||"Report")}</div>
+                        <span class="badge">${esc(r.status||"open").toUpperCase()}</span>
+                    </div>
+                    <div class="item-meta">Reported member: ${esc(r.reportedUserId||"")}<br>Chat: ${esc(r.chatId||"")}<br>Message: ${esc(r.messageId||"")}</div>
+                    ${r.details?`<div class="admin-report">${esc(r.details)}</div>`:""}
+                </div>`;
+            }).join("");
+        },error=>$("reportList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
+    );
+}
+
+// Authentication state: same Firebase Auth session as profile.html.
+onAuthStateChanged(auth,async user=>{
+    currentUser=user;
+    if (!user) {
+        stopAllListeners();
+        $("messagingSection").classList.add("hidden");
+        $("directorySection").classList.add("hidden");
+        $("adminPanel").classList.add("hidden");
+        $("adminReports").classList.add("hidden");
+        $("signedOutActions").classList.remove("hidden");
+        setPanel("Sign in to continue","CYS Connect uses your existing CYS account.","Not signed in","Sign in on your CYS Profile page.");
+        return;
+    }
+
+    $("signedOutActions").classList.add("hidden");
+
+    if (activeInviteId) {
+        try {
+            const inviteSnap=await getDoc(doc(db,"cysInvites",activeInviteId));
+            if (inviteSnap.exists() && inviteSnap.data().status==="pending" &&
+                String(inviteSnap.data().email||"").toLowerCase()===(user.email||"").toLowerCase()) {
                 $("inviteActions").classList.remove("hidden");
             }
-
-            return;
-        }
-
-        setPanel(
-            "Join CYS Connect",
-            "Submit a request to join the private CYS member community. An administrator must approve it.",
-            "Not yet a member",
-            "Your account is signed in, but it does not currently have CYS Connect membership."
-        );
-
-        $("requestActions").classList.remove("hidden");
-
-    } catch (error) {
-        setPanel(
-            "Unable to check membership",
-            "We couldn't verify your CYS Connect status.",
-            "Check unsuccessful",
-            friendlyError(error)
-        );
-    }
-}
-
-// Submit a membership request.
-$("requestButton").addEventListener("click", async () => {
-    if (!currentUser) return;
-
-    const button = $("requestButton");
-    button.disabled = true;
-    button.textContent = "Submitting…";
-    clearNotice();
-
-    try {
-        await setDoc(doc(db, "membershipRequests", currentUser.uid), {
-            uid: currentUser.uid,
-            email: currentUser.email || "",
-            displayName: currentUser.displayName || "",
-            status: "pending",
-            createdAt: serverTimestamp()
-        });
-
-        await refreshMembership(currentUser);
-
-    } catch (error) {
-        showNotice(friendlyError(error));
-    } finally {
-        button.disabled = false;
-        button.textContent = "Request to Join";
-    }
-});
-
-// Accept an invitation.
-$("acceptInviteButton").addEventListener("click", async () => {
-    if (!currentUser || !activeInviteId) return;
-
-    const button = $("acceptInviteButton");
-    button.disabled = true;
-    button.textContent = "Accepting…";
-    clearNotice();
-
-    try {
-        const inviteRef = doc(db, "cysInvites", activeInviteId);
-        const memberRef = doc(db, "cysMembers", currentUser.uid);
-
-        await runTransaction(db, async transaction => {
-            const inviteSnap = await transaction.get(inviteRef);
-
-            if (!inviteSnap.exists()) {
-                throw new Error("This invitation could not be found.");
-            }
-
-            const invite = inviteSnap.data();
-
-            if (invite.status !== "pending") {
-                throw new Error("This invitation has already been used.");
-            }
-
-            if (
-                (currentUser.email || "").trim().toLowerCase() !==
-                String(invite.email || "").trim().toLowerCase()
-            ) {
-                throw new Error("Sign in with the email address this invitation was created for.");
-            }
-
-            transaction.update(inviteRef, {
-                status: "accepted",
-                acceptedBy: currentUser.uid,
-                acceptedAt: serverTimestamp()
-            });
-
-            transaction.set(memberRef, {
-                uid: currentUser.uid,
-                email: currentUser.email || "",
-                displayName: currentUser.displayName || "",
-                status: "approved",
-                joinedAt: serverTimestamp(),
-                inviteId: activeInviteId
-            });
-        });
-
-        window.history.replaceState({}, "", window.location.pathname);
-        activeInviteId = null;
-
-        await refreshMembership(currentUser);
-
-    } catch (error) {
-        showNotice(friendlyError(error));
-    } finally {
-        button.disabled = false;
-        button.textContent = "Accept Invitation";
-    }
-});
-
-// Administrator request and invitation listeners.
-function startAdminListeners() {
-    stopAdminListeners();
-
-    const requestsQuery = query(
-        collection(db, "membershipRequests"),
-        where("status", "==", "pending"),
-        limit(50)
-    );
-
-    unsubscribeRequests = onSnapshot(requestsQuery, snapshot => {
-        $("requestCount").textContent =
-            `${snapshot.size} REQUEST${snapshot.size === 1 ? "" : "S"}`;
-
-        if (snapshot.empty) {
-            $("requestList").innerHTML =
-                '<div class="empty-state">There are no pending membership requests.</div>';
-            return;
-        }
-
-        const requests = [...snapshot.docs].sort((a,b) => {
-            const aTime = a.data().createdAt?.toMillis?.() || 0;
-            const bTime = b.data().createdAt?.toMillis?.() || 0;
-            return bTime - aTime;
-        });
-
-        $("requestList").innerHTML = requests.map(item => {
-            const data = item.data();
-
-            return `
-                <div class="list-item">
-                    <div class="item-name">
-                        ${escapeHTML(data.displayName || "CYS account")}
-                    </div>
-                    <div class="item-meta">
-                        ${escapeHTML(data.email || "No email")}<br>
-                        UID: ${escapeHTML(data.uid || item.id)}
-                    </div>
-                    <div class="item-actions">
-                        <button class="small-button approve"
-                            data-approve="${escapeHTML(item.id)}">Approve</button>
-                        <button class="small-button"
-                            data-reject="${escapeHTML(item.id)}">Reject</button>
-                    </div>
-                </div>
-            `;
-        }).join("");
-
-    }, error => {
-        $("requestList").innerHTML =
-            `<div class="empty-state">${escapeHTML(friendlyError(error))}</div>`;
-    });
-
-    const invitesQuery = query(
-        collection(db, "cysInvites"),
-        limit(20)
-    );
-
-    unsubscribeInvites = onSnapshot(invitesQuery, snapshot => {
-        if (snapshot.empty) {
-            $("invitationList").innerHTML =
-                '<div class="empty-state">No invitations have been created yet.</div>';
-            return;
-        }
-
-        const invitations = [...snapshot.docs].sort((a,b) => {
-            const aTime = a.data().createdAt?.toMillis?.() || 0;
-            const bTime = b.data().createdAt?.toMillis?.() || 0;
-            return bTime - aTime;
-        });
-
-        $("invitationList").innerHTML = invitations.map(item => {
-            const data = item.data();
-            const state = data.status === "accepted" ? "Accepted" : "Pending";
-
-            return `
-                <div class="list-item">
-                    <div class="item-top">
-                        <div class="item-name">
-                            ${escapeHTML(data.email || "Unknown email")}
-                        </div>
-                        <span class="count">${state.toUpperCase()}</span>
-                    </div>
-                    <div class="item-meta">
-                        Invitation ID: ${escapeHTML(item.id)}
-                    </div>
-                </div>
-            `;
-        }).join("");
-
-    }, error => {
-        $("invitationList").innerHTML =
-            `<div class="empty-state">${escapeHTML(friendlyError(error))}</div>`;
-    });
-}
-
-// Approve or reject a request.
-$("requestList").addEventListener("click", async event => {
-    const approveId = event.target.dataset.approve;
-    const rejectId = event.target.dataset.reject;
-
-    if (!approveId && !rejectId) return;
-
-    const requestId = approveId || rejectId;
-    const button = event.target;
-    button.disabled = true;
-
-    try {
-        const requestRef = doc(db, "membershipRequests", requestId);
-        const requestSnap = await getDoc(requestRef);
-
-        if (!requestSnap.exists()) {
-            throw new Error("This request no longer exists.");
-        }
-
-        const requestData = requestSnap.data();
-        const batch = writeBatch(db);
-
-        batch.update(requestRef, {
-            status: approveId ? "approved" : "rejected",
-            reviewedAt: serverTimestamp(),
-            reviewedBy: currentUser.uid
-        });
-
-        if (approveId) {
-            batch.set(doc(db, "cysMembers", requestId), {
-                uid: requestId,
-                email: requestData.email || "",
-                displayName: requestData.displayName || "",
-                status: "approved",
-                joinedAt: serverTimestamp(),
-                approvedBy: currentUser.uid
-            });
-        }
-
-        await batch.commit();
-
-    } catch (error) {
-        showNotice(friendlyError(error));
-        button.disabled = false;
-    }
-});
-
-// Create an invitation.
-$("createInviteButton").addEventListener("click", async () => {
-    const email = $("inviteEmail").value.trim().toLowerCase();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showNotice("Enter a valid email address for the invited CYS account.");
-        return;
-    }
-
-    const button = $("createInviteButton");
-    button.disabled = true;
-    button.textContent = "Creating…";
-    clearNotice();
-
-    try {
-        const inviteRef = await addDoc(collection(db, "cysInvites"), {
-            email,
-            status: "pending",
-            invitedBy: currentUser.uid,
-            createdAt: serverTimestamp()
-        });
-
-        const link =
-            `${window.location.origin}${window.location.pathname}?invite=${inviteRef.id}`;
-
-        $("inviteLink").value = link;
-        $("inviteLinkArea").classList.remove("hidden");
-        $("inviteEmail").value = "";
-
-        showNotice("Invitation created. Copy the private link and share it with the invited person.");
-
-    } catch (error) {
-        showNotice(friendlyError(error));
-    } finally {
-        button.disabled = false;
-        button.textContent = "Create Invitation Link";
-    }
-});
-
-// Copy invitation link.
-$("copyInviteButton").addEventListener("click", async () => {
-    const link = $("inviteLink").value;
-
-    try {
-        await navigator.clipboard.writeText(link);
-        showNotice("Invitation link copied.");
-    } catch {
-        $("inviteLink").select();
-        document.execCommand("copy");
-        showNotice("Invitation link copied. If it did not copy, select and copy the link manually.");
-    }
-});
-
-// Detect the current Firebase account session.
-onAuthStateChanged(auth, async user => {
-    currentUser = user;
-
-    if (!user) {
-        stopAdminListeners();
+        } catch(error) { notice(fail(error)); }
     }
 
     await refreshMembership(user);
