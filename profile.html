@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -42,24 +41,13 @@ body {
     min-height:100vh;
     overflow-x:hidden;
     color:var(--text);
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "SF Pro Display",
-        "SF Pro Text",
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
-
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
     background:
         radial-gradient(circle at 8% -5%,rgba(215,182,109,.16),transparent 29%),
         radial-gradient(circle at 93% 8%,rgba(60,100,190,.22),transparent 32%),
         radial-gradient(circle at 50% 55%,rgba(25,55,110,.16),transparent 42%),
         linear-gradient(180deg,var(--navy),var(--navy-2) 55%,#071631);
-
-    padding-bottom:
-        calc(115px + env(safe-area-inset-bottom));
+    padding-bottom:calc(115px + env(safe-area-inset-bottom));
 }
 
 body::before {
@@ -69,10 +57,7 @@ body::before {
     pointer-events:none;
     z-index:-1;
     opacity:.025;
-
-    background-image:url(
-        "data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"
-    );
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 a {
@@ -80,10 +65,7 @@ a {
     text-decoration:none;
 }
 
-button,
-input,
-select,
-textarea {
+button,input,select,textarea {
     font:inherit;
 }
 
@@ -93,30 +75,16 @@ header {
     position:sticky;
     top:0;
     z-index:100;
-
-    padding:
-        calc(14px + env(safe-area-inset-top))
-        18px
-        14px;
-
+    padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
     background:rgba(6,19,44,.63);
-
-    border-bottom:
-        1px solid rgba(255,255,255,.075);
-
-    backdrop-filter:
-        blur(26px)
-        saturate(160%);
-
-    -webkit-backdrop-filter:
-        blur(26px)
-        saturate(160%);
+    border-bottom:1px solid rgba(255,255,255,.075);
+    backdrop-filter:blur(26px) saturate(160%);
+    -webkit-backdrop-filter:blur(26px) saturate(160%);
 }
 
 .header-inner {
     width:min(1180px,100%);
     margin:0 auto;
-
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -131,26 +99,12 @@ header {
 .brand-mark {
     width:42px;
     height:42px;
-
     display:grid;
     place-items:center;
-
     border-radius:14px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(241,217,155,.26),
-            rgba(215,182,109,.07)
-        );
-
-    border:
-        1px solid rgba(241,217,155,.25);
-
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.16);
-
+    background:linear-gradient(145deg,rgba(241,217,155,.26),rgba(215,182,109,.07));
+    border:1px solid rgba(241,217,155,.25);
+    box-shadow:0 8px 25px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.16);
     font-size:20px;
 }
 
@@ -176,30 +130,17 @@ header {
 .icon-button {
     width:40px;
     height:40px;
-
     display:grid;
     place-items:center;
-
     border-radius:13px;
-
-    border:
-        1px solid var(--glass-border);
-
-    background:
-        rgba(255,255,255,.065);
-
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,.065);
     color:white;
     cursor:pointer;
-
     backdrop-filter:blur(15px);
     -webkit-backdrop-filter:blur(15px);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.08);
-
-    transition:
-        transform .2s ease,
-        background .2s ease;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .2s ease,background .2s ease;
 }
 
 .icon-button:hover {
@@ -221,37 +162,16 @@ header {
 
 .profile-hero {
     position:relative;
-
     margin-top:34px;
     padding:34px;
-
     overflow:hidden;
-
     border-radius:32px;
-
     background:
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(215,182,109,.17),
-            transparent 31%
-        ),
-        radial-gradient(
-            circle at 20% 100%,
-            rgba(49,92,176,.18),
-            transparent 37%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.095),
-            rgba(255,255,255,.035)
-        );
-
-    border:
-        1px solid rgba(255,255,255,.13);
-
-    box-shadow:
-        0 25px 75px rgba(0,0,0,.28);
-
+        radial-gradient(circle at 85% 20%,rgba(215,182,109,.17),transparent 31%),
+        radial-gradient(circle at 20% 100%,rgba(49,92,176,.18),transparent 37%),
+        linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 25px 75px rgba(0,0,0,.28);
     backdrop-filter:blur(25px);
     -webkit-backdrop-filter:blur(25px);
 }
@@ -259,7 +179,6 @@ header {
 .profile-main {
     position:relative;
     z-index:2;
-
     display:flex;
     align-items:center;
     gap:25px;
@@ -268,34 +187,16 @@ header {
 .avatar {
     width:104px;
     height:104px;
-
     flex-shrink:0;
-
     display:grid;
     place-items:center;
-
     border-radius:31px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(241,217,155,.25),
-            rgba(215,182,109,.08)
-        );
-
-    border:
-        1px solid rgba(241,217,155,.30);
-
-    box-shadow:
-        0 18px 45px rgba(0,0,0,.28),
-        inset 0 1px 0 rgba(255,255,255,.15);
-
+    background:linear-gradient(145deg,rgba(241,217,155,.25),rgba(215,182,109,.08));
+    border:1px solid rgba(241,217,155,.30);
+    box-shadow:0 18px 45px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.15);
     color:var(--gold-light);
-
     font-size:43px;
-
     cursor:pointer;
-
     transition:transform .2s ease;
 }
 
@@ -309,7 +210,6 @@ header {
 
 .profile-eyebrow {
     color:var(--gold-light);
-
     font-size:10px;
     font-weight:800;
     letter-spacing:2px;
@@ -318,19 +218,14 @@ header {
 
 .profile-info h1 {
     margin-top:7px;
-
     font-size:clamp(30px,5vw,48px);
-
     line-height:1;
-
     letter-spacing:-2px;
 }
 
 .profile-info p {
     margin-top:9px;
-
     color:var(--muted);
-
     font-size:13px;
     line-height:1.55;
 }
@@ -342,59 +237,37 @@ header {
     margin-top:17px;
 }
 
-.primary-button,
-.secondary-button {
+.primary-button,.secondary-button {
     min-height:42px;
     padding:0 15px;
-
     display:inline-flex;
     align-items:center;
     justify-content:center;
-
     border-radius:13px;
-
     cursor:pointer;
-
     font-size:10px;
     font-weight:800;
-
-    transition:
-        transform .2s ease,
-        background .2s ease;
+    transition:transform .2s ease,background .2s ease;
 }
 
 .primary-button {
     color:#211a0d;
     border:0;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--gold-light),
-            var(--gold)
-        );
-
-    box-shadow:
-        0 12px 30px rgba(215,182,109,.14);
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    box-shadow:0 12px 30px rgba(215,182,109,.14);
 }
 
 .secondary-button {
     color:white;
-
-    border:
-        1px solid var(--glass-border);
-
-    background:
-        rgba(255,255,255,.06);
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,.06);
 }
 
-.primary-button:hover,
-.secondary-button:hover {
+.primary-button:hover,.secondary-button:hover {
     transform:translateY(-2px);
 }
 
-.primary-button:active,
-.secondary-button:active {
+.primary-button:active,.secondary-button:active {
     transform:scale(.97);
 }
 
@@ -405,23 +278,14 @@ header {
     top:25px;
     right:25px;
     z-index:3;
-
     display:flex;
     align-items:center;
     gap:6px;
-
     padding:8px 10px;
-
     border-radius:11px;
-
-    background:
-        rgba(255,255,255,.06);
-
-    border:
-        1px solid rgba(255,255,255,.10);
-
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10);
     color:var(--muted);
-
     font-size:9px;
     font-weight:750;
 }
@@ -437,34 +301,23 @@ header {
 
 .stat {
     padding:18px;
-
     text-align:center;
-
     border-radius:20px;
-
-    background:
-        rgba(255,255,255,.055);
-
-    border:
-        1px solid rgba(255,255,255,.085);
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.085);
 }
 
 .stat strong {
     display:block;
-
     color:var(--gold-light);
-
     font-size:23px;
     letter-spacing:-.5px;
 }
 
 .stat span {
     display:block;
-
     margin-top:4px;
-
     color:var(--muted-2);
-
     font-size:9px;
 }
 
@@ -496,21 +349,10 @@ section {
 
 .faith-card {
     padding:24px;
-
     border-radius:25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.075),
-            rgba(255,255,255,.035)
-        );
-
-    border:
-        1px solid var(--glass-border);
-
-    box-shadow:
-        0 14px 45px rgba(0,0,0,.15);
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+    border:1px solid var(--glass-border);
+    box-shadow:0 14px 45px rgba(0,0,0,.15);
 }
 
 .faith-header {
@@ -522,20 +364,12 @@ section {
 .faith-icon {
     width:44px;
     height:44px;
-
     display:grid;
     place-items:center;
-
     border-radius:14px;
-
-    background:
-        rgba(215,182,109,.1);
-
-    border:
-        1px solid rgba(215,182,109,.15);
-
+    background:rgba(215,182,109,.1);
+    border:1px solid rgba(215,182,109,.15);
     color:var(--gold-light);
-
     font-size:19px;
 }
 
@@ -545,9 +379,7 @@ section {
 
 .faith-header p {
     margin-top:3px;
-
     color:var(--muted-2);
-
     font-size:10px;
 }
 
@@ -560,25 +392,13 @@ section {
 
 .tag {
     padding:9px 11px;
-
     border-radius:11px;
-
-    background:
-        rgba(255,255,255,.045);
-
-    border:
-        1px solid rgba(255,255,255,.08);
-
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
     color:var(--muted);
-
     font-size:9px;
-
     cursor:pointer;
-
-    transition:
-        background .2s ease,
-        border .2s ease,
-        transform .2s ease;
+    transition:background .2s ease,border .2s ease,transform .2s ease;
 }
 
 .tag:hover {
@@ -587,45 +407,25 @@ section {
 
 .tag.selected {
     color:var(--gold-light);
-
-    background:
-        rgba(215,182,109,.11);
-
-    border-color:
-        rgba(215,182,109,.24);
+    background:rgba(215,182,109,.11);
+    border-color:rgba(215,182,109,.24);
 }
 
 /* ACTIVITY */
 
 .activity-grid {
     display:grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
+    grid-template-columns:repeat(2,1fr);
     gap:11px;
 }
 
 .activity-card {
     padding:21px;
-
     min-height:145px;
-
     border-radius:22px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.075),
-            rgba(255,255,255,.035)
-        );
-
-    border:
-        1px solid var(--glass-border);
-
-    transition:
-        transform .2s ease,
-        background .2s ease;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+    border:1px solid var(--glass-border);
+    transition:transform .2s ease,background .2s ease;
 }
 
 .activity-card:hover {
@@ -644,11 +444,8 @@ section {
 
 .activity-card p {
     margin-top:6px;
-
     color:var(--muted-2);
-
     font-size:10px;
-
     line-height:1.5;
 }
 
@@ -656,36 +453,21 @@ section {
 
 .settings-card {
     overflow:hidden;
-
     border-radius:25px;
-
-    background:
-        rgba(255,255,255,.055);
-
-    border:
-        1px solid var(--glass-border);
+    background:rgba(255,255,255,.055);
+    border:1px solid var(--glass-border);
 }
 
 .setting-row {
     min-height:62px;
-
     padding:12px 18px;
-
     display:flex;
-
     align-items:center;
-
     justify-content:space-between;
-
     gap:15px;
-
-    border-bottom:
-        1px solid rgba(255,255,255,.065);
-
+    border-bottom:1px solid rgba(255,255,255,.065);
     cursor:pointer;
-
-    transition:
-        background .2s ease;
+    transition:background .2s ease;
 }
 
 .setting-row:last-child {
@@ -693,48 +475,35 @@ section {
 }
 
 .setting-row:hover {
-    background:
-        rgba(255,255,255,.035);
+    background:rgba(255,255,255,.035);
 }
 
 .setting-left {
     display:flex;
-
     align-items:center;
-
     gap:12px;
 }
 
 .setting-icon {
     width:35px;
     height:35px;
-
     display:grid;
     place-items:center;
-
     border-radius:11px;
-
-    background:
-        rgba(255,255,255,.055);
-
+    background:rgba(255,255,255,.055);
     color:var(--gold-light);
-
     font-size:14px;
 }
 
 .setting-left strong {
     display:block;
-
     font-size:11px;
 }
 
 .setting-left span {
     display:block;
-
     margin-top:3px;
-
     color:var(--muted-2);
-
     font-size:9px;
 }
 
@@ -747,37 +516,22 @@ section {
 
 .account-card {
     padding:27px;
-
     border-radius:25px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(215,182,109,.10),
-            rgba(255,255,255,.04)
-        );
-
-    border:
-        1px solid rgba(215,182,109,.16);
+    background:linear-gradient(135deg,rgba(215,182,109,.10),rgba(255,255,255,.04));
+    border:1px solid rgba(215,182,109,.16);
 }
 
 .account-card h2 {
     margin-top:6px;
-
     font-size:23px;
-
     letter-spacing:-.7px;
 }
 
 .account-card p {
     max-width:680px;
-
     margin-top:9px;
-
     color:var(--muted);
-
     font-size:11px;
-
     line-height:1.6;
 }
 
@@ -792,19 +546,11 @@ section {
 
 footer {
     margin-top:60px;
-
-    padding:
-        30px 18px
-        calc(28px + env(safe-area-inset-bottom));
-
+    padding:30px 18px calc(28px + env(safe-area-inset-bottom));
     text-align:center;
-
     color:var(--muted-2);
-
     font-size:10px;
-
-    border-top:
-        1px solid rgba(255,255,255,.06);
+    border-top:1px solid rgba(255,255,255,.06);
 }
 
 footer strong {
@@ -814,16 +560,12 @@ footer strong {
 /* RESPONSIVE */
 
 @media(max-width:800px) {
-
     .activity-grid {
-        grid-template-columns:
-            repeat(2,1fr);
+        grid-template-columns:repeat(2,1fr);
     }
-
 }
 
 @media(max-width:650px) {
-
     .profile-hero {
         padding:25px;
     }
@@ -842,20 +584,16 @@ footer strong {
     .avatar {
         width:88px;
         height:88px;
-
         border-radius:27px;
-
         font-size:35px;
     }
 
     .profile-info h1 {
         letter-spacing:-1.5px;
     }
-
 }
 
 @media(max-width:540px) {
-
     .container {
         width:calc(100% - 24px);
     }
@@ -893,56 +631,33 @@ footer strong {
         width:100%;
     }
 
-    .profile-actions a,
-    .profile-actions button {
+    .profile-actions a,.profile-actions button {
         flex:1;
     }
-
 }
 </style>
-
 </head>
-
 <body>
 
 <header>
-
 <div class="header-inner">
 
 <a href="index.html" class="brand">
-
-    <div class="brand-mark">
-        ✝
-    </div>
-
+    <div class="brand-mark">✝</div>
     <div class="brand-text">
-
-        <strong>
-            Catholic Youth Society
-        </strong>
-
-        <span>
-            Faith • Community • Friendship
-        </span>
-
+        <strong>Catholic Youth Society</strong>
+        <span>Faith • Community • Friendship</span>
     </div>
-
 </a>
 
 <div class="header-actions">
-
-    <button
-        class="icon-button"
-        aria-label="Profile"
-        onclick="window.location.href='profile.html'"
-    >
+    <button class="icon-button" aria-label="Profile"
+        onclick="window.location.href='profile.html'">
         👤
     </button>
-
 </div>
 
 </div>
-
 </header>
 
 <main class="container">
@@ -957,23 +672,15 @@ footer strong {
 
 <div class="profile-main">
 
-<div
-    class="avatar"
-    onclick="showAccountMessage()"
-    aria-label="Profile photo"
->
+<div class="avatar" onclick="showAccountMessage()" aria-label="Profile photo">
     👤
 </div>
 
 <div class="profile-info">
 
-    <div class="profile-eyebrow">
-        CYS Profile
-    </div>
+    <div class="profile-eyebrow">CYS Profile</div>
 
-    <h1 id="profileTitle">
-        Your CYS Profile
-    </h1>
+    <h1 id="profileTitle">Your CYS Profile</h1>
 
     <p id="profileDescription">
         Create an account to personalize your CYS
@@ -983,27 +690,19 @@ footer strong {
 
     <div class="profile-actions">
 
-        <button
-            class="primary-button"
-            id="accountButton"
-            onclick="showAccountMessage()"
-        >
+        <button class="primary-button" id="accountButton"
+            onclick="showAccountMessage()">
             Create / Sign In
         </button>
 
-        <a
-            href="community.html"
-            class="secondary-button"
-        >
+        <a href="community.html" class="secondary-button">
             Explore Community
         </a>
 
     </div>
 
 </div>
-
 </div>
-
 </section>
 
 <!-- STATS -->
@@ -1011,27 +710,13 @@ footer strong {
 <div class="profile-stats">
 
 <div class="stat">
-
-<strong id="prayerCount">
-    —
-</strong>
-
-<span>
-    Prayers Shared
-</span>
-
+    <strong id="prayerCount">—</strong>
+    <span>Prayers Shared</span>
 </div>
 
 <div class="stat">
-
-<strong id="eventCount">
-    —
-</strong>
-
-<span>
-    Events
-</span>
-
+    <strong id="eventCount">—</strong>
+    <span>Events</span>
 </div>
 
 </div>
@@ -1041,96 +726,45 @@ footer strong {
 <section>
 
 <div class="section-heading">
-
 <div>
-    <h2>
-        My Faith
-    </h2>
+    <h2>My Faith</h2>
 </div>
-
-<p>
-    Personalize your experience
-</p>
-
+<p>Personalize your experience</p>
 </div>
 
 <div class="faith-card">
 
 <div class="faith-header">
 
-    <div class="faith-icon">
-        ✝
-    </div>
+    <div class="faith-icon">✝</div>
 
     <div>
-
-        <h3>
-            Faith Interests
-        </h3>
-
+        <h3>Faith Interests</h3>
         <p id="faithDescription">
             Select topics you'd like CYS to personalize
             around once your account is connected.
         </p>
-
     </div>
 
 </div>
 
 <div class="tag-list">
 
-    <button class="tag" onclick="toggleInterest(this)">
-        Daily Prayer
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Scripture
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Mass
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Saints
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Eucharist
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Catholic Teaching
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Service
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Apologetics
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Vocations
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Catholic Music
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Catholic Culture
-    </button>
-
-    <button class="tag" onclick="toggleInterest(this)">
-        Faith & Life
-    </button>
+    <button class="tag" onclick="toggleInterest(this)">Daily Prayer</button>
+    <button class="tag" onclick="toggleInterest(this)">Scripture</button>
+    <button class="tag" onclick="toggleInterest(this)">Mass</button>
+    <button class="tag" onclick="toggleInterest(this)">Saints</button>
+    <button class="tag" onclick="toggleInterest(this)">Eucharist</button>
+    <button class="tag" onclick="toggleInterest(this)">Catholic Teaching</button>
+    <button class="tag" onclick="toggleInterest(this)">Service</button>
+    <button class="tag" onclick="toggleInterest(this)">Apologetics</button>
+    <button class="tag" onclick="toggleInterest(this)">Vocations</button>
+    <button class="tag" onclick="toggleInterest(this)">Catholic Music</button>
+    <button class="tag" onclick="toggleInterest(this)">Catholic Culture</button>
+    <button class="tag" onclick="toggleInterest(this)">Faith & Life</button>
 
 </div>
-
 </div>
-
 </section>
 
 <!-- ACTIVITY -->
@@ -1138,103 +772,51 @@ footer strong {
 <section>
 
 <div class="section-heading">
-
 <div>
-    <h2>
-        My Activity
-    </h2>
+    <h2>My Activity</h2>
 </div>
-
-<p>
-    Your CYS journey
-</p>
-
+<p>Your CYS journey</p>
 </div>
 
 <div class="activity-grid">
 
-<a
-    href="faith.html"
-    class="activity-card"
->
-
-    <div class="activity-icon">
-        📖
-    </div>
-
-    <h3>
-        Daily Faith
-    </h3>
-
+<a href="faith.html" class="activity-card">
+    <div class="activity-icon">📖</div>
+    <h3>Daily Faith</h3>
     <p>
         Explore Scripture, Catholic teaching,
         prayer, saints, and the life of the Church.
     </p>
-
 </a>
 
-<a
-    href="events.html"
-    class="activity-card"
->
-
-    <div class="activity-icon">
-        ◫
-    </div>
-
-    <h3>
-        My Events
-    </h3>
-
+<a href="events.html" class="activity-card">
+    <div class="activity-icon">◫</div>
+    <h3>My Events</h3>
     <p>
         Events you save or join will appear here
         once your CYS account is connected.
     </p>
-
 </a>
 
-<a
-    href="community.html#prayer"
-    class="activity-card"
->
-
-    <div class="activity-icon">
-        🙏
-    </div>
-
-    <h3>
-        Prayer Wall
-    </h3>
-
+<a href="community.html#prayer" class="activity-card">
+    <div class="activity-icon">🙏</div>
+    <h3>Prayer Wall</h3>
     <p>
         Share prayer intentions and pray with
         the CYS community.
     </p>
-
 </a>
 
-<a
-    href="community.html#service"
-    class="activity-card"
->
-
-    <div class="activity-icon">
-        ❤️
-    </div>
-
-    <h3>
-        Service
-    </h3>
-
+<a href="community.html#service" class="activity-card">
+    <div class="activity-icon">❤️</div>
+    <h3>Service</h3>
     <p>
         Discover ways to put your faith into
         action and serve others.
     </p>
-
 </a>
 
 </div>
-
 </section>
 
 <!-- ACCOUNT SETTINGS -->
@@ -1242,147 +824,63 @@ footer strong {
 <section>
 
 <div class="section-heading">
-
 <div>
-    <h2>
-        Account
-    </h2>
+    <h2>Account</h2>
 </div>
-
-<p>
-    Manage your CYS experience
-</p>
-
+<p>Manage your CYS experience</p>
 </div>
 
 <div class="settings-card">
 
-<div
-    class="setting-row"
-    onclick="editProfile()"
->
-
+<div class="setting-row" onclick="editProfile()">
     <div class="setting-left">
-
-        <div class="setting-icon">
-            ✎
-        </div>
-
+        <div class="setting-icon">✎</div>
         <div>
-
-            <strong>
-                Edit Profile
-            </strong>
-
+            <strong>Edit Profile</strong>
             <span id="editProfileText">
                 Add your profile information after signing in
             </span>
-
         </div>
-
     </div>
-
-    <div class="setting-arrow">
-        ›
-    </div>
-
+    <div class="setting-arrow">›</div>
 </div>
 
-<div
-    class="setting-row"
-    onclick="showPrivacyMessage()"
->
-
+<div class="setting-row" onclick="showPrivacyMessage()">
     <div class="setting-left">
-
-        <div class="setting-icon">
-            🔒
-        </div>
-
+        <div class="setting-icon">🔒</div>
         <div>
-
-            <strong>
-                Privacy
-            </strong>
-
-            <span>
-                Manage what information you share
-            </span>
-
+            <strong>Privacy</strong>
+            <span>Manage what information you share</span>
         </div>
-
     </div>
-
-    <div class="setting-arrow">
-        ›
-    </div>
-
+    <div class="setting-arrow">›</div>
 </div>
 
-<div
-    class="setting-row"
-    onclick="window.location.href='community.html'"
->
-
+<div class="setting-row" onclick="window.location.href='community.html'">
     <div class="setting-left">
-
-        <div class="setting-icon">
-            🛡️
-        </div>
-
+        <div class="setting-icon">🛡️</div>
         <div>
-
-            <strong>
-                Safety & Community
-            </strong>
-
-            <span>
-                CYS community standards and safety
-            </span>
-
+            <strong>Safety & Community</strong>
+            <span>CYS community standards and safety</span>
         </div>
-
     </div>
-
-    <div class="setting-arrow">
-        ›
-    </div>
-
+    <div class="setting-arrow">›</div>
 </div>
 
-<div
-    class="setting-row"
-    onclick="showAccountInformation()"
->
-
+<div class="setting-row" onclick="showAccountInformation()">
     <div class="setting-left">
-
-        <div class="setting-icon">
-            ℹ️
-        </div>
-
+        <div class="setting-icon">ℹ️</div>
         <div>
-
-            <strong>
-                Account Information
-            </strong>
-
+            <strong>Account Information</strong>
             <span id="accountInformationText">
                 Available after creating a CYS account
             </span>
-
         </div>
-
     </div>
-
-    <div class="setting-arrow">
-        ›
-    </div>
-
+    <div class="setting-arrow">›</div>
 </div>
 
 </div>
-
 </section>
 
 <!-- ACCOUNT CTA -->
@@ -1391,13 +889,9 @@ footer strong {
 
 <div class="account-card">
 
-<div class="profile-eyebrow">
-    CYS ACCOUNT
-</div>
+<div class="profile-eyebrow">CYS ACCOUNT</div>
 
-<h2 id="accountCardTitle">
-    Make CYS your own.
-</h2>
+<h2 id="accountCardTitle">Make CYS your own.</h2>
 
 <p id="accountCardText">
     A CYS account will eventually let you save events,
@@ -1407,45 +901,30 @@ footer strong {
 
 <div class="account-actions">
 
-    <button
-        class="primary-button"
-        id="accountCardButton"
-        onclick="showAccountMessage()"
-    >
+    <button class="primary-button" id="accountCardButton"
+        onclick="showAccountMessage()">
         Create / Sign In
     </button>
 
-    <a
-        href="cys.html"
-        class="secondary-button"
-    >
+    <a href="cys.html" class="secondary-button">
         Learn About CYS
     </a>
 
 </div>
-
 </div>
-
 </section>
 
 </main>
 
 <footer>
-
-<strong>
-    Catholic Youth Society
-</strong>
-
-<div style="margin-top:7px;">
-    A place to believe, belong, become.
-</div>
-
-<div style="margin-top:12px;">
-    © 2026 Catholic Youth Society
-</div>
-
+    <strong>Catholic Youth Society</strong>
+    <div style="margin-top:7px;">
+        A place to believe, belong, become.
+    </div>
+    <div style="margin-top:12px;">
+        © 2026 Catholic Youth Society
+    </div>
 </footer>
-
 <script type="module">
 
 /* =========================================================
@@ -1487,11 +966,8 @@ const firebaseConfig = {
     appId: "1:72928387427:web:e3662e1a2911293b40b356"
 };
 
-
 const firebaseApp = initializeApp(firebaseConfig);
-
 const auth = getAuth(firebaseApp);
-
 const db = getFirestore(firebaseApp);
 
 
@@ -1509,39 +985,28 @@ const INTEREST_KEY = "cys_faith_interests";
    ========================================================= */
 
 function loadLocalInterests() {
-
     try {
-
-        const saved =
-            localStorage.getItem(INTEREST_KEY);
+        const saved = localStorage.getItem(INTEREST_KEY);
 
         if (!saved) {
             return [];
         }
 
-        const parsed =
-            JSON.parse(saved);
+        const parsed = JSON.parse(saved);
 
-        return Array.isArray(parsed)
-            ? parsed
-            : [];
+        return Array.isArray(parsed) ? parsed : [];
 
     } catch {
-
         return [];
-
     }
-
 }
 
 
 function saveLocalInterests(interests) {
-
     localStorage.setItem(
         INTEREST_KEY,
         JSON.stringify(interests)
     );
-
 }
 
 
@@ -1550,26 +1015,19 @@ function saveLocalInterests(interests) {
    ========================================================= */
 
 function renderInterests(interests) {
-
     document
         .querySelectorAll(".tag")
         .forEach(button => {
 
-            const name =
-                button.textContent.trim();
+            const name = button.textContent.trim();
 
             if (interests.includes(name)) {
-
                 button.classList.add("selected");
-
             } else {
-
                 button.classList.remove("selected");
-
             }
 
         });
-
 }
 
 
@@ -1579,79 +1037,57 @@ function renderInterests(interests) {
 
 window.toggleInterest = async function(button) {
 
-    const interest =
-        button.textContent.trim();
+    const interest = button.textContent.trim();
 
     let interests = [];
 
     if (currentUser) {
-
         try {
+            const userRef = doc(
+                db,
+                "users",
+                currentUser.uid
+            );
 
-            const userRef =
-                doc(
-                    db,
-                    "users",
-                    currentUser.uid
-                );
-
-            const snapshot =
-                await getDoc(userRef);
+            const snapshot = await getDoc(userRef);
 
             if (snapshot.exists()) {
+                const data = snapshot.data();
 
-                const data =
-                    snapshot.data();
-
-                interests =
-                    Array.isArray(data.faithInterests)
-                        ? data.faithInterests
-                        : [];
-
+                interests = Array.isArray(data.faithInterests)
+                    ? data.faithInterests
+                    : [];
             }
 
         } catch (error) {
-
             console.error(
                 "Could not load faith interests:",
                 error
             );
 
-            interests =
-                loadLocalInterests();
+            interests = loadLocalInterests();
         }
 
     } else {
-
-        interests =
-            loadLocalInterests();
-
+        interests = loadLocalInterests();
     }
 
 
     if (interests.includes(interest)) {
-
-        interests =
-            interests.filter(
-                item => item !== interest
-            );
-
+        interests = interests.filter(
+            item => item !== interest
+        );
     } else {
-
         interests.push(interest);
-
     }
 
 
     saveLocalInterests(interests);
-
     renderInterests(interests);
 
 
     if (currentUser) {
-
         try {
-
             await setDoc(
                 doc(
                     db,
@@ -1667,7 +1103,6 @@ window.toggleInterest = async function(button) {
             );
 
         } catch (error) {
-
             console.error(
                 "Could not save faith interests:",
                 error
@@ -1677,7 +1112,6 @@ window.toggleInterest = async function(button) {
                 "Your interest was selected, but it could not be saved to your CYS account."
             );
         }
-
     }
 
 };
@@ -1691,18 +1125,15 @@ window.showAccountMessage = function() {
 
     if (currentUser) {
 
-        const action =
-            confirm(
-                "You are currently signed in as " +
-                (currentUser.email || "your CYS account") +
-                ".\n\nPress OK to sign out, or Cancel to stay signed in."
-            );
+        const action = confirm(
+            "You are currently signed in as " +
+            (currentUser.email || "your CYS account") +
+            ".\n\nPress OK to sign out, or Cancel to stay signed in."
+        );
 
         if (action) {
-
             signOut(auth)
                 .catch(error => {
-
                     console.error(
                         "Sign out error:",
                         error
@@ -1711,47 +1142,36 @@ window.showAccountMessage = function() {
                     alert(
                         "Unable to sign out right now."
                     );
-
                 });
-
         }
 
         return;
     }
 
 
-    const choice =
-        prompt(
-            "CYS ACCOUNT\n\nType CREATE to create an account, or SIGN IN to sign in."
-        );
-
+    const choice = prompt(
+        "CYS ACCOUNT\n\nType CREATE to create an account, or SIGN IN to sign in."
+    );
 
     if (!choice) {
         return;
     }
 
-
-    const action =
-        choice.trim().toLowerCase();
-
+    const action = choice.trim().toLowerCase();
 
     if (action === "create") {
-
         createAccount();
 
     } else if (
         action === "sign in" ||
         action === "signin"
     ) {
-
         signIn();
 
     } else {
-
         alert(
             "Please type CREATE or SIGN IN."
         );
-
     }
 
 };
@@ -1763,30 +1183,27 @@ window.showAccountMessage = function() {
 
 async function createAccount() {
 
-    const name =
-        prompt(
-            "What name would you like to use on your CYS profile?"
-        );
+    const name = prompt(
+        "What name would you like to use on your CYS profile?"
+    );
 
     if (!name || !name.trim()) {
         return;
     }
 
 
-    const email =
-        prompt(
-            "Enter your email address:"
-        );
+    const email = prompt(
+        "Enter your email address:"
+    );
 
     if (!email || !email.trim()) {
         return;
     }
 
 
-    const password =
-        prompt(
-            "Create a password:\n\nUse at least 6 characters."
-        );
+    const password = prompt(
+        "Create a password:\n\nUse at least 6 characters."
+    );
 
     if (!password) {
         return;
@@ -1794,7 +1211,6 @@ async function createAccount() {
 
 
     if (password.length < 6) {
-
         alert(
             "Your password must be at least 6 characters."
         );
@@ -1805,15 +1221,12 @@ async function createAccount() {
 
     let credential;
 
-
     try {
-
-        credential =
-            await createUserWithEmailAndPassword(
-                auth,
-                email.trim(),
-                password
-            );
+        credential = await createUserWithEmailAndPassword(
+            auth,
+            email.trim(),
+            password
+        );
 
     } catch (error) {
 
@@ -1822,120 +1235,63 @@ async function createAccount() {
             error
         );
 
+        let message = "Unable to create your account.";
 
-        let message =
-            "Unable to create your account.";
+        if (error.code === "auth/email-already-in-use") {
+            message = "An account already exists with that email address.";
 
+        } else if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid email address.";
 
-        if (
-            error.code ===
-            "auth/email-already-in-use"
-        ) {
+        } else if (error.code === "auth/weak-password") {
+            message = "That password is too weak. Please choose a stronger password.";
 
-            message =
-                "An account already exists with that email address.";
+        } else if (error.code === "auth/operation-not-allowed") {
+            message = "Email and Password accounts are not enabled in Firebase yet.\n\nGo to Firebase Console → Authentication → Sign-in method → Email/Password and enable it.";
 
-        } else if (
-            error.code ===
-            "auth/invalid-email"
-        ) {
+        } else if (error.code === "auth/network-request-failed") {
+            message = "Firebase could not connect to the internet. Please check your connection and try again.";
 
-            message =
-                "Please enter a valid email address.";
+        } else if (error.code === "auth/invalid-api-key") {
+            message = "The Firebase API key is invalid. Please check the Firebase web app configuration.";
 
-        } else if (
-            error.code ===
-            "auth/weak-password"
-        ) {
+        } else if (error.code === "auth/app-not-authorized") {
+            message = "This website is not authorized to use this Firebase project.";
 
-            message =
-                "That password is too weak. Please choose a stronger password.";
-
-        } else if (
-            error.code ===
-            "auth/operation-not-allowed"
-        ) {
-
-            message =
-                "Email and Password accounts are not enabled in Firebase yet.\n\nGo to Firebase Console → Authentication → Sign-in method → Email/Password and enable it.";
-
-        } else if (
-            error.code ===
-            "auth/network-request-failed"
-        ) {
-
-            message =
-                "Firebase could not connect to the internet. Please check your connection and try again.";
-
-        } else if (
-            error.code ===
-            "auth/invalid-api-key"
-        ) {
-
-            message =
-                "The Firebase API key is invalid. Please check the Firebase web app configuration.";
-
-        } else if (
-            error.code ===
-            "auth/app-not-authorized"
-        ) {
-
-            message =
-                "This website is not authorized to use this Firebase project.";
-
-        } else if (
-            error.code ===
-            "auth/too-many-requests"
-        ) {
-
-            message =
-                "Too many account attempts have been made. Please wait a little while and try again.";
+        } else if (error.code === "auth/too-many-requests") {
+            message = "Too many account attempts have been made. Please wait a little while and try again.";
 
         } else {
-
-            message =
-                "Unable to create your account.\n\nFirebase error: " +
+            message = "Unable to create your account.\n\nFirebase error: " +
                 (error.code || "unknown error");
-
         }
 
-
         alert(message);
-
         return;
     }
 
 
-    const user =
-        credential.user;
-
+    const user = credential.user;
 
     try {
-
         await updateProfile(
             user,
             {
-                displayName:
-                    name.trim()
+                displayName: name.trim()
             }
         );
 
     } catch (error) {
-
         console.error(
             "Profile display name error:",
             error
         );
-
     }
 
 
-    const existingInterests =
-        loadLocalInterests();
-
+    const existingInterests = loadLocalInterests();
 
     try {
-
         await setDoc(
             doc(
                 db,
@@ -1955,34 +1311,28 @@ async function createAccount() {
         );
 
     } catch (error) {
-
         console.error(
             "Firestore profile error:",
             error
         );
-
 
         alert(
             "Your CYS account was created successfully, but your profile information could not be saved to the database yet.\n\nPlease make sure the Firestore rules include the /users/{userId} rule."
         );
 
         await loadUserProfile(user);
-
         return;
     }
 
 
     try {
-
         await sendEmailVerification(user);
 
     } catch (verificationError) {
-
         console.error(
             "Verification email error:",
             verificationError
         );
-
     }
 
 
@@ -1990,9 +1340,7 @@ async function createAccount() {
         "Your CYS account has been created!\n\nYou are now signed in."
     );
 
-
     await loadUserProfile(user);
-
 
 }
 
@@ -2003,20 +1351,18 @@ async function createAccount() {
 
 async function signIn() {
 
-    const email =
-        prompt(
-            "Enter your CYS account email:"
-        );
+    const email = prompt(
+        "Enter your CYS account email:"
+    );
 
     if (!email || !email.trim()) {
         return;
     }
 
 
-    const password =
-        prompt(
-            "Enter your CYS account password:"
-        );
+    const password = prompt(
+        "Enter your CYS account password:"
+    );
 
     if (!password) {
         return;
@@ -2024,19 +1370,15 @@ async function signIn() {
 
 
     try {
-
-        const credential =
-            await signInWithEmailAndPassword(
-                auth,
-                email.trim(),
-                password
-            );
-
+        const credential = await signInWithEmailAndPassword(
+            auth,
+            email.trim(),
+            password
+        );
 
         await loadUserProfile(
             credential.user
         );
-
 
         alert(
             "Welcome back to the Catholic Youth Society!"
@@ -2049,66 +1391,33 @@ async function signIn() {
             error
         );
 
-
-        let message =
-            "Unable to sign in.";
-
+        let message = "Unable to sign in.";
 
         if (
-            error.code ===
-                "auth/invalid-credential" ||
-            error.code ===
-                "auth/wrong-password" ||
-            error.code ===
-                "auth/user-not-found"
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
         ) {
+            message = "The email or password is incorrect.";
 
-            message =
-                "The email or password is incorrect.";
+        } else if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid email address.";
 
-        } else if (
-            error.code ===
-            "auth/invalid-email"
-        ) {
+        } else if (error.code === "auth/operation-not-allowed") {
+            message = "Email and Password sign-in is not enabled in Firebase yet.";
 
-            message =
-                "Please enter a valid email address.";
+        } else if (error.code === "auth/network-request-failed") {
+            message = "Firebase could not connect to the internet. Please check your connection and try again.";
 
-        } else if (
-            error.code ===
-            "auth/operation-not-allowed"
-        ) {
-
-            message =
-                "Email and Password sign-in is not enabled in Firebase yet.";
-
-        } else if (
-            error.code ===
-            "auth/network-request-failed"
-        ) {
-
-            message =
-                "Firebase could not connect to the internet. Please check your connection and try again.";
-
-        } else if (
-            error.code ===
-            "auth/too-many-requests"
-        ) {
-
-            message =
-                "Too many sign-in attempts have been made. Please wait a little while and try again.";
+        } else if (error.code === "auth/too-many-requests") {
+            message = "Too many sign-in attempts have been made. Please wait a little while and try again.";
 
         } else {
-
-            message =
-                "Unable to sign in.\n\nFirebase error: " +
+            message = "Unable to sign in.\n\nFirebase error: " +
                 (error.code || "unknown error");
-
         }
 
-
         alert(message);
-
     }
 
 }
@@ -2122,151 +1431,89 @@ async function loadUserProfile(user) {
 
     currentUser = user;
 
+    const name = user.displayName || "CYS Member";
 
-    const name =
-        user.displayName ||
-        "CYS Member";
+    document.getElementById("profileTitle").textContent = name;
 
-
-    document.getElementById(
-        "profileTitle"
-    ).textContent =
-        name;
-
-
-    document.getElementById(
-        "profileDescription"
-    ).textContent =
+    document.getElementById("profileDescription").textContent =
         user.email || "";
 
-
-    document.getElementById(
-        "accountStatus"
-    ).textContent =
+    document.getElementById("accountStatus").textContent =
         user.emailVerified
             ? "● Account connected"
             : "● Account connected • Email not verified";
 
+    document.getElementById("accountButton").textContent = "Sign Out";
+    document.getElementById("accountButton").onclick = showAccountMessage;
 
-    document.getElementById(
-        "accountButton"
-    ).textContent =
-        "Sign Out";
-
-
-    document.getElementById(
-        "accountButton"
-    ).onclick =
-        showAccountMessage;
-
-
-    document.getElementById(
-        "accountCardTitle"
-    ).textContent =
+    document.getElementById("accountCardTitle").textContent =
         "You're connected.";
 
-
-    document.getElementById(
-        "accountCardText"
-    ).textContent =
+    document.getElementById("accountCardText").textContent =
         "Your CYS account is connected. Your profile and faith interests are saved securely to your CYS account.";
 
+    document.getElementById("accountCardButton").textContent = "Sign Out";
+    document.getElementById("accountCardButton").onclick = showAccountMessage;
 
-    document.getElementById(
-        "accountCardButton"
-    ).textContent =
-        "Sign Out";
-
-
-    document.getElementById(
-        "accountCardButton"
-    ).onclick =
-        showAccountMessage;
-
-
-    document.getElementById(
-        "editProfileText"
-    ).textContent =
+    document.getElementById("editProfileText").textContent =
         "Update your CYS display name";
 
-
-    document.getElementById(
-        "accountInformationText"
-    ).textContent =
+    document.getElementById("accountInformationText").textContent =
         user.email || "CYS account";
 
 
     try {
-
-        const userSnapshot =
-            await getDoc(
-                doc(
-                    db,
-                    "users",
-                    user.uid
-                )
-            );
-
+        const userSnapshot = await getDoc(
+            doc(
+                db,
+                "users",
+                user.uid
+            )
+        );
 
         if (userSnapshot.exists()) {
+            const data = userSnapshot.data();
 
-            const data =
-                userSnapshot.data();
+            const interests = Array.isArray(data.faithInterests)
+                ? data.faithInterests
+                : [];
 
-
-            const interests =
-                Array.isArray(
-                    data.faithInterests
-                )
-                    ? data.faithInterests
-                    : [];
-
-
-            saveLocalInterests(
-                interests
-            );
-
-
-            renderInterests(
-                interests
-            );
+            saveLocalInterests(interests);
+            renderInterests(interests);
 
         } else {
-
-            renderInterests(
-                loadLocalInterests()
-            );
-
+            renderInterests(loadLocalInterests());
         }
 
     } catch (error) {
-
         console.error(
             "Could not load Firestore profile:",
             error
         );
 
-
-        renderInterests(
-            loadLocalInterests()
-        );
-
+        renderInterests(loadLocalInterests());
     }
 
 
-    
-    // Automatically register approved members in CYS Connect.
+    // AUTOMATIC CYS CONNECT PROFILE SYNCHRONIZATION
     try {
-        const memberSnapshot = await getDoc(
-            doc(db, "cysMembers", user.uid)
-        );
+        const isAdmin =
+            user.uid === "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
 
-        const isAdmin = user.uid === "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
-        const isApproved =
-            memberSnapshot.exists() &&
-            memberSnapshot.data().status === "approved";
+        let isApproved = false;
+
+        if (!isAdmin) {
+            const memberSnapshot = await getDoc(
+                doc(db, "cysMembers", user.uid)
+            );
+
+            isApproved =
+                memberSnapshot.exists() &&
+                memberSnapshot.data().status === "approved";
+        }
 
         if (isApproved || isAdmin) {
+
             const userSnapshot = await getDoc(
                 doc(db, "users", user.uid)
             );
@@ -2289,14 +1536,29 @@ async function loadUserProfile(user) {
                 { merge: true }
             );
 
-            console.log("CYS Connect profile synchronized:", user.uid);
+            console.log(
+                "CYS Connect profile synchronized:",
+                user.uid
+            );
+
+        } else {
+            console.log(
+                "CYS Connect profile not created: membership is not approved.",
+                user.uid
+            );
         }
+
     } catch (error) {
-        console.error("CYS Connect profile synchronization failed:", error);
+        console.error(
+            "CYS Connect profile synchronization failed:",
+            error
+        );
     }
 
     await loadPrayerCount(user.uid);
     await loadEventCount();
+
+}
 
 
 /* =========================================================
@@ -2307,88 +1569,43 @@ function showSignedOutState() {
 
     currentUser = null;
 
-
-    document.getElementById(
-        "profileTitle"
-    ).textContent =
+    document.getElementById("profileTitle").textContent =
         "Your CYS Profile";
 
-
-    document.getElementById(
-        "profileDescription"
-    ).textContent =
+    document.getElementById("profileDescription").textContent =
         "Create an account to personalize your CYS experience, connect with your community, and keep track of your faith journey.";
 
-
-    document.getElementById(
-        "accountStatus"
-    ).textContent =
+    document.getElementById("accountStatus").textContent =
         "○ Not signed in";
 
-
-    document.getElementById(
-        "accountButton"
-    ).textContent =
+    document.getElementById("accountButton").textContent =
         "Create / Sign In";
 
-
-    document.getElementById(
-        "accountButton"
-    ).onclick =
+    document.getElementById("accountButton").onclick =
         showAccountMessage;
 
-
-    document.getElementById(
-        "accountCardTitle"
-    ).textContent =
+    document.getElementById("accountCardTitle").textContent =
         "Make CYS your own.";
 
-
-    document.getElementById(
-        "accountCardText"
-    ).textContent =
+    document.getElementById("accountCardText").textContent =
         "A CYS account will eventually let you save events, personalize your faith experience, manage your profile, and participate in the CYS community.";
 
-
-    document.getElementById(
-        "accountCardButton"
-    ).textContent =
+    document.getElementById("accountCardButton").textContent =
         "Create / Sign In";
 
-
-    document.getElementById(
-        "accountCardButton"
-    ).onclick =
+    document.getElementById("accountCardButton").onclick =
         showAccountMessage;
 
-
-    document.getElementById(
-        "editProfileText"
-    ).textContent =
+    document.getElementById("editProfileText").textContent =
         "Add your profile information after signing in";
 
-
-    document.getElementById(
-        "accountInformationText"
-    ).textContent =
+    document.getElementById("accountInformationText").textContent =
         "Available after creating a CYS account";
 
+    document.getElementById("prayerCount").textContent = "—";
+    document.getElementById("eventCount").textContent = "—";
 
-    document.getElementById(
-        "prayerCount"
-    ).textContent =
-        "—";
-
-
-    document.getElementById(
-        "eventCount"
-    ).textContent =
-        "—";
-
-
-    renderInterests(
-        loadLocalInterests()
-    );
+    renderInterests(loadLocalInterests());
 
 }
 
@@ -2402,15 +1619,9 @@ onAuthStateChanged(
     async user => {
 
         if (user) {
-
-            await loadUserProfile(
-                user
-            );
-
+            await loadUserProfile(user);
         } else {
-
             showSignedOutState();
-
         }
 
     }
@@ -2424,43 +1635,28 @@ onAuthStateChanged(
 window.editProfile = async function() {
 
     if (!currentUser) {
-
         showAccountMessage();
-
         return;
     }
 
+    const currentName = currentUser.displayName || "";
 
-    const currentName =
-        currentUser.displayName || "";
+    const newName = prompt(
+        "Enter your CYS display name:",
+        currentName
+    );
 
-
-    const newName =
-        prompt(
-            "Enter your CYS display name:",
-            currentName
-        );
-
-
-    if (
-        !newName ||
-        !newName.trim()
-    ) {
-
+    if (!newName || !newName.trim()) {
         return;
     }
-
 
     try {
-
         await updateProfile(
             currentUser,
             {
-                displayName:
-                    newName.trim()
+                displayName: newName.trim()
             }
         );
-
 
         await setDoc(
             doc(
@@ -2469,38 +1665,30 @@ window.editProfile = async function() {
                 currentUser.uid
             ),
             {
-                displayName:
-                    newName.trim()
+                displayName: newName.trim()
             },
             {
                 merge: true
             }
         );
 
-
-        document.getElementById(
-            "profileTitle"
-        ).textContent =
+        document.getElementById("profileTitle").textContent =
             newName.trim();
-
 
         alert(
             "Your profile has been updated."
         );
 
     } catch (error) {
-
         console.error(
             "Profile update error:",
             error
         );
 
-
         alert(
             "Unable to update your profile right now.\n\nFirebase error: " +
             (error.code || "unknown error")
         );
-
     }
 
 };
@@ -2526,14 +1714,12 @@ window.showPrivacyMessage = function() {
 window.showAccountInformation = function() {
 
     if (!currentUser) {
-
         alert(
             "Create or sign in to a CYS account to view your account information."
         );
 
         return;
     }
-
 
     alert(
         "CYS ACCOUNT\n\nEmail: " +
@@ -2553,26 +1739,21 @@ window.showAccountInformation = function() {
 
 window.resetPassword = async function() {
 
-    let email =
-        currentUser
-            ? currentUser.email
-            : prompt(
-                "Enter the email address for your CYS account:"
-            );
-
+    let email = currentUser
+        ? currentUser.email
+        : prompt(
+            "Enter the email address for your CYS account:"
+        );
 
     if (!email || !email.trim()) {
         return;
     }
 
-
     try {
-
         await sendPasswordResetEmail(
             auth,
             email.trim()
         );
-
 
         alert(
             "A password reset email has been sent to " +
@@ -2587,38 +1768,21 @@ window.resetPassword = async function() {
             error
         );
 
-
         let message =
             "Unable to send the password reset email.";
 
+        if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid email address.";
 
-        if (
-            error.code ===
-            "auth/invalid-email"
-        ) {
-
-            message =
-                "Please enter a valid email address.";
-
-        } else if (
-            error.code ===
-            "auth/user-not-found"
-        ) {
-
-            message =
-                "No CYS account was found with that email address.";
+        } else if (error.code === "auth/user-not-found") {
+            message = "No CYS account was found with that email address.";
 
         } else {
-
-            message +=
-                "\n\nFirebase error: " +
+            message += "\n\nFirebase error: " +
                 (error.code || "unknown error");
-
         }
 
-
         alert(message);
-
     }
 
 };
@@ -2631,45 +1795,31 @@ window.resetPassword = async function() {
 async function loadPrayerCount(uid) {
 
     try {
+        const prayerQuery = query(
+            collection(
+                db,
+                "prayerIntentions"
+            ),
+            where(
+                "uid",
+                "==",
+                uid
+            )
+        );
 
-        const prayerQuery =
-            query(
-                collection(
-                    db,
-                    "prayerIntentions"
-                ),
-                where(
-                    "uid",
-                    "==",
-                    uid
-                )
-            );
+        const snapshot = await getDocs(prayerQuery);
 
-
-        const snapshot =
-            await getDocs(
-                prayerQuery
-            );
-
-
-        document.getElementById(
-            "prayerCount"
-        ).textContent =
+        document.getElementById("prayerCount").textContent =
             snapshot.size;
 
     } catch (error) {
-
         console.log(
             "Prayer count unavailable:",
             error
         );
 
-
-        document.getElementById(
-            "prayerCount"
-        ).textContent =
+        document.getElementById("prayerCount").textContent =
             "—";
-
     }
 
 }
@@ -2682,34 +1832,24 @@ async function loadPrayerCount(uid) {
 async function loadEventCount() {
 
     try {
+        const snapshot = await getDocs(
+            collection(
+                db,
+                "events"
+            )
+        );
 
-        const snapshot =
-            await getDocs(
-                collection(
-                    db,
-                    "events"
-                )
-            );
-
-
-        document.getElementById(
-            "eventCount"
-        ).textContent =
+        document.getElementById("eventCount").textContent =
             snapshot.size;
 
     } catch (error) {
-
         console.log(
             "Event count unavailable:",
             error
         );
 
-
-        document.getElementById(
-            "eventCount"
-        ).textContent =
+        document.getElementById("eventCount").textContent =
             "—";
-
     }
 
 }
