@@ -2254,15 +2254,49 @@ async function loadUserProfile(user) {
     }
 
 
-    await loadPrayerCount(
-        user.uid
-    );
+    
+    // Automatically register approved members in CYS Connect.
+    try {
+        const memberSnapshot = await getDoc(
+            doc(db, "cysMembers", user.uid)
+        );
 
+        const isAdmin = user.uid === "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
+        const isApproved =
+            memberSnapshot.exists() &&
+            memberSnapshot.data().status === "approved";
 
+        if (isApproved || isAdmin) {
+            const userSnapshot = await getDoc(
+                doc(db, "users", user.uid)
+            );
+
+            const savedName = userSnapshot.exists()
+                ? userSnapshot.data().displayName
+                : "";
+
+            const displayName = String(
+                savedName || user.displayName || "CYS Member"
+            ).trim().slice(0, 60);
+
+            await setDoc(
+                doc(db, "cysChatProfiles", user.uid),
+                {
+                    uid: user.uid,
+                    displayName: displayName,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            console.log("CYS Connect profile synchronized:", user.uid);
+        }
+    } catch (error) {
+        console.error("CYS Connect profile synchronization failed:", error);
+    }
+
+    await loadPrayerCount(user.uid);
     await loadEventCount();
-
-
-}
 
 
 /* =========================================================
