@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1114,31 +1115,66 @@ function renderAttachment(attachment) {
 
 // Reporting messages.
 $("messages").addEventListener("click",async event=>{
-    const messageId = event.target.dataset.reportMessage;
-    const reportedUserId = event.target.dataset.reportUser;
-    if (!messageId || !reportedUserId) return;
+    const button = event.target.closest("[data-report-message]");
+    if (!button) return;
+
+    const messageId = button.dataset.reportMessage;
+    const reportedUserId = button.dataset.reportUser;
+
+    if (!currentUser || !activeChatId || !messageId || !reportedUserId) return;
+
     const reason = prompt("Why are you reporting this message?\n\nEnter: harassment, inappropriate, spam, or other");
     if (!reason) return;
+
     const normalized = reason.trim().toLowerCase();
     const allowed = ["harassment","inappropriate","spam","other"];
+
     if (!allowed.includes(normalized)) {
         notice("Please enter one of these reasons: harassment, inappropriate, spam, or other.");
         return;
     }
+
     const details = prompt("Optional: add a little more information (or leave blank).") || "";
+
     try {
+        const messageSnap = await getDoc(
+            doc(db,"cysChats",activeChatId,"messages",messageId)
+        );
+
+        if (!messageSnap.exists()) {
+            throw new Error("The reported message could not be found.");
+        }
+
+        const messageData = messageSnap.data();
+
+        if (messageData.senderId !== reportedUserId) {
+            throw new Error("The message details changed. Refresh and try again.");
+        }
+
         await addDoc(collection(db,"cysMessageReports"),{
             chatId:activeChatId,
             messageId,
+            messageText:messageData.text || "",
+            messageAttachment:messageData.attachment || null,
             reportedBy:currentUser.uid,
+            reporterName:memberProfiles[currentUser.uid]?.displayName
+                || currentUser.displayName
+                || currentUser.email
+                || "CYS Member",
             reportedUserId,
+            reportedUserName:memberProfiles[reportedUserId]?.displayName
+                || messageData.senderName
+                || "CYS Member",
             reason:normalized,
             details:details.slice(0,500),
             status:"open",
             createdAt:serverTimestamp()
         });
+
         notice("Thank you. Your report has been sent to CYS administrators.");
-    } catch(error) { notice(fail(error)); }
+    } catch(error) {
+        notice(fail(error));
+    }
 });
 
 // Membership request and invitation handling.
@@ -1261,27 +1297,122 @@ $("copyInviteButton").addEventListener("click",async()=>{
 // Administrator report review.
 function startReports() {
     if (stopReports) stopReports();
-    stopReports=onSnapshot(
-        query(collection(db,"cysMessageReports"),orderBy("createdAt","desc"),limit(50)),
+
+    stopReports = onSnapshot(
+        query(
+            collection(db,"cysMessageReports"),
+            orderBy("createdAt","desc"),
+            limit(50)
+        ),
         snapshot=>{
             if (snapshot.empty) {
-                $("reportList").innerHTML='<div class="empty">No message reports have been submitted.</div>';
+                $("reportList").innerHTML =
+                    '<div class="empty">No message reports have been submitted.</div>';
                 return;
             }
-            $("reportList").innerHTML=snapshot.docs.map(d=>{
-                const r=d.data();
-                return `<div class="list-item">
-                    <div class="item-top">
-                        <div class="item-name">${esc(r.reason||"Report")}</div>
-                        <span class="badge">${esc(r.status||"open").toUpperCase()}</span>
+
+            $("reportList").innerHTML = snapshot.docs.map(d=>{
+                const r = d.data();
+
+                return `
+                    <div class="list-item" style="padding:17px;">
+
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                            <div class="item-name">Reported Message</div>
+                            <span class="badge">${esc((r.status || "open").toUpperCase())}</span>
+                        </div>
+
+                        <div style="margin-top:13px;padding:13px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--border);">
+                            <div class="section-label">Message content</div>
+                            <div style="font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;">
+                                ${r.messageText
+                                    ? esc(r.messageText)
+                                    : '<span style="color:var(--muted2);">Message content was not saved for this older report.</span>'}
+                            </div>
+
+                            ${r.messageAttachment?.url
+                                ? `<div style="margin-top:10px;">
+                                    <a href="${esc(r.messageAttachment.url)}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="secondary small">
+                                       View attachment: ${esc(r.messageAttachment.name || "Attachment")}
+                                    </a>
+                                   </div>`
+                                : ""}
+                        </div>
+
+                        <div style="margin-top:14px;display:grid;gap:10px;">
+                            <div>
+                                <div class="section-label">Who reported it</div>
+                                <div class="item-name">${esc(r.reporterName || r.reportedBy || "Unknown member")}</div>
+                                ${r.reportedBy ? `<div class="item-meta">Account ID: ${esc(r.reportedBy)}</div>` : ""}
+                            </div>
+
+                            <div>
+                                <div class="section-label">Who was reported</div>
+                                <div class="item-name">${esc(r.reportedUserName || r.reportedUserId || "Unknown member")}</div>
+                                ${r.reportedUserId ? `<div class="item-meta">Account ID: ${esc(r.reportedUserId)}</div>` : ""}
+                            </div>
+
+                            <div>
+                                <div class="section-label">Reason for report</div>
+                                <div class="item-name">${esc(r.reason || "Not specified")}</div>
+                            </div>
+
+                            ${r.details ? `
+                                <div>
+                                    <div class="section-label">Additional details</div>
+                                    <div class="description">${esc(r.details)}</div>
+                                </div>
+                            ` : ""}
+
+                            <div class="item-meta">Report ID: ${esc(d.id)}</div>
+                        </div>
+
+                        <div class="actions">
+                            <button
+                                type="button"
+                                class="small"
+                                style="color:#ffb0b0;border-color:rgba(255,100,100,.3);"
+                                data-delete-report="${esc(d.id)}">
+                                Delete Report
+                            </button>
+                        </div>
                     </div>
-                    <div class="item-meta">Reported member: ${esc(r.reportedUserId||"")}<br>Chat: ${esc(r.chatId||"")}<br>Message: ${esc(r.messageId||"")}</div>
-                    ${r.details?`<div class="admin-report">${esc(r.details)}</div>`:""}
-                </div>`;
+                `;
             }).join("");
-        },error=>$("reportList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
+        },
+        error => {
+            $("reportList").innerHTML =
+                `<div class="empty">${esc(fail(error))}</div>`;
+        }
     );
 }
+
+$("reportList").addEventListener("click", async event => {
+    const button = event.target.closest("[data-delete-report]");
+
+    if (!button || !isAdmin()) return;
+
+    const reportId = button.dataset.deleteReport;
+
+    if (!confirm(
+        "Are you sure you want to permanently delete this report? This cannot be undone."
+    )) {
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        await deleteDoc(doc(db,"cysMessageReports",reportId));
+        notice("Report successfully deleted.");
+    } catch (error) {
+        button.disabled = false;
+        notice(fail(error));
+    }
+});
 
 // Authentication state: same Firebase Auth session as profile.html.
 onAuthStateChanged(auth,async user=>{
