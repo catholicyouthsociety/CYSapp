@@ -665,8 +665,6 @@ async function openDirectMessage(otherUid) {
         return;
     }
     try {
-        // The directory contains profiles synchronized only for approved members.
-        // Do not read another member's private cysMembers document here.
         if (!memberProfiles[otherUid]) {
             throw new Error("That member is no longer in the directory. Refresh the page and try again.");
         }
@@ -697,8 +695,6 @@ async function openDirectMessage(otherUid) {
             chatData = existing.data();
         }
 
-        // Add the chat locally before selecting it. The realtime query may not
-        // have delivered its first snapshot yet when the Message button is clicked.
         const localChat = {id:chatId,...chatData};
         const existingIndex = chats.findIndex(chat=>chat.id===chatId);
         if (existingIndex >= 0) {
@@ -1114,6 +1110,120 @@ function renderAttachment(attachment) {
 }
 
 // Reporting messages.
+function chooseReportReason() {
+    return new Promise(resolve => {
+        const overlay = document.createElement("div");
+        overlay.style.cssText = `
+            position:fixed;
+            inset:0;
+            z-index:1000;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            background:rgba(0,0,0,.72);
+            backdrop-filter:blur(8px);
+        `;
+
+        const panel = document.createElement("div");
+        panel.style.cssText = `
+            width:min(100%,380px);
+            padding:24px;
+            border-radius:20px;
+            background:#091b3b;
+            border:1px solid rgba(241,217,155,.25);
+            box-shadow:0 20px 60px rgba(0,0,0,.45);
+        `;
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Report message";
+        heading.style.cssText = "font-size:19px;margin-bottom:9px;color:#f9f8f4;";
+
+        const description = document.createElement("p");
+        description.textContent = "Why are you reporting this message? Choose the reason that best describes the issue.";
+        description.style.cssText = "font-size:13px;line-height:1.6;color:rgba(255,255,255,.66);margin-bottom:17px;";
+
+        const select = document.createElement("select");
+        select.style.cssText = `
+            width:100%;
+            min-height:48px;
+            padding:11px 13px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,.18);
+            background:#102956;
+            color:white;
+            outline:none;
+            font-size:14px;
+        `;
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select a reason…";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        select.appendChild(placeholder);
+
+        [
+            ["harassment","Harassment"],
+            ["inappropriate","Inappropriate content"],
+            ["spam","Spam"],
+            ["other","Other"]
+        ].forEach(([value,label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            select.appendChild(option);
+        });
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:9px;margin-top:19px;";
+
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.textContent = "Cancel";
+        cancel.style.cssText = `
+            flex:1;min-height:43px;border-radius:12px;
+            color:white;background:rgba(255,255,255,.07);
+            border:1px solid rgba(255,255,255,.16);
+            font-size:12px;font-weight:750;
+        `;
+
+        const continueButton = document.createElement("button");
+        continueButton.type = "button";
+        continueButton.textContent = "Continue";
+        continueButton.style.cssText = `
+            flex:1;min-height:43px;border:0;border-radius:12px;
+            color:#211a0d;background:linear-gradient(135deg,#f1d99b,#d7b66d);
+            font-size:12px;font-weight:750;
+        `;
+
+        function close(value) {
+            overlay.remove();
+            resolve(value);
+        }
+
+        cancel.addEventListener("click", () => close(null));
+
+        continueButton.addEventListener("click", () => {
+            if (!select.value) {
+                select.focus();
+                return;
+            }
+            close(select.value);
+        });
+
+        overlay.addEventListener("click", event => {
+            if (event.target === overlay) close(null);
+        });
+
+        actions.append(cancel,continueButton);
+        panel.append(heading,description,select,actions);
+        overlay.appendChild(panel);
+        document.body.appendChild(overlay);
+        select.focus();
+    });
+}
+
 $("messages").addEventListener("click",async event=>{
     const button = event.target.closest("[data-report-message]");
     if (!button) return;
@@ -1123,16 +1233,8 @@ $("messages").addEventListener("click",async event=>{
 
     if (!currentUser || !activeChatId || !messageId || !reportedUserId) return;
 
-    const reason = prompt("Why are you reporting this message?\n\nEnter: harassment, inappropriate, spam, or other");
-    if (!reason) return;
-
-    const normalized = reason.trim().toLowerCase();
-    const allowed = ["harassment","inappropriate","spam","other"];
-
-    if (!allowed.includes(normalized)) {
-        notice("Please enter one of these reasons: harassment, inappropriate, spam, or other.");
-        return;
-    }
+    const normalized = await chooseReportReason();
+    if (!normalized) return;
 
     const details = prompt("Optional: add a little more information (or leave blank).") || "";
 
