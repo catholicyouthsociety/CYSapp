@@ -193,7 +193,7 @@ textarea.field { min-height:85px; resize:vertical; }
     flex:1; min-height:360px; max-height:520px; overflow-y:auto;
     padding:18px; display:flex; flex-direction:column; gap:11px;
 }
-.message { max-width:min(78%,520px); align-self:flex-start; }
+.message { max-width:min(78%,520px); align-self:flex-start; position:relative; }
 .message.mine { align-self:flex-end; }
 .message-author { color:var(--goldLight); font-size:10px; margin:0 0 5px 4px; }
 .message-bubble {
@@ -247,6 +247,56 @@ textarea.field { min-height:85px; resize:vertical; }
 }
 .admin-report { margin-top:9px; padding:10px; border-radius:10px; background:rgba(0,0,0,.2); font-size:11px; line-height:1.5; }
 
+/* MESSAGE REACTIONS */
+.message-reactions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    margin:7px 3px 0;
+}
+.reaction-chip {
+    min-height:27px;
+    padding:3px 8px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    border-radius:999px;
+    color:white;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.13);
+    font-size:12px;
+}
+.reaction-chip.mine {
+    color:var(--goldLight);
+    background:rgba(215,182,109,.17);
+    border-color:rgba(241,217,155,.55);
+}
+.reaction-picker {
+    position:absolute;
+    z-index:20;
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    width:max-content;
+    max-width:min(280px,calc(100vw - 40px));
+    padding:9px;
+    border-radius:15px;
+    background:#102956;
+    border:1px solid rgba(241,217,155,.35);
+    box-shadow:0 10px 35px rgba(0,0,0,.4);
+}
+.reaction-picker button {
+    width:35px;
+    height:35px;
+    border:0;
+    border-radius:9px;
+    background:rgba(255,255,255,.08);
+    font-size:20px;
+}
+.reaction-picker button:hover {
+    background:rgba(215,182,109,.2);
+}
 @media(max-width:800px) {
     .messaging-grid { grid-template-columns:1fr; min-height:0; }
     .chat-sidebar { max-height:300px; overflow-y:auto; }
@@ -481,6 +531,13 @@ let readListeners = {};
 let readTimes = {};
 let blockedUsers = new Set();
 let selectedAttachment = null;
+let reactionListeners = {};
+let messageReactions = {};
+let reactionPressTimer = null;
+let reactionPressTarget = null;
+let reactionPressStart = null;
+const REACTION_EMOJIS = ["❤️","😂","😮","😢","🙏","👍","👎","🎉","🔥","🥰"];
+const REACTION_HOLD_MS = 500;
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const ALLOWED_ATTACHMENT_TYPES = new Set([
     "image/png","image/jpeg","image/gif","image/webp","application/pdf","text/plain",
@@ -540,10 +597,17 @@ function stopListener(name) {
     if (name === "invites" && stopInvites) stopInvites();
     if (name === "blocked" && stopBlocked) stopBlocked();
 }
+function stopReactionListeners() {
+    Object.values(reactionListeners).forEach(fn=>fn());
+    reactionListeners = {};
+    messageReactions = {};
+    closeReactionPicker();
+}
 function stopAllListeners() {
     ["chats","directory","messages","reports","requests","invites","blocked"].forEach(stopListener);
     Object.values(readListeners).forEach(fn=>fn());
     readListeners = {};
+    stopReactionListeners();
 }
 
 async function refreshMembership(user) {
@@ -766,6 +830,8 @@ async function selectChat(chatId) {
     renderChats();
 
     stopListener("messages");
+    stopReactionListeners();
+
     const messagesQuery = query(
         collection(db,"cysChats",chatId,"messages"),
         orderBy("createdAt","asc"),
@@ -773,6 +839,7 @@ async function selectChat(chatId) {
     );
     stopMessages = onSnapshot(messagesQuery,snapshot=>{
         const items = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+        syncReactionListeners(items,chatId);
         renderMessages(items);
         markRead(chatId);
     },error=>{
@@ -798,6 +865,170 @@ function updateChatHeader() {
         $("groupAdminPanel").classList.add("hidden");
     }
 }
+
+/* MESSAGE REACTION FUNCTIONS */
+function syncReactionListeners(items,chatId) {
+    const messageIds = new Set(items.map(message=>message.id));
+
+    Object.keys(reactionListeners).forEach(messageId=>{
+        if (!messageIds.has(messageId)) {
+            reactionListeners[messageId]();
+            delete reactionListeners[messageId];
+            delete messageReactions[messageId];
+        }
+    });
+
+    items.forEach(message=>{
+        if (reactionListeners[message.id]) return;
+
+        const reactionsRef = collection(
+            db,"cysChats",chatId,"messages",message.id,"reactions"
+        );
+
+        reactionListeners[message.id] = onSnapshot(reactionsRef,snapshot=>{
+            messageReactions[message.id] = snapshot.docs.map(d=>({
+                id:d.id,
+                ...d.data()
+            }));
+
+            const reactionHost = $("messages").querySelector(
+                `[data-reactions-for="${CSS.escape(message.id)}"]`
+            );
+
+            if (reactionHost) {
+                reactionHost.innerHTML = renderReactionChips(message.id);
+                reactionHost.classList.toggle(
+                    "hidden",
+                    !messageReactions[message.id].length
+                );
+            }
+        },error=>{
+            console.warn("Could not load message reactions:",error);
+        });
+    });
+}
+
+function renderReactionChips(messageId) {
+    const reactions = messageReactions[messageId] || [];
+    const counts = {};
+
+    reactions.forEach(reaction=>{
+        if (!REACTION_EMOJIS.includes(reaction.emoji)) return;
+        counts[reaction.emoji] = (counts[reaction.emoji] || 0) + 1;
+    });
+
+    return Object.entries(counts).map(([emoji,count])=>{
+        const mine = reactions.some(reaction=>
+            reaction.uid === currentUser?.uid && reaction.emoji === emoji
+        );
+
+        return `
+            <button
+                type="button"
+                class="reaction-chip ${mine?"mine":""}"
+                data-reaction-message="${esc(messageId)}"
+                data-reaction-emoji="${esc(emoji)}"
+                aria-label="${count} ${esc(emoji)} reactions">
+                ${emoji} ${count}
+            </button>
+        `;
+    }).join("");
+}
+
+async function toggleReaction(messageId,emoji) {
+    if (!currentUser || !activeChatId || !REACTION_EMOJIS.includes(emoji)) return;
+
+    const reactionRef = doc(
+        db,
+        "cysChats",activeChatId,
+        "messages",messageId,
+        "reactions",currentUser.uid
+    );
+
+    try {
+        const existing = await getDoc(reactionRef);
+
+        if (existing.exists() && existing.data().emoji === emoji) {
+            await deleteDoc(reactionRef);
+        } else {
+            await setDoc(reactionRef,{
+                uid:currentUser.uid,
+                emoji,
+                updatedAt:serverTimestamp()
+            });
+        }
+    } catch(error) {
+        notice(fail(error));
+    }
+}
+
+function closeReactionPicker() {
+    document.querySelectorAll(".reaction-picker").forEach(picker=>picker.remove());
+}
+
+function openReactionPicker(messageId) {
+    const messageElement = [...$("messages").querySelectorAll(".message")]
+        .find(element=>element.dataset.messageId === messageId);
+
+    if (!messageElement) return;
+
+    closeReactionPicker();
+
+    const picker = document.createElement("div");
+    picker.className = "reaction-picker";
+    picker.setAttribute("role","group");
+    picker.setAttribute("aria-label","Choose a reaction");
+
+    REACTION_EMOJIS.forEach(emoji=>{
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = emoji;
+        button.setAttribute("aria-label",`React with ${emoji}`);
+
+        button.addEventListener("click",async event=>{
+            event.stopPropagation();
+            closeReactionPicker();
+            await toggleReaction(messageId,emoji);
+        });
+
+        picker.appendChild(button);
+    });
+
+    messageElement.appendChild(picker);
+
+    const messageRect = messageElement.getBoundingClientRect();
+    const pickerRect = picker.getBoundingClientRect();
+    const messagesRect = $("messages").getBoundingClientRect();
+
+    let top = messageElement.offsetHeight + 5;
+    if (messageRect.bottom + pickerRect.height + 8 > messagesRect.bottom) {
+        top = -pickerRect.height - 5;
+    }
+
+    picker.style.top = `${top}px`;
+    picker.style.left = "0";
+
+    requestAnimationFrame(()=>{
+        const rect = picker.getBoundingClientRect();
+
+        if (rect.right > window.innerWidth - 10) {
+            picker.style.left = `${Math.max(0,window.innerWidth - rect.width - messageRect.left - 10)}px`;
+        }
+        if (rect.left < 10) {
+            picker.style.left = `${10 - messageRect.left}px`;
+        }
+    });
+}
+
+function cancelReactionPress() {
+    if (reactionPressTimer) {
+        clearTimeout(reactionPressTimer);
+        reactionPressTimer = null;
+    }
+    reactionPressTarget = null;
+    reactionPressStart = null;
+}
+
 function renderMessages(items) {
     if (!items.length) {
         $("messages").innerHTML = '<div class="empty">This conversation is ready. Send the first message!</div>';
@@ -805,11 +1036,18 @@ function renderMessages(items) {
     }
     $("messages").innerHTML = items.map(message=>{
         const mine = message.senderId === currentUser.uid;
+        const reactions = messageReactions[message.id] || [];
+
         return `
-          <div class="message ${mine?"mine":""}">
+          <div class="message ${mine?"mine":""}" data-message-id="${esc(message.id)}">
             ${mine?"":`<div class="message-author">${esc(message.senderName||"CYS Member")}</div>`}
             <div class="message-bubble">${esc(message.text || "")}
               ${message.attachment ? renderAttachment(message.attachment) : ""}
+            </div>
+            <div
+                class="message-reactions ${reactions.length?"":"hidden"}"
+                data-reactions-for="${esc(message.id)}">
+                ${renderReactionChips(message.id)}
             </div>
             <div class="message-time">${esc(dateLabel(message.createdAt))}</div>
             ${mine?"":`<div class="message-tools"><button data-report-message="${esc(message.id)}" data-report-user="${esc(message.senderId)}">Report message</button></div>`}
@@ -818,6 +1056,79 @@ function renderMessages(items) {
     }).join("");
     $("messages").scrollTop = $("messages").scrollHeight;
 }
+
+/* Long press on touch devices and right-click on desktop to react. */
+$("messages").addEventListener("pointerdown",event=>{
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.target.closest("button,a,input,textarea,select")) return;
+
+    const messageElement = event.target.closest(".message[data-message-id]");
+    if (!messageElement) return;
+
+    cancelReactionPress();
+    closeReactionPicker();
+
+    reactionPressTarget = messageElement.dataset.messageId;
+    reactionPressStart = {x:event.clientX,y:event.clientY};
+
+    const messageId = reactionPressTarget;
+
+    reactionPressTimer = setTimeout(()=>{
+        if (reactionPressTarget === messageId) {
+            openReactionPicker(messageId);
+            reactionPressTimer = null;
+            reactionPressTarget = null;
+            reactionPressStart = null;
+        }
+    },REACTION_HOLD_MS);
+});
+
+$("messages").addEventListener("pointermove",event=>{
+    if (!reactionPressTimer || !reactionPressStart) return;
+
+    const dx = event.clientX - reactionPressStart.x;
+    const dy = event.clientY - reactionPressStart.y;
+
+    if (Math.hypot(dx,dy) > 10) {
+        cancelReactionPress();
+    }
+});
+
+$("messages").addEventListener("pointerup",cancelReactionPress);
+$("messages").addEventListener("pointercancel",cancelReactionPress);
+$("messages").addEventListener("pointerleave",cancelReactionPress);
+
+$("messages").addEventListener("contextmenu",event=>{
+    const messageElement = event.target.closest(".message[data-message-id]");
+    if (!messageElement || event.target.closest("a,button")) return;
+
+    event.preventDefault();
+    cancelReactionPress();
+    openReactionPicker(messageElement.dataset.messageId);
+});
+
+$("messages").addEventListener("click",async event=>{
+    const reactionButton = event.target.closest("[data-reaction-message]");
+    if (reactionButton) {
+        event.stopPropagation();
+        const messageId = reactionButton.dataset.reactionMessage;
+        const emoji = reactionButton.dataset.reactionEmoji;
+        await toggleReaction(messageId,emoji);
+        return;
+    }
+
+    if (!event.target.closest(".reaction-picker")) {
+        closeReactionPicker();
+    }
+});
+
+document.addEventListener("click",event=>{
+    if (!event.target.closest(".reaction-picker") &&
+        !event.target.closest(".message")) {
+        closeReactionPicker();
+    }
+});
+
 async function markRead(chatId) {
     try {
         await setDoc(doc(db,"cysChats",chatId,"reads",currentUser.uid),{
