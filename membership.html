@@ -205,6 +205,16 @@ textarea.field { min-height:85px; resize:vertical; }
     border:0; border-radius:15px 15px 4px 15px;
 }
 .message-time { font-size:9px; color:var(--muted2); margin:4px 4px 0; }
+.message-attachment { display:block; margin-top:8px; padding:9px 11px; border-radius:10px; background:rgba(0,0,0,.14); font-size:11px; overflow-wrap:anywhere; }
+.message-attachment img { display:block; max-width:min(260px,100%); max-height:220px; object-fit:contain; border-radius:8px; margin-bottom:7px; }
+.composer-tools { display:flex; align-items:center; flex-wrap:wrap; gap:7px; padding:0 13px 12px; }
+.composer-tools button { min-height:32px; padding:0 10px; }
+#emojiPicker { display:flex; flex-wrap:wrap; gap:5px; padding:10px 13px; border-top:1px solid var(--border); }
+#emojiPicker button { border:0; background:rgba(255,255,255,.08); border-radius:8px; min-width:32px; min-height:32px; font-size:18px; }
+#attachmentName { color:var(--muted2); font-size:10px; align-self:center; }
+.group-admin-panel { margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:12px; background:rgba(0,0,0,.13); }
+.group-admin-panel .member-choice { margin-top:6px; }
+.blocked-list { margin-top:12px; }
 .message-tools { display:flex; gap:8px; margin:5px 4px 0; }
 .message-tools button {
     color:var(--muted2); background:none; border:0; font-size:10px;
@@ -355,13 +365,26 @@ textarea.field { min-height:85px; resize:vertical; }
                         <button class="secondary small" id="blockButton">Block</button>
                     </div>
                 </div>
+                <div id="groupAdminPanel" class="group-admin-panel hidden">
+                    <strong style="font-size:12px;">Group chat administrators</strong>
+                    <p class="description">The main CYS administrator can appoint or remove administrators for this group chat.</p>
+                    <div id="groupAdminChoices"></div>
+                    <div class="actions"><button class="small gold" id="saveGroupAdminsButton">Save group administrators</button></div>
+                </div>
                 <div class="messages" id="messages">
                     <div class="empty">Loading messages…</div>
                 </div>
                 <form class="composer" id="messageForm">
-                    <textarea id="messageInput" maxlength="2000" rows="1" placeholder="Write a message…" required></textarea>
+                    <textarea id="messageInput" maxlength="2000" rows="1" placeholder="Write a message…"></textarea>
                     <button class="primary" id="sendButton" type="submit">Send</button>
                 </form>
+                <div class="composer-tools">
+                    <button type="button" class="secondary small" id="emojiToggle">😊 Emoji</button>
+                    <button type="button" class="secondary small" id="attachmentButton">＋ Attach file</button>
+                    <input type="file" id="attachmentInput" class="hidden" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+                    <span id="attachmentName"></span>
+                </div>
+                <div id="emojiPicker" class="hidden"></div>
             </div>
         </section>
     </div>
@@ -376,6 +399,10 @@ textarea.field { min-height:85px; resize:vertical; }
     <div id="memberDirectory" class="list" style="margin-top:13px;">
         <div class="empty">Loading members…</div>
     </div>
+    <div class="divider"></div>
+    <h3>Blocked members</h3>
+    <p class="description">Members you have blocked cannot send you direct messages. Unblocking keeps your conversation history.</p>
+    <div id="blockedDirectory" class="list blocked-list"><div class="empty">No blocked members.</div></div>
 </section>
 
 <!-- ADMIN REPORT REVIEW -->
@@ -416,9 +443,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebas
 import {
     getFirestore, doc, getDoc, setDoc, addDoc, collection, query,
     where, orderBy, onSnapshot, serverTimestamp, writeBatch,
-    runTransaction, limit, updateDoc
+    runTransaction, limit, updateDoc, deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-storage.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDEK03cCOFNwDNPasvBHRK70h2Jxv_R12Y",
@@ -433,6 +461,7 @@ const ADMIN_UID = "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+const storage = getStorage(app);
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
@@ -446,9 +475,18 @@ let stopMessages = null;
 let stopReports = null;
 let stopRequests = null;
 let stopInvites = null;
+let stopBlocked = null;
 let readListeners = {};
 let readTimes = {};
 let blockedUsers = new Set();
+let selectedAttachment = null;
+const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+const ALLOWED_ATTACHMENT_TYPES = new Set([
+    "image/png","image/jpeg","image/gif","image/webp","application/pdf","text/plain",
+    "application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"
+]);
 
 function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -499,9 +537,10 @@ function stopListener(name) {
     if (name === "reports" && stopReports) stopReports();
     if (name === "requests" && stopRequests) stopRequests();
     if (name === "invites" && stopInvites) stopInvites();
+    if (name === "blocked" && stopBlocked) stopBlocked();
 }
 function stopAllListeners() {
-    ["chats","directory","messages","reports","requests","invites"].forEach(stopListener);
+    ["chats","directory","messages","reports","requests","invites","blocked"].forEach(stopListener);
     Object.values(readListeners).forEach(fn=>fn());
     readListeners = {};
 }
@@ -578,6 +617,7 @@ function startDirectory() {
         snapshot.forEach(d=>memberProfiles[d.id]=d.data());
         renderDirectory();
         renderGroupChoices();
+        renderBlockedDirectory();
         renderChats();
         if (activeChatId) updateChatHeader();
     },error=>notice(fail(error)));
@@ -748,11 +788,17 @@ function updateChatHeader() {
     $("activeChatTitle").textContent = chatTitle(chat);
     if (chat.type === "group") {
         const names = (chat.memberIds||[]).map(uid=>memberProfiles[uid]?.displayName||"Member");
-        $("activeChatSubtitle").textContent = `${names.length} members • Group conversation`;
+        const admins = Array.isArray(chat.groupAdmins) ? chat.groupAdmins : [chat.createdBy];
+        $("activeChatSubtitle").textContent = `${names.length} members • Group chat • ${admins.length} admin${admins.length===1?"":"s"}`;
         $("blockButton").classList.add("hidden");
+        $("groupAdminPanel").classList.toggle("hidden", !isAdmin());
+        renderGroupAdminChoices(chat);
     } else {
         $("activeChatSubtitle").textContent = "Direct conversation";
         $("blockButton").classList.remove("hidden");
+        const otherUid = (chat.memberIds||[]).find(uid=>uid!==currentUser.uid);
+        $("blockButton").textContent = blockedUsers.has(otherUid) ? "Unblock" : "Block";
+        $("groupAdminPanel").classList.add("hidden");
     }
 }
 function renderMessages(items) {
@@ -765,7 +811,9 @@ function renderMessages(items) {
         return `
           <div class="message ${mine?"mine":""}">
             ${mine?"":`<div class="message-author">${esc(message.senderName||"CYS Member")}</div>`}
-            <div class="message-bubble">${esc(message.text)}</div>
+            <div class="message-bubble">${esc(message.text || "")}
+              ${message.attachment ? renderAttachment(message.attachment) : ""}
+            </div>
             <div class="message-time">${esc(dateLabel(message.createdAt))}</div>
             ${mine?"":`<div class="message-tools"><button data-report-message="${esc(message.id)}" data-report-user="${esc(message.senderId)}">Report message</button></div>`}
           </div>
@@ -808,27 +856,40 @@ $("messageForm").addEventListener("submit",async event=>{
     event.preventDefault();
     const text = $("messageInput").value.trim();
     const chat = chats.find(c=>c.id===activeChatId);
-    if (!text || !chat) return;
-
+    if (!chat || (!text && !selectedAttachment)) return;
+    if (chat.type === "direct") {
+        const otherUid = chat.memberIds.find(uid=>uid!==currentUser.uid);
+        if (blockedUsers.has(otherUid)) {
+            notice("You have blocked this member. Unblock them before sending messages.");
+            return;
+        }
+    }
     const button = $("sendButton");
     button.disabled = true;
     try {
+        let attachment = null;
+        if (selectedAttachment) attachment = await uploadChatAttachment(chat.id, selectedAttachment);
+        const messageText = text.slice(0,2000);
         const batch = writeBatch(db);
         const messageRef = doc(collection(db,"cysChats",chat.id,"messages"));
         const profile = memberProfiles[currentUser.uid] || {};
         batch.set(messageRef,{
             senderId:currentUser.uid,
             senderName:profile.displayName || currentUser.displayName || "CYS Member",
-            text,
+            text:messageText,
+            ...(attachment ? {attachment} : {}),
             createdAt:serverTimestamp()
         });
         batch.update(doc(db,"cysChats",chat.id),{
-            lastMessage:text.slice(0,160),
+            lastMessage:attachment ? (messageText ? `${messageText} · 📎 ${attachment.name}` : `📎 ${attachment.name}`).slice(0,160) : messageText.slice(0,160),
             lastMessageBy:currentUser.uid,
             lastMessageAt:serverTimestamp()
         });
         await batch.commit();
         $("messageInput").value = "";
+        selectedAttachment = null;
+        $("attachmentInput").value = "";
+        $("attachmentName").textContent = "";
     } catch(error) {
         notice(fail(error));
     } finally {
@@ -884,6 +945,7 @@ $("createGroupButton").addEventListener("click",async()=>{
             groupName:name,
             memberIds:ids,
             createdBy:currentUser.uid,
+            groupAdmins:[currentUser.uid],
             createdAt:serverTimestamp(),
             lastMessage:"",
             lastMessageBy:"",
@@ -897,6 +959,7 @@ $("createGroupButton").addEventListener("click",async()=>{
             groupName:name,
             memberIds:ids,
             createdBy:currentUser.uid,
+            groupAdmins:[currentUser.uid],
             lastMessage:"",
             lastMessageBy:"",
             lastMessageAt:null
@@ -911,27 +974,142 @@ $("createGroupButton").addEventListener("click",async()=>{
     }
 });
 
-// Block a direct-message partner. Blocking also prevents new direct messages.
+// Block and unblock a direct-message partner without deleting conversation history.
 $("blockButton").addEventListener("click",async()=>{
     const chat = chats.find(c=>c.id===activeChatId);
     if (!chat || chat.type!=="direct") return;
     const otherUid = chat.memberIds.find(uid=>uid!==currentUser.uid);
     const otherName = memberProfiles[otherUid]?.displayName || "this member";
-    if (!confirm(`Block ${otherName}? You will no longer be able to send direct messages to each other.`)) return;
+    const blockRef = doc(db,"cysBlocks",currentUser.uid,"blocked",otherUid);
     try {
-        await setDoc(doc(db,"cysBlocks",currentUser.uid,"blocked",otherUid),{
-            uid:otherUid,
-            createdAt:serverTimestamp()
-        });
-        blockedUsers.add(otherUid);
-        notice(`${otherName} has been blocked.`);
+        if (blockedUsers.has(otherUid)) {
+            if (!confirm(`Unblock ${otherName}? Your existing conversation will remain saved.`)) return;
+            await deleteDoc(blockRef);
+            blockedUsers.delete(otherUid);
+            notice(`${otherName} has been unblocked. Your conversation history is still saved.`);
+        } else {
+            if (!confirm(`Block ${otherName}? You will no longer be able to send direct messages to each other.`)) return;
+            await setDoc(blockRef,{uid:otherUid,createdAt:serverTimestamp()});
+            blockedUsers.add(otherUid);
+            notice(`${otherName} has been blocked.`);
+        }
+        updateChatHeader();
+        renderBlockedDirectory();
     } catch(error) { notice(fail(error)); }
 });
 
 function startBlockedList() {
-    onSnapshot(collection(db,"cysBlocks",currentUser.uid,"blocked"),snapshot=>{
+    if (stopBlocked) stopBlocked();
+    stopBlocked = onSnapshot(collection(db,"cysBlocks",currentUser.uid,"blocked"),snapshot=>{
         blockedUsers = new Set(snapshot.docs.map(d=>d.id));
+        renderBlockedDirectory();
+        if (activeChatId) updateChatHeader();
     },error=>console.warn("Block list:",error));
+}
+
+function renderBlockedDirectory() {
+    const host = $("blockedDirectory");
+    if (!host) return;
+    const people = [...blockedUsers].map(uid=>({uid,...(memberProfiles[uid]||{})}));
+    if (!people.length) {
+        host.innerHTML = '<div class="empty">You have not blocked anyone.</div>';
+        return;
+    }
+    host.innerHTML = people.map(person=>`
+        <div class="list-item">
+          <div class="item-name">${esc(person.displayName||"CYS Member")}</div>
+          <div class="item-actions"><button class="small gold" data-unblock-user="${esc(person.uid)}">Unblock</button></div>
+        </div>`).join("");
+}
+$("blockedDirectory").addEventListener("click",async event=>{
+    const button = event.target.closest("[data-unblock-user]");
+    if (!button) return;
+    const uid = button.dataset.unblockUser;
+    const name = memberProfiles[uid]?.displayName || "this member";
+    if (!confirm(`Unblock ${name}? Your conversation history will remain saved.`)) return;
+    try {
+        await deleteDoc(doc(db,"cysBlocks",currentUser.uid,"blocked",uid));
+        blockedUsers.delete(uid);
+        renderBlockedDirectory();
+        if (activeChatId) updateChatHeader();
+        notice(`${name} has been unblocked.`);
+    } catch(error) { notice(fail(error)); }
+});
+
+// Group administrator appointment is controlled exclusively by the main CYS admin.
+function renderGroupAdminChoices(chat) {
+    if (!isAdmin() || chat?.type!=="group") return;
+    const admins = new Set(Array.isArray(chat.groupAdmins) ? chat.groupAdmins : [chat.createdBy]);
+    const members = (chat.memberIds||[]).map(uid=>({
+        uid, displayName:memberProfiles[uid]?.displayName || (uid===currentUser.uid ? "You" : "CYS Member")
+    }));
+    $("groupAdminChoices").innerHTML = members.map(member=>`
+        <label class="member-choice">
+          <input type="checkbox" class="group-admin-check" value="${esc(member.uid)}" ${admins.has(member.uid)?"checked":""}>
+          <span>${esc(member.displayName)}${member.uid===chat.createdBy?" • Creator":""}</span>
+        </label>`).join("");
+}
+$("saveGroupAdminsButton").addEventListener("click",async()=>{
+    const chat = chats.find(c=>c.id===activeChatId);
+    if (!isAdmin() || !chat || chat.type!=="group") return;
+    const admins = [...document.querySelectorAll(".group-admin-check:checked")].map(el=>el.value);
+    if (!admins.includes(chat.createdBy)) admins.push(chat.createdBy);
+    try {
+        await updateDoc(doc(db,"cysChats",chat.id),{groupAdmins:[...new Set(admins)]});
+        notice("Group chat administrators updated.");
+    } catch(error) { notice(fail(error)); }
+});
+
+// Emoji picker and Firebase Storage attachments.
+const EMOJIS = ["😀","😂","🥰","😊","😉","😍","🙏","✝️","❤️","💛","👏","👍","🎉","🔥","😇","📖","🕊️","🙌","💬","🤍"];
+$("emojiPicker").innerHTML = EMOJIS.map(emoji=>`<button type="button" data-emoji="${emoji}" aria-label="Insert ${emoji}">${emoji}</button>`).join("");
+$("emojiToggle").addEventListener("click",()=>$("emojiPicker").classList.toggle("hidden"));
+$("emojiPicker").addEventListener("click",event=>{
+    const button = event.target.closest("[data-emoji]");
+    if (!button) return;
+    const input = $("messageInput");
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    input.value = input.value.slice(0,start) + button.dataset.emoji + input.value.slice(end);
+    input.focus();
+    input.setSelectionRange(start+button.dataset.emoji.length,start+button.dataset.emoji.length);
+});
+$("attachmentButton").addEventListener("click",()=>$("attachmentInput").click());
+$("attachmentInput").addEventListener("change",()=>{
+    const file = $("attachmentInput").files?.[0];
+    if (!file) { selectedAttachment=null; $("attachmentName").textContent=""; return; }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+        notice("Attachments must be 10 MB or smaller.");
+        $("attachmentInput").value="";
+        selectedAttachment=null;
+        $("attachmentName").textContent="";
+        return;
+    }
+    if (!ALLOWED_ATTACHMENT_TYPES.has(file.type)) {
+        notice("That file type is not supported. Choose an image, PDF, text, Word, Excel, or PowerPoint file.");
+        $("attachmentInput").value="";
+        selectedAttachment=null;
+        $("attachmentName").textContent="";
+        return;
+    }
+    selectedAttachment=file;
+    $("attachmentName").textContent=`Selected: ${file.name}`;
+});
+async function uploadChatAttachment(chatId,file) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100) || "attachment";
+    const path = `chatAttachments/${chatId}/${currentUser.uid}/${Date.now()}_${safeName}`;
+    const fileRef = storageRef(storage,path);
+    await uploadBytes(fileRef,file,{contentType:file.type});
+    const url = await getDownloadURL(fileRef);
+    return {name:file.name,contentType:file.type,size:file.size,storagePath:path,url};
+}
+function renderAttachment(attachment) {
+    if (!attachment?.url) return "";
+    const name = esc(attachment.name || "Attachment");
+    if (String(attachment.contentType||"").startsWith("image/")) {
+        return `<a class="message-attachment" href="${esc(attachment.url)}" target="_blank" rel="noopener"><img src="${esc(attachment.url)}" alt="${name}">${name}</a>`;
+    }
+    return `<a class="message-attachment" href="${esc(attachment.url)}" target="_blank" rel="noopener">📎 ${name}</a>`;
 }
 
 // Reporting messages.
@@ -1110,6 +1288,17 @@ onAuthStateChanged(auth,async user=>{
     currentUser=user;
     if (!user) {
         stopAllListeners();
+        chats = [];
+        memberProfiles = {};
+        blockedUsers = new Set();
+        activeChatId = null;
+        readTimes = {};
+        Object.values(readListeners).forEach(fn=>fn());
+        readListeners = {};
+        $("chatList").innerHTML = '<div class="empty">Sign in to view your conversations.</div>';
+        $("messages").innerHTML = "";
+        $("activeChat").classList.add("hidden");
+        $("chatPlaceholder").classList.remove("hidden");
         $("messagingSection").classList.add("hidden");
         $("directorySection").classList.add("hidden");
         $("groupCreationActions").classList.add("hidden");
