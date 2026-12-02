@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,24 +10,16 @@
 
 <style>
 :root {
-    --navy:#06132c;
-    --navy2:#091b3b;
-    --navy3:#102956;
-    --gold:#d7b66d;
-    --goldLight:#f1d99b;
-    --white:#fff;
-    --text:#f9f8f4;
-    --muted:rgba(255,255,255,.66);
-    --muted2:rgba(255,255,255,.43);
-    --border:rgba(255,255,255,.12);
+    --navy:#06132c; --navy2:#091b3b; --navy3:#102956;
+    --gold:#d7b66d; --goldLight:#f1d99b; --white:#fff;
+    --text:#f9f8f4; --muted:rgba(255,255,255,.66);
+    --muted2:rgba(255,255,255,.43); --border:rgba(255,255,255,.12);
     --glass:rgba(255,255,255,.055);
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 body {
-    min-height:100vh;
-    color:var(--text);
-    background:
-      radial-gradient(circle at 10% 0%,rgba(215,182,109,.13),transparent 30%),
+    min-height:100vh; color:var(--text);
+    background:radial-gradient(circle at 10% 0%,rgba(215,182,109,.13),transparent 30%),
       radial-gradient(circle at 90% 15%,rgba(56,92,170,.22),transparent 32%),
       linear-gradient(180deg,var(--navy),var(--navy2) 55%,#071631);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
@@ -42,157 +33,95 @@ a { color:inherit; text-decoration:none; }
 header {
     position:sticky; top:0; z-index:30;
     padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
-    background:rgba(6,19,44,.78);
-    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(6,19,44,.78); border-bottom:1px solid rgba(255,255,255,.08);
     backdrop-filter:blur(22px);
 }
-.header-inner {
-    max-width:1180px; margin:auto;
-    display:flex; align-items:center; justify-content:space-between;
-}
+.header-inner { max-width:1180px; margin:auto; display:flex; align-items:center; justify-content:space-between; }
 .brand { display:flex; align-items:center; gap:12px; }
 .brand-mark {
-    width:42px; height:42px; display:grid; place-items:center;
-    border-radius:14px; font-size:20px;
-    background:linear-gradient(145deg,rgba(241,217,155,.25),rgba(215,182,109,.07));
+    width:42px; height:42px; display:grid; place-items:center; border-radius:14px;
+    font-size:20px; background:linear-gradient(145deg,rgba(241,217,155,.25),rgba(215,182,109,.07));
     border:1px solid rgba(241,217,155,.25);
 }
 .brand strong { font-size:15px; }
 .brand small { display:block; color:var(--muted2); font-size:10px; margin-top:3px; }
-
 .hero { padding:48px 0 20px; }
 .hero-inner {
     padding:36px; border-radius:30px;
-    background:
-      radial-gradient(circle at 82% 20%,rgba(215,182,109,.16),transparent 34%),
+    background:radial-gradient(circle at 82% 20%,rgba(215,182,109,.16),transparent 34%),
       linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
     border:1px solid var(--border);
 }
-.eyebrow {
-    color:var(--goldLight); text-transform:uppercase;
-    letter-spacing:2px; font-size:10px; font-weight:800;
-    margin-bottom:13px;
-}
+.eyebrow { color:var(--goldLight); text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:800; margin-bottom:13px; }
 .hero h1 { font-size:clamp(42px,7vw,72px); line-height:.98; letter-spacing:-3px; }
 .hero h1 span { color:var(--goldLight); }
 .hero p { max-width:650px; color:var(--muted); line-height:1.7; margin-top:17px; }
-
 .card {
     padding:25px; border-radius:24px;
     background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-    border:1px solid var(--border);
-    margin:18px 0;
+    border:1px solid var(--border); margin:18px 0;
 }
 .card h2 { font-size:23px; letter-spacing:-.6px; }
 .card h3 { font-size:16px; }
 .description { color:var(--muted); font-size:13px; line-height:1.65; margin-top:8px; }
-.section-label {
-    color:var(--goldLight); font-size:10px; font-weight:800;
-    letter-spacing:1.7px; text-transform:uppercase; margin-bottom:9px;
-}
-.status-panel {
-    margin-top:18px; padding:16px; border-radius:16px;
-    background:rgba(0,0,0,.15); border:1px solid rgba(255,255,255,.07);
-}
+.section-label { color:var(--goldLight); font-size:10px; font-weight:800; letter-spacing:1.7px; text-transform:uppercase; margin-bottom:9px; }
+.status-panel { margin-top:18px; padding:16px; border-radius:16px; background:rgba(0,0,0,.15); border:1px solid rgba(255,255,255,.07); }
 .status-heading { display:flex; align-items:center; gap:9px; font-weight:750; font-size:13px; }
 .status-dot { width:8px; height:8px; border-radius:50%; background:var(--gold); }
 .status-copy { color:var(--muted); font-size:12px; line-height:1.6; margin-top:7px; }
-
 .primary,.secondary,.small {
     min-height:44px; padding:0 17px; border-radius:13px;
     display:inline-flex; align-items:center; justify-content:center;
-    font-size:12px; font-weight:750; border:0;
-    transition:transform .15s ease;
+    font-size:12px; font-weight:750; border:0; transition:transform .15s ease;
 }
 .primary { color:#211a0d; background:linear-gradient(135deg,var(--goldLight),var(--gold)); }
 .secondary,.small { color:white; background:rgba(255,255,255,.07); border:1px solid var(--border); }
 .primary:hover,.secondary:hover,.small:hover { transform:translateY(-1px); }
 button:disabled { opacity:.45; cursor:not-allowed; transform:none !important; }
 .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:17px; }
-
 .field-label { display:block; color:var(--muted2); font-size:11px; font-weight:700; margin:15px 0 7px; }
 .field {
-    width:100%; min-height:45px; padding:11px 13px;
-    color:white; background:rgba(0,0,0,.2);
-    border:1px solid var(--border); border-radius:12px; outline:none;
+    width:100%; min-height:45px; padding:11px 13px; color:white;
+    background:rgba(0,0,0,.2); border:1px solid var(--border); border-radius:12px; outline:none;
 }
 .field:focus { border-color:rgba(241,217,155,.65); }
 textarea.field { min-height:85px; resize:vertical; }
 .field::placeholder { color:rgba(255,255,255,.35); }
 .divider { height:1px; background:rgba(255,255,255,.09); margin:22px 0; }
 .notice {
-    display:none; margin-top:14px; padding:12px 14px;
-    border-radius:12px; background:rgba(215,182,109,.1);
-    border:1px solid rgba(215,182,109,.2);
+    display:none; margin-top:14px; padding:12px 14px; border-radius:12px;
+    background:rgba(215,182,109,.1); border:1px solid rgba(215,182,109,.2);
     color:var(--goldLight); font-size:12px; line-height:1.5;
 }
 .notice.show { display:block; }
-.empty {
-    padding:20px; text-align:center; color:var(--muted2);
-    font-size:12px; line-height:1.6;
-    border:1px dashed var(--border); border-radius:14px;
-}
+.empty { padding:20px; text-align:center; color:var(--muted2); font-size:12px; line-height:1.6; border:1px dashed var(--border); border-radius:14px; }
 .list { display:grid; gap:9px; }
-.list-item {
-    padding:14px; border-radius:14px;
-    background:rgba(0,0,0,.13); border:1px solid rgba(255,255,255,.075);
-}
+.list-item { padding:14px; border-radius:14px; background:rgba(0,0,0,.13); border:1px solid rgba(255,255,255,.075); }
 .item-name { font-size:13px; font-weight:750; overflow-wrap:anywhere; }
 .item-meta { font-size:11px; color:var(--muted2); margin-top:5px; overflow-wrap:anywhere; }
 .item-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; }
 .small { min-height:34px; padding:0 12px; font-size:11px; border-radius:10px; }
 .small.gold { color:#211a0d; background:var(--goldLight); border:0; }
-
-.messaging-grid {
-    display:grid; grid-template-columns:310px minmax(0,1fr);
-    gap:14px; min-height:620px;
-}
-.chat-sidebar,.chat-main {
-    min-width:0; border:1px solid var(--border);
-    border-radius:20px; background:rgba(0,0,0,.13);
-    overflow:hidden;
-}
+.messaging-grid { display:grid; grid-template-columns:310px minmax(0,1fr); gap:14px; min-height:620px; }
+.chat-sidebar,.chat-main { min-width:0; border:1px solid var(--border); border-radius:20px; background:rgba(0,0,0,.13); overflow:hidden; }
 .sidebar-top { padding:18px; border-bottom:1px solid var(--border); }
 .sidebar-top h3 { font-size:17px; }
 .sidebar-top p { color:var(--muted2); font-size:11px; margin-top:5px; }
 .chat-list { padding:9px; display:grid; gap:6px; }
-.chat-row {
-    display:flex; align-items:center; gap:11px;
-    padding:12px; border-radius:13px; cursor:pointer;
-    border:1px solid transparent;
-}
-.chat-row:hover,.chat-row.active {
-    background:rgba(255,255,255,.075); border-color:var(--border);
-}
-.avatar {
-    flex:0 0 39px; width:39px; height:39px;
-    display:grid; place-items:center; border-radius:14px;
-    color:var(--goldLight); background:rgba(215,182,109,.13);
-    font-weight:800; font-size:14px;
-}
+.chat-row { display:flex; align-items:center; gap:11px; padding:12px; border-radius:13px; cursor:pointer; border:1px solid transparent; }
+.chat-row:hover,.chat-row.active { background:rgba(255,255,255,.075); border-color:var(--border); }
+.avatar { flex:0 0 39px; width:39px; height:39px; display:grid; place-items:center; border-radius:14px; color:var(--goldLight); background:rgba(215,182,109,.13); font-weight:800; font-size:14px; }
 .chat-row-copy { min-width:0; flex:1; }
 .chat-row-title { font-size:12px; font-weight:750; }
-.chat-row-preview {
-    font-size:10px; color:var(--muted2); margin-top:4px;
-    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
-}
-.unread-dot {
-    width:8px; height:8px; border-radius:50%;
-    background:var(--goldLight); flex:0 0 auto;
-}
+.chat-row-preview { font-size:10px; color:var(--muted2); margin-top:4px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.unread-dot { width:8px; height:8px; border-radius:50%; background:var(--goldLight); flex:0 0 auto; }
 .chat-main { display:flex; flex-direction:column; min-height:620px; }
-.chat-top {
-    padding:16px 18px; border-bottom:1px solid var(--border);
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-}
+.chat-top { padding:16px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .chat-top-title { font-size:14px; font-weight:800; }
 .chat-top-subtitle { font-size:10px; color:var(--muted2); margin-top:4px; }
 .chat-top-actions { display:flex; gap:7px; flex-wrap:wrap; }
 .chat-top-actions button { min-height:32px; padding:0 10px; font-size:10px; }
-.messages {
-    flex:1; min-height:360px; max-height:520px; overflow-y:auto;
-    padding:18px; display:flex; flex-direction:column; gap:11px;
-}
+.messages { flex:1; min-height:360px; max-height:520px; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:11px; }
 .message { max-width:min(78%,520px); align-self:flex-start; position:relative; }
 .message.mine { align-self:flex-end; }
 .message-author { color:var(--goldLight); font-size:10px; margin:0 0 5px 4px; }
@@ -201,10 +130,8 @@ textarea.field { min-height:85px; resize:vertical; }
     background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.07);
     font-size:13px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap;
 }
-.message.mine .message-bubble {
-    color:#211a0d; background:linear-gradient(135deg,var(--goldLight),var(--gold));
-    border:0; border-radius:15px 15px 4px 15px;
-}
+.message.mine .message-bubble { color:#211a0d; background:linear-gradient(135deg,var(--goldLight),var(--gold)); border:0; border-radius:15px 15px 4px 15px; }
+.message.deleted .message-bubble { opacity:.65; font-style:italic; }
 .message-time { font-size:9px; color:var(--muted2); margin:4px 4px 0; }
 .message-attachment { display:block; margin-top:8px; padding:9px 11px; border-radius:10px; background:rgba(0,0,0,.14); font-size:11px; overflow-wrap:anywhere; }
 .message-attachment img { display:block; max-width:min(260px,100%); max-height:220px; object-fit:contain; border-radius:8px; margin-bottom:7px; }
@@ -217,86 +144,84 @@ textarea.field { min-height:85px; resize:vertical; }
 .group-admin-panel .member-choice { margin-top:6px; }
 .blocked-list { margin-top:12px; }
 .message-tools { display:flex; gap:8px; margin:5px 4px 0; }
-.message-tools button {
-    color:var(--muted2); background:none; border:0; font-size:10px;
-    text-decoration:underline;
-}
-.composer {
-    padding:13px; border-top:1px solid var(--border);
-    display:flex; align-items:flex-end; gap:9px;
-}
-.composer textarea {
-    flex:1; min-height:44px; max-height:120px; resize:vertical;
-    color:white; background:rgba(0,0,0,.2);
-    border:1px solid var(--border); border-radius:13px;
-    padding:12px; outline:none; font-size:13px;
-}
+.message-tools button { color:var(--muted2); background:none; border:0; font-size:10px; text-decoration:underline; }
+.composer { padding:13px; border-top:1px solid var(--border); display:flex; align-items:flex-end; gap:9px; }
+.composer textarea { flex:1; min-height:44px; max-height:120px; resize:vertical; color:white; background:rgba(0,0,0,.2); border:1px solid var(--border); border-radius:13px; padding:12px; outline:none; font-size:13px; }
 .composer textarea:focus { border-color:rgba(241,217,155,.65); }
 .composer button { min-height:44px; }
-.member-choice {
-    display:flex; align-items:center; gap:10px;
-    padding:11px; border-radius:12px; background:rgba(0,0,0,.13);
-    border:1px solid rgba(255,255,255,.07); margin-top:7px;
-}
+.member-choice { display:flex; align-items:center; gap:10px; padding:11px; border-radius:12px; background:rgba(0,0,0,.13); border:1px solid rgba(255,255,255,.07); margin-top:7px; }
 .member-choice input { accent-color:var(--gold); width:17px; height:17px; }
 .member-choice span { font-size:12px; }
-.badge {
-    display:inline-block; padding:4px 8px; border-radius:999px;
-    background:rgba(215,182,109,.12); color:var(--goldLight);
-    font-size:9px; font-weight:800;
-}
+.badge { display:inline-block; padding:4px 8px; border-radius:999px; background:rgba(215,182,109,.12); color:var(--goldLight); font-size:9px; font-weight:800; }
 .admin-report { margin-top:9px; padding:10px; border-radius:10px; background:rgba(0,0,0,.2); font-size:11px; line-height:1.5; }
 
-/* MESSAGE REACTIONS */
-.message-reactions {
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
-    margin:7px 3px 0;
+/* Existing message reactions */
+.message-reactions { display:flex; flex-wrap:wrap; gap:5px; margin:7px 3px 0; }
+.reaction-chip { min-height:27px; padding:3px 8px; display:inline-flex; align-items:center; justify-content:center; gap:5px; border-radius:999px; color:white; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.13); font-size:12px; }
+.reaction-chip.mine { color:var(--goldLight); background:rgba(215,182,109,.17); border-color:rgba(241,217,155,.55); }
+.reaction-picker { position:absolute; z-index:25; display:flex; flex-wrap:wrap; gap:5px; width:max-content; max-width:min(280px,calc(100vw - 40px)); padding:9px; border-radius:15px; background:#102956; border:1px solid rgba(241,217,155,.35); box-shadow:0 10px 35px rgba(0,0,0,.4); }
+.reaction-picker button { width:35px; height:35px; border:0; border-radius:9px; background:rgba(255,255,255,.08); font-size:20px; }
+.reaction-picker button:hover { background:rgba(215,182,109,.2); }
+
+/* New message toolbar */
+.message-toolbar {
+    position:absolute; z-index:15; top:-43px; left:0;
+    display:flex; align-items:center; gap:3px; padding:5px;
+    border:1px solid rgba(241,217,155,.25); border-radius:12px;
+    background:#102956; box-shadow:0 8px 24px rgba(0,0,0,.35);
+    opacity:0; visibility:hidden; transform:translateY(4px);
+    transition:opacity .15s ease,transform .15s ease,visibility .15s ease;
+    white-space:nowrap;
 }
-.reaction-chip {
-    min-height:27px;
-    padding:3px 8px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    border-radius:999px;
-    color:white;
-    background:rgba(255,255,255,.09);
-    border:1px solid rgba(255,255,255,.13);
-    font-size:12px;
+.message.mine .message-toolbar { left:auto; right:0; }
+.message:hover .message-toolbar,.message:focus-within .message-toolbar,.message.toolbar-open .message-toolbar {
+    opacity:1; visibility:visible; transform:translateY(0);
 }
-.reaction-chip.mine {
-    color:var(--goldLight);
-    background:rgba(215,182,109,.17);
-    border-color:rgba(241,217,155,.55);
+.message-toolbar button {
+    width:32px; height:30px; display:grid; place-items:center;
+    border:0; border-radius:7px; color:white;
+    background:transparent; font-size:14px;
 }
-.reaction-picker {
-    position:absolute;
-    z-index:20;
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
-    width:max-content;
-    max-width:min(280px,calc(100vw - 40px));
-    padding:9px;
-    border-radius:15px;
-    background:#102956;
-    border:1px solid rgba(241,217,155,.35);
-    box-shadow:0 10px 35px rgba(0,0,0,.4);
+.message-toolbar button:hover { background:rgba(215,182,109,.2); color:var(--goldLight); }
+.message-toolbar button.danger:hover { color:#ffaaaa; background:rgba(255,80,80,.13); }
+.reply-quote {
+    padding:8px 10px; margin-bottom:7px; border-left:3px solid var(--gold);
+    border-radius:7px; background:rgba(0,0,0,.16); font-size:11px;
+    line-height:1.45; overflow-wrap:anywhere;
 }
-.reaction-picker button {
-    width:35px;
-    height:35px;
-    border:0;
-    border-radius:9px;
-    background:rgba(255,255,255,.08);
-    font-size:20px;
+.reply-quote strong { display:block; color:var(--goldLight); margin-bottom:3px; }
+.message.mine .reply-quote { color:white; background:rgba(0,0,0,.16); }
+.pinned-banner {
+    margin:10px 13px 0; padding:10px 12px; display:flex; align-items:center; gap:9px;
+    border:1px solid rgba(241,217,155,.28); border-radius:12px;
+    background:rgba(215,182,109,.1); cursor:pointer;
 }
-.reaction-picker button:hover {
-    background:rgba(215,182,109,.2);
+.pinned-banner-copy { min-width:0; flex:1; }
+.pinned-banner-title { color:var(--goldLight); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.pinned-banner-text { margin-top:3px; font-size:11px; color:var(--muted); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.pinned-banner button { border:0; color:var(--muted); background:transparent; font-size:16px; padding:4px 7px; }
+.reply-preview {
+    margin:0 13px 9px; padding:9px 11px; border-left:3px solid var(--gold);
+    border-radius:9px; background:rgba(215,182,109,.1);
+    display:flex; align-items:center; gap:10px;
 }
+.reply-preview-copy { min-width:0; flex:1; }
+.reply-preview-name { color:var(--goldLight); font-size:10px; font-weight:800; }
+.reply-preview-text { color:var(--muted); font-size:11px; margin-top:3px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.reply-preview button { border:0; background:transparent; color:var(--muted); font-size:19px; padding:3px 7px; }
+.mention-suggestions {
+    margin:0 13px 8px; padding:7px; max-height:170px; overflow-y:auto;
+    border:1px solid rgba(241,217,155,.25); border-radius:12px;
+    background:#102956; box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.mention-option {
+    width:100%; display:flex; align-items:center; gap:9px; padding:8px;
+    border:0; border-radius:8px; background:transparent; color:white; text-align:left;
+}
+.mention-option:hover { background:rgba(215,182,109,.15); }
+.mention-option span { font-size:12px; }
+.mention-option small { display:block; color:var(--muted2); font-size:10px; margin-top:2px; }
+
 @media(max-width:800px) {
     .messaging-grid { grid-template-columns:1fr; min-height:0; }
     .chat-sidebar { max-height:300px; overflow-y:auto; }
@@ -316,6 +241,8 @@ textarea.field { min-height:85px; resize:vertical; }
     .chat-top-actions { justify-content:flex-end; }
     .message { max-width:88%; }
     .composer { padding:9px; }
+    .message-toolbar { top:-39px; gap:1px; padding:3px; }
+    .message-toolbar button { width:29px; height:29px; }
 }
 </style>
 </head>
@@ -325,10 +252,7 @@ textarea.field { min-height:85px; resize:vertical; }
     <div class="header-inner">
         <a href="index.html" class="brand">
             <div class="brand-mark">✝</div>
-            <div>
-                <strong>Catholic Youth Society</strong>
-                <small>Faith • Community • Friendship</small>
-            </div>
+            <div><strong>Catholic Youth Society</strong><small>Faith • Community • Friendship</small></div>
         </a>
         <a class="secondary" href="profile.html">My Profile</a>
     </div>
@@ -343,7 +267,6 @@ textarea.field { min-height:85px; resize:vertical; }
     </div>
 </section>
 
-<!-- MEMBERSHIP ACCESS -->
 <section class="card" id="membershipCard">
     <div class="section-label">Membership access</div>
     <h2 id="panelTitle">Checking your membership…</h2>
@@ -352,26 +275,18 @@ textarea.field { min-height:85px; resize:vertical; }
         <div class="status-heading"><span class="status-dot"></span><span id="statusTitle">Checking account</span></div>
         <p class="status-copy" id="statusCopy">Your membership status will appear here.</p>
     </div>
-    <div id="signedOutActions" class="actions hidden">
-        <a class="primary" href="profile.html">Sign in to your CYS account</a>
-    </div>
-    <div id="requestActions" class="actions hidden">
-        <button class="primary" id="requestButton">Request to Join</button>
-    </div>
+    <div id="signedOutActions" class="actions hidden"><a class="primary" href="profile.html">Sign in to your CYS account</a></div>
+    <div id="requestActions" class="actions hidden"><button class="primary" id="requestButton">Request to Join</button></div>
     <div id="pendingActions" class="actions hidden"><span class="badge">REQUEST PENDING</span></div>
     <div id="inviteActions" class="actions hidden"><button class="primary" id="acceptInviteButton">Accept Invitation</button></div>
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
 </section>
 
-<!-- MESSAGING -->
 <section id="messagingSection" class="card hidden">
     <div class="section-label">Member messaging</div>
     <h2>Your conversations</h2>
     <p class="description">Message another approved member or create a group conversation.</p>
-
-    <div class="actions hidden" id="groupCreationActions">
-        <button class="primary" id="newGroupButton">＋ Create a Group Chat</button>
-    </div>
+    <div class="actions hidden" id="groupCreationActions"><button class="primary" id="newGroupButton">＋ Create a Group Chat</button></div>
 
     <div id="groupCreator" class="hidden">
         <div class="divider"></div>
@@ -387,16 +302,10 @@ textarea.field { min-height:85px; resize:vertical; }
     </div>
 
     <div class="divider"></div>
-
     <div class="messaging-grid">
         <aside class="chat-sidebar">
-            <div class="sidebar-top">
-                <h3>Messages</h3>
-                <p>Your direct and group conversations</p>
-            </div>
-            <div id="chatList" class="chat-list">
-                <div class="empty">Loading conversations…</div>
-            </div>
+            <div class="sidebar-top"><h3>Messages</h3><p>Your direct and group conversations</p></div>
+            <div id="chatList" class="chat-list"><div class="empty">Loading conversations…</div></div>
         </aside>
 
         <section class="chat-main">
@@ -412,9 +321,7 @@ textarea.field { min-height:85px; resize:vertical; }
                         <div class="chat-top-title" id="activeChatTitle">Conversation</div>
                         <div class="chat-top-subtitle" id="activeChatSubtitle"></div>
                     </div>
-                    <div class="chat-top-actions">
-                        <button class="secondary small" id="blockButton">Block</button>
-                    </div>
+                    <div class="chat-top-actions"><button class="secondary small" id="blockButton">Block</button></div>
                 </div>
                 <div id="groupAdminPanel" class="group-admin-panel hidden">
                     <strong style="font-size:12px;">Group chat administrators</strong>
@@ -422,9 +329,23 @@ textarea.field { min-height:85px; resize:vertical; }
                     <div id="groupAdminChoices"></div>
                     <div class="actions"><button class="small gold" id="saveGroupAdminsButton">Save group administrators</button></div>
                 </div>
-                <div class="messages" id="messages">
-                    <div class="empty">Loading messages…</div>
+                <div id="pinnedMessageBanner" class="pinned-banner hidden">
+                    <div style="font-size:17px;">📌</div>
+                    <div class="pinned-banner-copy">
+                        <div class="pinned-banner-title">Pinned message</div>
+                        <div id="pinnedMessageText" class="pinned-banner-text"></div>
+                    </div>
+                    <button type="button" id="unpinMessageButton" aria-label="Unpin message" title="Unpin message">×</button>
                 </div>
+                <div class="messages" id="messages"><div class="empty">Loading messages…</div></div>
+                <div id="replyPreview" class="reply-preview hidden">
+                    <div class="reply-preview-copy">
+                        <div id="replyPreviewName" class="reply-preview-name">Replying</div>
+                        <div id="replyPreviewText" class="reply-preview-text"></div>
+                    </div>
+                    <button type="button" id="cancelReplyButton" aria-label="Cancel reply">×</button>
+                </div>
+                <div id="mentionSuggestions" class="mention-suggestions hidden"></div>
                 <form class="composer" id="messageForm">
                     <textarea id="messageInput" maxlength="2000" rows="1" placeholder="Write a message…"></textarea>
                     <button class="primary" id="sendButton" type="submit">Send</button>
@@ -441,40 +362,31 @@ textarea.field { min-height:85px; resize:vertical; }
     </div>
 </section>
 
-<!-- MEMBER DIRECTORY -->
 <section id="directorySection" class="card hidden">
     <div class="section-label">CYS community</div>
     <h2>Member directory</h2>
     <p class="description">Find another approved CYS member to start a direct conversation.</p>
     <input id="memberSearch" class="field" style="margin-top:15px;" placeholder="Search members by name…">
-    <div id="memberDirectory" class="list" style="margin-top:13px;">
-        <div class="empty">Loading members…</div>
-    </div>
+    <div id="memberDirectory" class="list" style="margin-top:13px;"><div class="empty">Loading members…</div></div>
     <div class="divider"></div>
     <h3>Blocked members</h3>
     <p class="description">Members you have blocked cannot send you direct messages. Unblocking keeps your conversation history.</p>
     <div id="blockedDirectory" class="list blocked-list"><div class="empty">No blocked members.</div></div>
 </section>
 
-<!-- ADMIN REPORT REVIEW -->
 <section id="adminReports" class="card hidden">
     <div class="section-label">Safety and moderation</div>
     <h2>Message reports</h2>
     <p class="description">Reports submitted by CYS members appear here for administrator review.</p>
-    <div id="reportList" class="list" style="margin-top:14px;">
-        <div class="empty">Loading reports…</div>
-    </div>
+    <div id="reportList" class="list" style="margin-top:14px;"><div class="empty">Loading reports…</div></div>
 </section>
 
-<!-- ADMIN MEMBERSHIP TOOLS -->
 <section id="adminPanel" class="card hidden">
     <div class="section-label">Administrator tools</div>
     <h2>Membership management</h2>
     <label class="field-label" for="inviteEmail">Invite a member by email</label>
     <input class="field" id="inviteEmail" type="email" placeholder="member@example.com">
-    <div class="actions">
-        <button class="primary" id="createInviteButton">Create Invitation Link</button>
-    </div>
+    <div class="actions"><button class="primary" id="createInviteButton">Create Invitation Link</button></div>
     <div id="inviteLinkArea" class="hidden">
         <label class="field-label" for="inviteLink">Invitation link</label>
         <input class="field" id="inviteLink" readonly>
@@ -500,14 +412,13 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-storage.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDEK03cCOFNwDNPasvBHRK70h2Jxv_R12Y",
-    authDomain: "catholic-youth-society.firebaseapp.com",
-    projectId: "catholic-youth-society",
-    storageBucket: "catholic-youth-society.firebasestorage.app",
-    messagingSenderId: "72928387427",
-    appId: "1:72928387427:web:e3662e1a2911293b40b356"
+    apiKey:"AIzaSyDEK03cCOFNwDNPasvBHRK70h2Jxv_R12Y",
+    authDomain:"catholic-youth-society.firebaseapp.com",
+    projectId:"catholic-youth-society",
+    storageBucket:"catholic-youth-society.firebasestorage.app",
+    messagingSenderId:"72928387427",
+    appId:"1:72928387427:web:e3662e1a2911293b40b356"
 };
-
 const ADMIN_UID = "qTZT8BYwK1fHHDqNVfIs0LDWf9g2";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -520,22 +431,15 @@ let activeInviteId = new URLSearchParams(location.search).get("invite");
 let memberProfiles = {};
 let chats = [];
 let activeChatId = null;
-let stopChats = null;
-let stopDirectory = null;
-let stopMessages = null;
-let stopReports = null;
-let stopRequests = null;
-let stopInvites = null;
-let stopBlocked = null;
-let readListeners = {};
-let readTimes = {};
-let blockedUsers = new Set();
+let stopChats = null, stopDirectory = null, stopMessages = null;
+let stopReports = null, stopRequests = null, stopInvites = null, stopBlocked = null;
+let readListeners = {}, readTimes = {}, blockedUsers = new Set();
 let selectedAttachment = null;
-let reactionListeners = {};
-let messageReactions = {};
-let reactionPressTimer = null;
-let reactionPressTarget = null;
-let reactionPressStart = null;
+let reactionListeners = {}, messageReactions = {};
+let reactionPressTimer = null, reactionPressTarget = null, reactionPressStart = null;
+let replyToMessage = null;
+let selectedMentions = [];
+let currentMessageItems = [];
 const REACTION_EMOJIS = ["❤️","😂","😮","😢","🙏","👍","👎","🎉","🔥","🥰"];
 const REACTION_HOLD_MS = 500;
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
@@ -547,1325 +451,842 @@ const ALLOWED_ATTACHMENT_TYPES = new Set([
 ]);
 
 function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g, c => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-    })[c]);
+    return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
-function notice(message) {
-    $("notice").textContent = message;
-    $("notice").classList.add("show");
-}
-function clearNotice() {
-    $("notice").textContent = "";
-    $("notice").classList.remove("show");
-}
+function notice(message) { $("notice").textContent=message; $("notice").classList.add("show"); }
+function clearNotice() { $("notice").textContent=""; $("notice").classList.remove("show"); }
 function setPanel(title,description,status,detail) {
-    $("panelTitle").textContent = title;
-    $("panelDescription").textContent = description;
-    $("statusTitle").textContent = status;
-    $("statusCopy").textContent = detail;
+    $("panelTitle").textContent=title; $("panelDescription").textContent=description;
+    $("statusTitle").textContent=status; $("statusCopy").textContent=detail;
 }
 function fail(error) {
     console.error(error);
-    if (error?.code === "permission-denied") {
-        return "Firebase denied this action. Check that the updated Firestore rules have been published.";
-    }
-    if (error?.code === "failed-precondition") {
-        return "Firestore needs an index for this query. Check the error in your browser console.";
-    }
+    if (error?.code==="permission-denied") return "Firebase denied this action. Check that the updated Firestore rules have been published.";
+    if (error?.code==="failed-precondition") return "Firestore needs an index for this query. Check the error in your browser console.";
     return error?.message || "Something went wrong. Please try again.";
 }
-function isAdmin() {
-    return currentUser?.uid === ADMIN_UID;
-}
-function approved() {
-    return !!currentUser;
-}
-function initials(name) {
-    return String(name || "?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
-}
-function dateLabel(timestamp) {
-    if (!timestamp?.toDate) return "";
-    return timestamp.toDate().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
-}
+function isAdmin() { return currentUser?.uid===ADMIN_UID; }
+function approved() { return !!currentUser; }
+function initials(name) { return String(name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase(); }
+function dateLabel(timestamp) { if (!timestamp?.toDate) return ""; return timestamp.toDate().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}); }
 function stopListener(name) {
-    if (name === "chats" && stopChats) stopChats();
-    if (name === "directory" && stopDirectory) stopDirectory();
-    if (name === "messages" && stopMessages) stopMessages();
-    if (name === "reports" && stopReports) stopReports();
-    if (name === "requests" && stopRequests) stopRequests();
-    if (name === "invites" && stopInvites) stopInvites();
-    if (name === "blocked" && stopBlocked) stopBlocked();
+    if (name==="chats" && stopChats) stopChats();
+    if (name==="directory" && stopDirectory) stopDirectory();
+    if (name==="messages" && stopMessages) stopMessages();
+    if (name==="reports" && stopReports) stopReports();
+    if (name==="requests" && stopRequests) stopRequests();
+    if (name==="invites" && stopInvites) stopInvites();
+    if (name==="blocked" && stopBlocked) stopBlocked();
 }
 function stopReactionListeners() {
     Object.values(reactionListeners).forEach(fn=>fn());
-    reactionListeners = {};
-    messageReactions = {};
-    closeReactionPicker();
+    reactionListeners={}; messageReactions={}; closeReactionPicker();
 }
 function stopAllListeners() {
     ["chats","directory","messages","reports","requests","invites","blocked"].forEach(stopListener);
     Object.values(readListeners).forEach(fn=>fn());
-    readListeners = {};
-    stopReactionListeners();
+    readListeners={}; stopReactionListeners();
 }
 
 async function refreshMembership(user) {
     clearNotice();
     $("groupCreationActions").classList.add("hidden");
     $("groupCreator").classList.add("hidden");
-
     if (!user) {
         setPanel("Sign in to continue","CYS Connect uses your existing CYS account.","Not signed in","Sign in on your CYS Profile page, then return here.");
         $("signedOutActions").classList.remove("hidden");
-        $("messagingSection").classList.add("hidden");
-        $("directorySection").classList.add("hidden");
-        $("groupCreationActions").classList.add("hidden");
-        $("groupCreator").classList.add("hidden");
-        $("adminPanel").classList.add("hidden");
-        $("adminReports").classList.add("hidden");
+        $("messagingSection").classList.add("hidden"); $("directorySection").classList.add("hidden");
+        $("groupCreationActions").classList.add("hidden"); $("groupCreator").classList.add("hidden");
+        $("adminPanel").classList.add("hidden"); $("adminReports").classList.add("hidden");
         return;
     }
-
     try {
-        const memberSnap = await getDoc(doc(db,"cysMembers",user.uid));
-        const memberApproved = memberSnap.exists() && memberSnap.data().status === "approved";
+        const memberSnap=await getDoc(doc(db,"cysMembers",user.uid));
+        const memberApproved=memberSnap.exists() && memberSnap.data().status==="approved";
         if (!memberApproved && !isAdmin()) {
             setPanel("Membership required","Only approved CYS members can use messaging.","Not approved","Your account does not currently have approved CYS Connect membership.");
-            $("messagingSection").classList.add("hidden");
-            $("directorySection").classList.add("hidden");
-            $("requestActions").classList.remove("hidden");
-            return;
+            $("messagingSection").classList.add("hidden"); $("directorySection").classList.add("hidden");
+            $("requestActions").classList.remove("hidden"); return;
         }
-
         setPanel("Welcome to CYS Connect","Your account is approved for CYS messaging.","Membership approved","You can now message approved CYS members.");
-        $("messagingSection").classList.remove("hidden");
-        $("directorySection").classList.remove("hidden");
-
-        if (isAdmin()) {
-            $("groupCreationActions").classList.remove("hidden");
-        }
-
+        $("messagingSection").classList.remove("hidden"); $("directorySection").classList.remove("hidden");
+        if (isAdmin()) $("groupCreationActions").classList.remove("hidden");
         await syncChatProfile(user);
-        startDirectory();
-        startChats();
-        startBlockedList();
-
+        startDirectory(); startChats(); startBlockedList();
         if (isAdmin()) {
-            $("adminPanel").classList.remove("hidden");
-            $("adminReports").classList.remove("hidden");
-            startAdminTools();
-            startReports();
+            $("adminPanel").classList.remove("hidden"); $("adminReports").classList.remove("hidden");
+            startAdminTools(); startReports();
         }
-    } catch(error) {
-        setPanel("Unable to check membership","We couldn't verify your membership.","Check unsuccessful",fail(error));
-    }
+    } catch(error) { setPanel("Unable to check membership","We couldn't verify your membership.","Check unsuccessful",fail(error)); }
 }
-
-// Publish only a display name to the private CYS member directory.
 async function syncChatProfile(user) {
-    const userSnap = await getDoc(doc(db,"users",user.uid));
-    const savedName = userSnap.exists() ? userSnap.data().displayName : "";
-    const displayName = String(savedName || user.displayName || user.email?.split("@")[0] || "CYS Member").trim().slice(0,60);
-    await setDoc(doc(db,"cysChatProfiles",user.uid), {
-        uid:user.uid,
-        displayName,
-        updatedAt:serverTimestamp()
-    },{merge:true});
-    memberProfiles[user.uid] = {uid:user.uid,displayName};
+    const userSnap=await getDoc(doc(db,"users",user.uid));
+    const savedName=userSnap.exists()?userSnap.data().displayName:"";
+    const displayName=String(savedName||user.displayName||user.email?.split("@")[0]||"CYS Member").trim().slice(0,60);
+    await setDoc(doc(db,"cysChatProfiles",user.uid),{uid:user.uid,displayName,updatedAt:serverTimestamp()},{merge:true});
+    memberProfiles[user.uid]={uid:user.uid,displayName};
 }
-
 function startDirectory() {
     stopListener("directory");
-    stopDirectory = onSnapshot(collection(db,"cysChatProfiles"),snapshot=>{
-        memberProfiles = {};
-        snapshot.forEach(d=>memberProfiles[d.id]=d.data());
-        renderDirectory();
-        renderGroupChoices();
-        renderBlockedDirectory();
-        renderChats();
+    stopDirectory=onSnapshot(collection(db,"cysChatProfiles"),snapshot=>{
+        memberProfiles={}; snapshot.forEach(d=>memberProfiles[d.id]=d.data());
+        renderDirectory(); renderGroupChoices(); renderBlockedDirectory(); renderChats();
         if (activeChatId) updateChatHeader();
     },error=>notice(fail(error)));
 }
-
 function renderDirectory() {
-    const search = $("memberSearch").value.trim().toLowerCase();
-    const people = Object.values(memberProfiles)
-        .filter(p=>p.uid !== currentUser.uid)
-        .filter(p=>(p.displayName || "").toLowerCase().includes(search))
+    const search=$("memberSearch").value.trim().toLowerCase();
+    const people=Object.values(memberProfiles).filter(p=>p.uid!==currentUser.uid)
+        .filter(p=>(p.displayName||"").toLowerCase().includes(search))
         .sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||""));
-
-    if (!people.length) {
-        $("memberDirectory").innerHTML = '<div class="empty">No other members found.</div>';
-        return;
-    }
-
-    $("memberDirectory").innerHTML = people.map(p=>`
-        <div class="list-item">
-            <div style="display:flex;align-items:center;gap:11px;">
-                <div class="avatar">${esc(initials(p.displayName))}</div>
-                <div style="flex:1;min-width:0;">
-                    <div class="item-name">${esc(p.displayName || "CYS Member")}</div>
-                    <div class="item-meta">Approved CYS member</div>
-                </div>
-                <button class="small gold" data-message-user="${esc(p.uid)}">Message</button>
-            </div>
-        </div>
-    `).join("");
+    if (!people.length) { $("memberDirectory").innerHTML='<div class="empty">No other members found.</div>'; return; }
+    $("memberDirectory").innerHTML=people.map(p=>`
+        <div class="list-item"><div style="display:flex;align-items:center;gap:11px;">
+            <div class="avatar">${esc(initials(p.displayName))}</div>
+            <div style="flex:1;min-width:0;"><div class="item-name">${esc(p.displayName||"CYS Member")}</div><div class="item-meta">Approved CYS member</div></div>
+            <button class="small gold" data-message-user="${esc(p.uid)}">Message</button>
+        </div></div>`).join("");
 }
-
 $("memberSearch").addEventListener("input",renderDirectory);
 $("memberDirectory").addEventListener("click",async event=>{
-    const button = event.target.closest("[data-message-user]");
+    const button=event.target.closest("[data-message-user]");
     if (!button || !$("memberDirectory").contains(button)) return;
-    const uid = button.dataset.messageUser;
-    if (uid) await openDirectMessage(uid);
+    if (button.dataset.messageUser) await openDirectMessage(button.dataset.messageUser);
 });
-
 async function openDirectMessage(otherUid) {
-    if (!currentUser || otherUid === currentUser.uid) return;
-    if (blockedUsers.has(otherUid)) {
-        notice("You have blocked this member. Unblock them before starting a conversation.");
-        return;
-    }
+    if (!currentUser || otherUid===currentUser.uid) return;
+    if (blockedUsers.has(otherUid)) { notice("You have blocked this member. Unblock them before starting a conversation."); return; }
     try {
-        if (!memberProfiles[otherUid]) {
-            throw new Error("That member is no longer in the directory. Refresh the page and try again.");
-        }
-
-        const ids = [currentUser.uid,otherUid].sort();
-        const chatId = "dm_" + ids.join("_");
-        const chatRef = doc(db,"cysChats",chatId);
-        const existing = await getDoc(chatRef);
-
+        if (!memberProfiles[otherUid]) throw new Error("That member is no longer in the directory. Refresh the page and try again.");
+        const ids=[currentUser.uid,otherUid].sort(), chatId="dm_"+ids.join("_"), chatRef=doc(db,"cysChats",chatId);
+        const existing=await getDoc(chatRef);
         let chatData;
         if (!existing.exists()) {
-            chatData = {
-                type:"direct",
-                memberIds:ids,
-                createdBy:currentUser.uid,
-                createdAt:null,
-                groupName:"",
-                lastMessage:"",
-                lastMessageBy:"",
-                lastMessageAt:null
-            };
-            await setDoc(chatRef,{
-                ...chatData,
-                createdAt:serverTimestamp(),
-                lastMessageAt:serverTimestamp()
-            });
-        } else {
-            chatData = existing.data();
-        }
-
-        const localChat = {id:chatId,...chatData};
-        const existingIndex = chats.findIndex(chat=>chat.id===chatId);
-        if (existingIndex >= 0) {
-            chats[existingIndex] = localChat;
-        } else {
-            chats.unshift(localChat);
-        }
-        renderChats();
-        await selectChat(chatId);
-    } catch(error) {
-        notice(fail(error));
-    }
+            chatData={type:"direct",memberIds:ids,createdBy:currentUser.uid,createdAt:null,groupName:"",lastMessage:"",lastMessageBy:"",lastMessageAt:null};
+            await setDoc(chatRef,{...chatData,createdAt:serverTimestamp(),lastMessageAt:serverTimestamp()});
+        } else chatData=existing.data();
+        const localChat={id:chatId,...chatData};
+        const existingIndex=chats.findIndex(chat=>chat.id===chatId);
+        if (existingIndex>=0) chats[existingIndex]=localChat; else chats.unshift(localChat);
+        renderChats(); await selectChat(chatId);
+    } catch(error) { notice(fail(error)); }
 }
-
 function startChats() {
     stopListener("chats");
-    const q = query(collection(db,"cysChats"),where("memberIds","array-contains",currentUser.uid));
-    stopChats = onSnapshot(q,snapshot=>{
-        chats = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    const q=query(collection(db,"cysChats"),where("memberIds","array-contains",currentUser.uid));
+    stopChats=onSnapshot(q,snapshot=>{
+        chats=snapshot.docs.map(d=>({id:d.id,...d.data()}));
         chats.sort((a,b)=>(b.lastMessageAt?.toMillis?.()||0)-(a.lastMessageAt?.toMillis?.()||0));
-        renderChats();
-        updateReadListeners();
+        renderChats(); updateReadListeners();
+        if (activeChatId) renderPinnedMessage();
     },error=>notice(fail(error)));
 }
-
 function chatTitle(chat) {
-    if (chat.type === "group") return chat.groupName || "Group conversation";
-    const other = (chat.memberIds || []).find(uid=>uid !== currentUser.uid);
-    return memberProfiles[other]?.displayName || "CYS Member";
+    if (chat.type==="group") return chat.groupName||"Group conversation";
+    const other=(chat.memberIds||[]).find(uid=>uid!==currentUser.uid);
+    return memberProfiles[other]?.displayName||"CYS Member";
 }
 function renderChats() {
-    if (!chats.length) {
-        $("chatList").innerHTML = '<div class="empty">No conversations yet. Choose a member below to start one.</div>';
-        return;
-    }
-    $("chatList").innerHTML = chats.map(chat=>{
-        const unread = isUnread(chat);
-        const preview = chat.lastMessage || (chat.type==="group"?"Group created":"Start your conversation");
-        return `
-          <div class="chat-row ${activeChatId===chat.id?"active":""}" data-open-chat="${esc(chat.id)}">
+    if (!chats.length) { $("chatList").innerHTML='<div class="empty">No conversations yet. Choose a member below to start one.</div>'; return; }
+    $("chatList").innerHTML=chats.map(chat=>{
+        const unread=isUnread(chat), preview=chat.lastMessage||(chat.type==="group"?"Group created":"Start your conversation");
+        return `<div class="chat-row ${activeChatId===chat.id?"active":""}" data-open-chat="${esc(chat.id)}">
             <div class="avatar">${esc(initials(chatTitle(chat)))}</div>
-            <div class="chat-row-copy">
-                <div class="chat-row-title">${esc(chatTitle(chat))}</div>
-                <div class="chat-row-preview">${esc(preview)}</div>
-            </div>
+            <div class="chat-row-copy"><div class="chat-row-title">${esc(chatTitle(chat))}</div><div class="chat-row-preview">${esc(preview)}</div></div>
             ${unread?'<span class="unread-dot" title="Unread messages"></span>':""}
-          </div>
-        `;
+        </div>`;
     }).join("");
 }
 function isUnread(chat) {
-    if (!chat.lastMessageAt || chat.lastMessageBy === currentUser.uid) return false;
-    const read = readTimes[chat.id];
-    if (!read) return true;
-    return chat.lastMessageAt.toMillis() > read;
+    if (!chat.lastMessageAt || chat.lastMessageBy===currentUser.uid) return false;
+    const read=readTimes[chat.id]; if (!read) return true;
+    return chat.lastMessageAt.toMillis()>read;
 }
 $("chatList").addEventListener("click",event=>{
-    const row = event.target.closest("[data-open-chat]");
+    const row=event.target.closest("[data-open-chat]");
     if (row) selectChat(row.dataset.openChat);
 });
 
 async function selectChat(chatId) {
-    const chat = chats.find(c=>c.id===chatId);
-    if (!chat) return;
-    activeChatId = chatId;
-    $("chatPlaceholder").classList.add("hidden");
-    $("activeChat").classList.remove("hidden");
-    updateChatHeader();
-    renderChats();
-
-    stopListener("messages");
-    stopReactionListeners();
-
-    const messagesQuery = query(
-        collection(db,"cysChats",chatId,"messages"),
-        orderBy("createdAt","asc"),
-        limit(100)
-    );
-    stopMessages = onSnapshot(messagesQuery,snapshot=>{
-        const items = snapshot.docs.map(d=>({id:d.id,...d.data()}));
-        syncReactionListeners(items,chatId);
-        renderMessages(items);
-        markRead(chatId);
-    },error=>{
-        $("messages").innerHTML = `<div class="empty">${esc(fail(error))}</div>`;
-    });
+    const chat=chats.find(c=>c.id===chatId); if (!chat) return;
+    activeChatId=chatId; currentMessageItems=[];
+    clearReply(); selectedMentions=[]; hideMentionSuggestions();
+    $("chatPlaceholder").classList.add("hidden"); $("activeChat").classList.remove("hidden");
+    updateChatHeader(); renderChats(); renderPinnedMessage();
+    stopListener("messages"); stopReactionListeners();
+    const messagesQuery=query(collection(db,"cysChats",chatId,"messages"),orderBy("createdAt","asc"),limit(100));
+    stopMessages=onSnapshot(messagesQuery,snapshot=>{
+        const items=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+        currentMessageItems=items;
+        syncReactionListeners(items,chatId); renderMessages(items); markRead(chatId);
+    },error=>$("messages").innerHTML=`<div class="empty">${esc(fail(error))}</div>`);
 }
 function updateChatHeader() {
-    const chat = chats.find(c=>c.id===activeChatId);
-    if (!chat) return;
-    $("activeChatTitle").textContent = chatTitle(chat);
-    if (chat.type === "group") {
-        const names = (chat.memberIds||[]).map(uid=>memberProfiles[uid]?.displayName||"Member");
-        const admins = Array.isArray(chat.groupAdmins) ? chat.groupAdmins : [chat.createdBy];
-        $("activeChatSubtitle").textContent = `${names.length} members • Group chat • ${admins.length} admin${admins.length===1?"":"s"}`;
-        $("blockButton").classList.add("hidden");
-        $("groupAdminPanel").classList.toggle("hidden", !isAdmin());
-        renderGroupAdminChoices(chat);
+    const chat=chats.find(c=>c.id===activeChatId); if (!chat) return;
+    $("activeChatTitle").textContent=chatTitle(chat);
+    if (chat.type==="group") {
+        const names=(chat.memberIds||[]).map(uid=>memberProfiles[uid]?.displayName||"Member");
+        const admins=Array.isArray(chat.groupAdmins)?chat.groupAdmins:[chat.createdBy];
+        $("activeChatSubtitle").textContent=`${names.length} members • Group chat • ${admins.length} admin${admins.length===1?"":"s"}`;
+        $("blockButton").classList.add("hidden"); $("groupAdminPanel").classList.toggle("hidden",!isAdmin()); renderGroupAdminChoices(chat);
     } else {
-        $("activeChatSubtitle").textContent = "Direct conversation";
-        $("blockButton").classList.remove("hidden");
-        const otherUid = (chat.memberIds||[]).find(uid=>uid!==currentUser.uid);
-        $("blockButton").textContent = blockedUsers.has(otherUid) ? "Unblock" : "Block";
+        $("activeChatSubtitle").textContent="Direct conversation"; $("blockButton").classList.remove("hidden");
+        const otherUid=(chat.memberIds||[]).find(uid=>uid!==currentUser.uid);
+        $("blockButton").textContent=blockedUsers.has(otherUid)?"Unblock":"Block";
         $("groupAdminPanel").classList.add("hidden");
     }
 }
 
-/* MESSAGE REACTION FUNCTIONS */
+/* Existing reaction functionality */
 function syncReactionListeners(items,chatId) {
-    const messageIds = new Set(items.map(message=>message.id));
-
+    const messageIds=new Set(items.map(message=>message.id));
     Object.keys(reactionListeners).forEach(messageId=>{
-        if (!messageIds.has(messageId)) {
-            reactionListeners[messageId]();
-            delete reactionListeners[messageId];
-            delete messageReactions[messageId];
-        }
+        if (!messageIds.has(messageId)) { reactionListeners[messageId](); delete reactionListeners[messageId]; delete messageReactions[messageId]; }
     });
-
     items.forEach(message=>{
         if (reactionListeners[message.id]) return;
-
-        const reactionsRef = collection(
-            db,"cysChats",chatId,"messages",message.id,"reactions"
-        );
-
-        reactionListeners[message.id] = onSnapshot(reactionsRef,snapshot=>{
-            messageReactions[message.id] = snapshot.docs.map(d=>({
-                id:d.id,
-                ...d.data()
-            }));
-
-            const reactionHost = $("messages").querySelector(
-                `[data-reactions-for="${CSS.escape(message.id)}"]`
-            );
-
-            if (reactionHost) {
-                reactionHost.innerHTML = renderReactionChips(message.id);
-                reactionHost.classList.toggle(
-                    "hidden",
-                    !messageReactions[message.id].length
-                );
-            }
-        },error=>{
-            console.warn("Could not load message reactions:",error);
-        });
+        const reactionsRef=collection(db,"cysChats",chatId,"messages",message.id,"reactions");
+        reactionListeners[message.id]=onSnapshot(reactionsRef,snapshot=>{
+            messageReactions[message.id]=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+            const host=$("messages").querySelector(`[data-reactions-for="${CSS.escape(message.id)}"]`);
+            if (host) { host.innerHTML=renderReactionChips(message.id); host.classList.toggle("hidden",!messageReactions[message.id].length); }
+        },error=>console.warn("Could not load message reactions:",error));
     });
 }
-
 function renderReactionChips(messageId) {
-    const reactions = messageReactions[messageId] || [];
-    const counts = {};
-
-    reactions.forEach(reaction=>{
-        if (!REACTION_EMOJIS.includes(reaction.emoji)) return;
-        counts[reaction.emoji] = (counts[reaction.emoji] || 0) + 1;
-    });
-
+    const reactions=messageReactions[messageId]||[], counts={};
+    reactions.forEach(reaction=>{ if (REACTION_EMOJIS.includes(reaction.emoji)) counts[reaction.emoji]=(counts[reaction.emoji]||0)+1; });
     return Object.entries(counts).map(([emoji,count])=>{
-        const mine = reactions.some(reaction=>
-            reaction.uid === currentUser?.uid && reaction.emoji === emoji
-        );
-
-        return `
-            <button
-                type="button"
-                class="reaction-chip ${mine?"mine":""}"
-                data-reaction-message="${esc(messageId)}"
-                data-reaction-emoji="${esc(emoji)}"
-                aria-label="${count} ${esc(emoji)} reactions">
-                ${emoji} ${count}
-            </button>
-        `;
+        const mine=reactions.some(r=>r.uid===currentUser?.uid&&r.emoji===emoji);
+        return `<button type="button" class="reaction-chip ${mine?"mine":""}" data-reaction-message="${esc(messageId)}" data-reaction-emoji="${esc(emoji)}" aria-label="${count} ${esc(emoji)} reactions">${emoji} ${count}</button>`;
     }).join("");
 }
-
 async function toggleReaction(messageId,emoji) {
-    if (!currentUser || !activeChatId || !REACTION_EMOJIS.includes(emoji)) return;
-
-    const reactionRef = doc(
-        db,
-        "cysChats",activeChatId,
-        "messages",messageId,
-        "reactions",currentUser.uid
-    );
-
+    if (!currentUser||!activeChatId||!REACTION_EMOJIS.includes(emoji)) return;
+    const reactionRef=doc(db,"cysChats",activeChatId,"messages",messageId,"reactions",currentUser.uid);
     try {
-        const existing = await getDoc(reactionRef);
-
-        if (existing.exists() && existing.data().emoji === emoji) {
-            await deleteDoc(reactionRef);
-        } else {
-            await setDoc(reactionRef,{
-                uid:currentUser.uid,
-                emoji,
-                updatedAt:serverTimestamp()
-            });
-        }
-    } catch(error) {
-        notice(fail(error));
-    }
+        const existing=await getDoc(reactionRef);
+        if (existing.exists()&&existing.data().emoji===emoji) await deleteDoc(reactionRef);
+        else await setDoc(reactionRef,{uid:currentUser.uid,emoji,updatedAt:serverTimestamp()});
+    } catch(error) { notice(fail(error)); }
 }
-
-function closeReactionPicker() {
-    document.querySelectorAll(".reaction-picker").forEach(picker=>picker.remove());
-}
-
+function closeReactionPicker() { document.querySelectorAll(".reaction-picker").forEach(p=>p.remove()); }
 function openReactionPicker(messageId) {
-    const messageElement = [...$("messages").querySelectorAll(".message")]
-        .find(element=>element.dataset.messageId === messageId);
-
+    const messageElement=[...$("messages").querySelectorAll(".message")].find(el=>el.dataset.messageId===messageId);
     if (!messageElement) return;
-
     closeReactionPicker();
-
-    const picker = document.createElement("div");
-    picker.className = "reaction-picker";
-    picker.setAttribute("role","group");
-    picker.setAttribute("aria-label","Choose a reaction");
-
+    const picker=document.createElement("div");
+    picker.className="reaction-picker"; picker.setAttribute("role","group"); picker.setAttribute("aria-label","Choose a reaction");
     REACTION_EMOJIS.forEach(emoji=>{
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = emoji;
+        const button=document.createElement("button"); button.type="button"; button.textContent=emoji;
         button.setAttribute("aria-label",`React with ${emoji}`);
-
-        button.addEventListener("click",async event=>{
-            event.stopPropagation();
-            closeReactionPicker();
-            await toggleReaction(messageId,emoji);
-        });
-
+        button.addEventListener("click",async event=>{ event.stopPropagation(); closeReactionPicker(); await toggleReaction(messageId,emoji); });
         picker.appendChild(button);
     });
-
     messageElement.appendChild(picker);
-
-    const messageRect = messageElement.getBoundingClientRect();
-    const pickerRect = picker.getBoundingClientRect();
-    const messagesRect = $("messages").getBoundingClientRect();
-
-    let top = messageElement.offsetHeight + 5;
-    if (messageRect.bottom + pickerRect.height + 8 > messagesRect.bottom) {
-        top = -pickerRect.height - 5;
-    }
-
-    picker.style.top = `${top}px`;
-    picker.style.left = "0";
-
+    const messageRect=messageElement.getBoundingClientRect(), pickerRect=picker.getBoundingClientRect(), messagesRect=$("messages").getBoundingClientRect();
+    let top=messageElement.offsetHeight+5;
+    if (messageRect.bottom+pickerRect.height+8>messagesRect.bottom) top=-pickerRect.height-5;
+    picker.style.top=`${top}px`; picker.style.left="0";
     requestAnimationFrame(()=>{
-        const rect = picker.getBoundingClientRect();
-
-        if (rect.right > window.innerWidth - 10) {
-            picker.style.left = `${Math.max(0,window.innerWidth - rect.width - messageRect.left - 10)}px`;
-        }
-        if (rect.left < 10) {
-            picker.style.left = `${10 - messageRect.left}px`;
-        }
+        const rect=picker.getBoundingClientRect();
+        if (rect.right>window.innerWidth-10) picker.style.left=`${Math.max(0,window.innerWidth-rect.width-messageRect.left-10)}px`;
+        if (rect.left<10) picker.style.left=`${10-messageRect.left}px`;
     });
 }
-
 function cancelReactionPress() {
-    if (reactionPressTimer) {
-        clearTimeout(reactionPressTimer);
-        reactionPressTimer = null;
-    }
-    reactionPressTarget = null;
-    reactionPressStart = null;
+    if (reactionPressTimer) { clearTimeout(reactionPressTimer); reactionPressTimer=null; }
+    reactionPressTarget=null; reactionPressStart=null;
 }
 
+/* Reply and pinned message display */
+function setReply(message) {
+    if (!message || message.deleted) return;
+    replyToMessage={
+        messageId:message.id,
+        senderId:message.senderId,
+        senderName:message.senderName||"CYS Member",
+        text:message.text||""
+    };
+    $("replyPreviewName").textContent=`Replying to ${replyToMessage.senderName}`;
+    $("replyPreviewText").textContent=replyToMessage.text||"Attachment";
+    $("replyPreview").classList.remove("hidden");
+    $("messageInput").focus();
+}
+function clearReply() {
+    replyToMessage=null;
+    $("replyPreview").classList.add("hidden");
+    $("replyPreviewName").textContent="";
+    $("replyPreviewText").textContent="";
+}
+$("cancelReplyButton").addEventListener("click",clearReply);
+function renderPinnedMessage() {
+    const chat=chats.find(c=>c.id===activeChatId);
+    const pinned=chat?.pinnedMessage;
+    if (!pinned?.messageId) { $("pinnedMessageBanner").classList.add("hidden"); return; }
+    $("pinnedMessageText").textContent=pinned.text||"Attachment or message";
+    $("pinnedMessageBanner").classList.remove("hidden");
+}
+$("pinnedMessageBanner").addEventListener("click",event=>{
+    if (event.target.closest("#unpinMessageButton")) return;
+    const pinned=chats.find(c=>c.id===activeChatId)?.pinnedMessage;
+    if (!pinned?.messageId) return;
+    const target=$("messages").querySelector(`[data-message-id="${CSS.escape(pinned.messageId)}"]`);
+    if (target) { target.scrollIntoView({behavior:"smooth",block:"center"}); target.classList.add("toolbar-open"); setTimeout(()=>target.classList.remove("toolbar-open"),1800); }
+});
+$("unpinMessageButton").addEventListener("click",async event=>{
+    event.stopPropagation();
+    const chat=chats.find(c=>c.id===activeChatId);
+    if (!chat?.pinnedMessage) return;
+    try {
+        await updateDoc(doc(db,"cysChats",chat.id),{pinnedMessage:null});
+        notice("Pinned message removed.");
+    } catch(error) { notice(fail(error)); }
+});
+
+/* @mention suggestions */
+function hideMentionSuggestions() {
+    $("mentionSuggestions").classList.add("hidden");
+    $("mentionSuggestions").innerHTML="";
+}
+function updateMentionSuggestions() {
+    const input=$("messageInput"), cursor=input.selectionStart??input.value.length;
+    const before=input.value.slice(0,cursor);
+    const match=before.match(/(^|\s)@([^\s@]*)$/);
+    if (!match) { hideMentionSuggestions(); return; }
+    const term=(match[2]||"").toLowerCase();
+    const chat=chats.find(c=>c.id===activeChatId);
+    if (!chat) { hideMentionSuggestions(); return; }
+    const people=(chat.memberIds||[])
+        .filter(uid=>uid!==currentUser.uid)
+        .map(uid=>memberProfiles[uid]||{uid,displayName:"CYS Member"})
+        .filter(person=>(person.displayName||"").toLowerCase().includes(term))
+        .slice(0,8);
+    if (!people.length) { hideMentionSuggestions(); return; }
+    $("mentionSuggestions").innerHTML=people.map(person=>`
+        <button type="button" class="mention-option" data-mention-uid="${esc(person.uid)}">
+            <div class="avatar" style="width:30px;height:30px;flex-basis:30px;font-size:10px;">${esc(initials(person.displayName))}</div>
+            <div><span>${esc(person.displayName)}</span><small>Tap to mention</small></div>
+        </button>`).join("");
+    $("mentionSuggestions").classList.remove("hidden");
+}
+$("messageInput").addEventListener("input",updateMentionSuggestions);
+$("messageInput").addEventListener("click",updateMentionSuggestions);
+$("messageInput").addEventListener("keyup",updateMentionSuggestions);
+$("mentionSuggestions").addEventListener("click",event=>{
+    const button=event.target.closest("[data-mention-uid]");
+    if (!button) return;
+    const uid=button.dataset.mentionUid, person=memberProfiles[uid];
+    if (!person) return;
+    const input=$("messageInput"), cursor=input.selectionStart??input.value.length;
+    const before=input.value.slice(0,cursor), after=input.value.slice(cursor);
+    const match=before.match(/(^|\s)@([^\s@]*)$/);
+    if (!match) return;
+    const replacementStart=before.length-match[0].length;
+    const inserted=`@${person.displayName} `;
+    input.value=before.slice(0,replacementStart)+inserted+after;
+    if (!selectedMentions.some(m=>m.uid===uid)) selectedMentions.push({uid,displayName:person.displayName});
+    const newCursor=replacementStart+inserted.length;
+    input.focus(); input.setSelectionRange(newCursor,newCursor);
+    hideMentionSuggestions();
+});
+
+/* Render all messages, toolbar, replies, and reactions */
 function renderMessages(items) {
+    const chat=chats.find(c=>c.id===activeChatId);
+    const pinnedId=chat?.pinnedMessage?.messageId;
     if (!items.length) {
-        $("messages").innerHTML = '<div class="empty">This conversation is ready. Send the first message!</div>';
+        $("messages").innerHTML='<div class="empty">This conversation is ready. Send the first message!</div>';
         return;
     }
-    $("messages").innerHTML = items.map(message=>{
-        const mine = message.senderId === currentUser.uid;
-        const reactions = messageReactions[message.id] || [];
-
-        return `
-          <div class="message ${mine?"mine":""}" data-message-id="${esc(message.id)}">
+    $("messages").innerHTML=items.map(message=>{
+        const mine=message.senderId===currentUser.uid, reactions=messageReactions[message.id]||[];
+        const deleted=!!message.deleted;
+        const canDelete=mine||isAdmin();
+        const reply=message.replyTo;
+        const replyHtml=reply?`<div class="reply-quote"><strong>Replying to ${esc(reply.senderName||"CYS Member")}</strong>${esc(reply.text||"Original message")}</div>`:"";
+        const toolbar=deleted?"":`
+            <div class="message-toolbar" role="toolbar" aria-label="Message actions">
+                <button type="button" data-message-action="reply" data-message-id="${esc(message.id)}" title="Reply" aria-label="Reply">↩</button>
+                <button type="button" data-message-action="react" data-message-id="${esc(message.id)}" title="React" aria-label="React">☺</button>
+                <button type="button" data-message-action="copy" data-message-id="${esc(message.id)}" title="Copy" aria-label="Copy">▢</button>
+                <button type="button" data-message-action="pin" data-message-id="${esc(message.id)}" title="${pinnedId===message.id?"Unpin":"Pin"}" aria-label="${pinnedId===message.id?"Unpin":"Pin"}">${pinnedId===message.id?"📌":"⌖"}</button>
+                ${canDelete?`<button type="button" class="danger" data-message-action="delete" data-message-id="${esc(message.id)}" title="Delete" aria-label="Delete">⌫</button>`:""}
+            </div>`;
+        const bubbleContent=deleted
+            ? `Message deleted by ${esc(message.deletedByName||"CYS Member")}`
+            : `${replyHtml}${esc(message.text||"")}${message.attachment?renderAttachment(message.attachment):""}`;
+        return `<div class="message ${mine?"mine":""} ${deleted?"deleted":""}" data-message-id="${esc(message.id)}" tabindex="0">
+            ${toolbar}
             ${mine?"":`<div class="message-author">${esc(message.senderName||"CYS Member")}</div>`}
-            <div class="message-bubble">${esc(message.text || "")}
-              ${message.attachment ? renderAttachment(message.attachment) : ""}
-            </div>
-            <div
-                class="message-reactions ${reactions.length?"":"hidden"}"
-                data-reactions-for="${esc(message.id)}">
-                ${renderReactionChips(message.id)}
-            </div>
-            <div class="message-time">${esc(dateLabel(message.createdAt))}</div>
-            ${mine?"":`<div class="message-tools"><button data-report-message="${esc(message.id)}" data-report-user="${esc(message.senderId)}">Report message</button></div>`}
-          </div>
-        `;
+            <div class="message-bubble">${bubbleContent}</div>
+            <div class="message-reactions ${reactions.length?"":"hidden"}" data-reactions-for="${esc(message.id)}">${renderReactionChips(message.id)}</div>
+            <div class="message-time">${esc(dateLabel(message.createdAt))}${pinnedId===message.id?" · 📌 Pinned":""}</div>
+            ${!mine&&!deleted?`<div class="message-tools"><button data-report-message="${esc(message.id)}" data-report-user="${esc(message.senderId)}">Report message</button></div>`:""}
+        </div>`;
     }).join("");
-    $("messages").scrollTop = $("messages").scrollHeight;
+    $("messages").scrollTop=$("messages").scrollHeight;
 }
 
-/* Long press on touch devices and right-click on desktop to react. */
+/* Message toolbar actions */
+$("messages").addEventListener("click",async event=>{
+    const actionButton=event.target.closest("[data-message-action]");
+    if (actionButton) {
+        event.preventDefault(); event.stopPropagation();
+        const messageId=actionButton.dataset.messageId;
+        const action=actionButton.dataset.messageAction;
+        const message=currentMessageItems.find(m=>m.id===messageId);
+        if (!message) return;
+        if (action==="reply") { setReply(message); return; }
+        if (action==="react") { openReactionPicker(messageId); return; }
+        if (action==="copy") {
+            try {
+                await navigator.clipboard.writeText(message.text||"");
+                notice("Message copied.");
+            } catch(error) {
+                const temporary=document.createElement("textarea");
+                temporary.value=message.text||""; document.body.appendChild(temporary);
+                temporary.select(); document.execCommand("copy"); temporary.remove();
+                notice("Message copied.");
+            }
+            return;
+        }
+        if (action==="delete") {
+            if (message.senderId!==currentUser.uid&&!isAdmin()) return notice("You can only delete your own messages.");
+            if (!confirm("Delete this message? It will be replaced with a deleted-message notice.")) return;
+            try {
+                await updateDoc(doc(db,"cysChats",activeChatId,"messages",messageId),{
+                    deleted:true,
+                    deletedBy:currentUser.uid,
+                    deletedByName:memberProfiles[currentUser.uid]?.displayName||currentUser.displayName||"CYS Member",
+                    deletedAt:serverTimestamp(),
+                    text:"",
+                    attachment:null
+                });
+                const chat=chats.find(c=>c.id===activeChatId);
+                if (chat?.pinnedMessage?.messageId===messageId) {
+                    await updateDoc(doc(db,"cysChats",activeChatId),{pinnedMessage:null});
+                }
+                notice("Message deleted.");
+            } catch(error) { notice(fail(error)); }
+            return;
+        }
+        if (action==="pin") {
+            const chat=chats.find(c=>c.id===activeChatId);
+            if (!chat) return;
+            try {
+                if (chat.pinnedMessage?.messageId===messageId) {
+                    await updateDoc(doc(db,"cysChats",chat.id),{pinnedMessage:null});
+                    notice("Message unpinned.");
+                } else {
+                    await updateDoc(doc(db,"cysChats",chat.id),{
+                        pinnedMessage:{
+                            messageId,
+                            text:(message.text||message.attachment?.name||"Attachment").slice(0,2000),
+                            senderName:message.senderName||"CYS Member",
+                            pinnedBy:currentUser.uid,
+                            pinnedAt:serverTimestamp()
+                        }
+                    });
+                    notice("Message pinned to the conversation.");
+                }
+            } catch(error) { notice(fail(error)); }
+            return;
+        }
+    }
+    const reactionButton=event.target.closest("[data-reaction-message]");
+    if (reactionButton) {
+        event.stopPropagation();
+        await toggleReaction(reactionButton.dataset.reactionMessage,reactionButton.dataset.reactionEmoji);
+        return;
+    }
+    if (!event.target.closest(".reaction-picker")) closeReactionPicker();
+    const messageElement=event.target.closest(".message[data-message-id]");
+    if (messageElement && !event.target.closest("button,a")) {
+        $("messages").querySelectorAll(".message.toolbar-open").forEach(el=>el.classList.remove("toolbar-open"));
+        messageElement.classList.add("toolbar-open");
+    }
+});
 $("messages").addEventListener("pointerdown",event=>{
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType==="mouse"&&event.button!==0) return;
     if (event.target.closest("button,a,input,textarea,select")) return;
-
-    const messageElement = event.target.closest(".message[data-message-id]");
+    const messageElement=event.target.closest(".message[data-message-id]");
     if (!messageElement) return;
-
-    cancelReactionPress();
-    closeReactionPicker();
-
-    reactionPressTarget = messageElement.dataset.messageId;
-    reactionPressStart = {x:event.clientX,y:event.clientY};
-
-    const messageId = reactionPressTarget;
-
-    reactionPressTimer = setTimeout(()=>{
-        if (reactionPressTarget === messageId) {
-            openReactionPicker(messageId);
-            reactionPressTimer = null;
-            reactionPressTarget = null;
-            reactionPressStart = null;
+    cancelReactionPress(); closeReactionPicker();
+    reactionPressTarget=messageElement.dataset.messageId;
+    reactionPressStart={x:event.clientX,y:event.clientY};
+    const messageId=reactionPressTarget;
+    reactionPressTimer=setTimeout(()=>{
+        if (reactionPressTarget===messageId) {
+            openReactionPicker(messageId); reactionPressTimer=null; reactionPressTarget=null; reactionPressStart=null;
         }
     },REACTION_HOLD_MS);
 });
-
 $("messages").addEventListener("pointermove",event=>{
-    if (!reactionPressTimer || !reactionPressStart) return;
-
-    const dx = event.clientX - reactionPressStart.x;
-    const dy = event.clientY - reactionPressStart.y;
-
-    if (Math.hypot(dx,dy) > 10) {
-        cancelReactionPress();
-    }
+    if (!reactionPressTimer||!reactionPressStart) return;
+    const dx=event.clientX-reactionPressStart.x, dy=event.clientY-reactionPressStart.y;
+    if (Math.hypot(dx,dy)>10) cancelReactionPress();
 });
-
 $("messages").addEventListener("pointerup",cancelReactionPress);
 $("messages").addEventListener("pointercancel",cancelReactionPress);
 $("messages").addEventListener("pointerleave",cancelReactionPress);
-
 $("messages").addEventListener("contextmenu",event=>{
-    const messageElement = event.target.closest(".message[data-message-id]");
-    if (!messageElement || event.target.closest("a,button")) return;
-
-    event.preventDefault();
-    cancelReactionPress();
-    openReactionPicker(messageElement.dataset.messageId);
+    const messageElement=event.target.closest(".message[data-message-id]");
+    if (!messageElement||event.target.closest("a,button")) return;
+    event.preventDefault(); cancelReactionPress(); openReactionPicker(messageElement.dataset.messageId);
 });
-
-$("messages").addEventListener("click",async event=>{
-    const reactionButton = event.target.closest("[data-reaction-message]");
-    if (reactionButton) {
-        event.stopPropagation();
-        const messageId = reactionButton.dataset.reactionMessage;
-        const emoji = reactionButton.dataset.reactionEmoji;
-        await toggleReaction(messageId,emoji);
-        return;
-    }
-
-    if (!event.target.closest(".reaction-picker")) {
-        closeReactionPicker();
-    }
-});
-
 document.addEventListener("click",event=>{
-    if (!event.target.closest(".reaction-picker") &&
-        !event.target.closest(".message")) {
-        closeReactionPicker();
-    }
+    if (!event.target.closest(".reaction-picker")&&!event.target.closest(".message")) closeReactionPicker();
 });
 
 async function markRead(chatId) {
     try {
-        await setDoc(doc(db,"cysChats",chatId,"reads",currentUser.uid),{
-            uid:currentUser.uid,
-            lastReadAt:serverTimestamp()
-        },{merge:true});
+        await setDoc(doc(db,"cysChats",chatId,"reads",currentUser.uid),{uid:currentUser.uid,lastReadAt:serverTimestamp()},{merge:true});
     } catch(error) { console.warn("Could not update read status:",error); }
 }
-
 function updateReadListeners() {
     chats.forEach(chat=>{
         if (readListeners[chat.id]) return;
-        readListeners[chat.id] = onSnapshot(
-            doc(db,"cysChats",chat.id,"reads",currentUser.uid),
-            snapshot=>{
-                readTimes[chat.id] = snapshot.exists()
-                    ? snapshot.data().lastReadAt?.toMillis?.() || 0
-                    : 0;
-                renderChats();
-            }
-        );
+        readListeners[chat.id]=onSnapshot(doc(db,"cysChats",chat.id,"reads",currentUser.uid),snapshot=>{
+            readTimes[chat.id]=snapshot.exists()?snapshot.data().lastReadAt?.toMillis?.()||0:0;
+            renderChats();
+        });
     });
     Object.keys(readListeners).forEach(id=>{
-        if (!chats.some(c=>c.id===id)) {
-            readListeners[id]();
-            delete readListeners[id];
-            delete readTimes[id];
-        }
+        if (!chats.some(c=>c.id===id)) { readListeners[id](); delete readListeners[id]; delete readTimes[id]; }
     });
 }
 
 $("messageForm").addEventListener("submit",async event=>{
     event.preventDefault();
-    const text = $("messageInput").value.trim();
-    const chat = chats.find(c=>c.id===activeChatId);
-    if (!chat || (!text && !selectedAttachment)) return;
-    if (chat.type === "direct") {
-        const otherUid = chat.memberIds.find(uid=>uid!==currentUser.uid);
-        if (blockedUsers.has(otherUid)) {
-            notice("You have blocked this member. Unblock them before sending messages.");
-            return;
-        }
+    const text=$("messageInput").value.trim(), chat=chats.find(c=>c.id===activeChatId);
+    if (!chat||(!text&&!selectedAttachment)) return;
+    if (chat.type==="direct") {
+        const otherUid=chat.memberIds.find(uid=>uid!==currentUser.uid);
+        if (blockedUsers.has(otherUid)) { notice("You have blocked this member. Unblock them before sending messages."); return; }
     }
-    const button = $("sendButton");
-    button.disabled = true;
+    const button=$("sendButton"); button.disabled=true;
     try {
-        let attachment = null;
-        if (selectedAttachment) attachment = await uploadChatAttachment(chat.id, selectedAttachment);
-        const messageText = text.slice(0,2000);
-        const batch = writeBatch(db);
-        const messageRef = doc(collection(db,"cysChats",chat.id,"messages"));
-        const profile = memberProfiles[currentUser.uid] || {};
+        let attachment=null;
+        if (selectedAttachment) attachment=await uploadChatAttachment(chat.id,selectedAttachment);
+        const messageText=text.slice(0,2000), batch=writeBatch(db);
+        const messageRef=doc(collection(db,"cysChats",chat.id,"messages"));
+        const profile=memberProfiles[currentUser.uid]||{};
+        const mentionList=selectedMentions.filter(m=>(chat.memberIds||[]).includes(m.uid)).slice(0,20);
         batch.set(messageRef,{
             senderId:currentUser.uid,
-            senderName:profile.displayName || currentUser.displayName || "CYS Member",
+            senderName:profile.displayName||currentUser.displayName||"CYS Member",
             text:messageText,
-            ...(attachment ? {attachment} : {}),
+            ...(attachment?{attachment}:{}),
+            ...(replyToMessage?{replyTo:replyToMessage}:{}),
+            ...(mentionList.length?{mentions:mentionList}:{}),
             createdAt:serverTimestamp()
         });
         batch.update(doc(db,"cysChats",chat.id),{
-            lastMessage:attachment ? (messageText ? `${messageText} · 📎 ${attachment.name}` : `📎 ${attachment.name}`).slice(0,160) : messageText.slice(0,160),
+            lastMessage:attachment?(messageText?`${messageText} · 📎 ${attachment.name}`:`📎 ${attachment.name}`).slice(0,160):messageText.slice(0,160),
             lastMessageBy:currentUser.uid,
             lastMessageAt:serverTimestamp()
         });
         await batch.commit();
-        $("messageInput").value = "";
-        selectedAttachment = null;
-        $("attachmentInput").value = "";
-        $("attachmentName").textContent = "";
-    } catch(error) {
-        notice(fail(error));
-    } finally {
-        button.disabled = false;
-        $("messageInput").focus();
-    }
+        $("messageInput").value="";
+        selectedAttachment=null; selectedMentions=[]; clearReply(); hideMentionSuggestions();
+        $("attachmentInput").value=""; $("attachmentName").textContent="";
+    } catch(error) { notice(fail(error)); }
+    finally { button.disabled=false; $("messageInput").focus(); }
 });
 
 $("newGroupButton").addEventListener("click",()=>{
-    if (!isAdmin()) {
-        notice("Only the CYS administrator can create group chats.");
-        return;
-    }
-    $("groupCreator").classList.toggle("hidden");
-    renderGroupChoices();
+    if (!isAdmin()) { notice("Only the CYS administrator can create group chats."); return; }
+    $("groupCreator").classList.toggle("hidden"); renderGroupChoices();
 });
 $("cancelGroupButton").addEventListener("click",()=>$("groupCreator").classList.add("hidden"));
-
 function renderGroupChoices() {
-    const people = Object.values(memberProfiles)
-        .filter(p=>p.uid!==currentUser?.uid)
-        .sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||""));
-    if (!people.length) {
-        $("groupMemberChoices").innerHTML = '<div class="empty">No other member profiles are available yet.</div>';
-        return;
-    }
-    $("groupMemberChoices").innerHTML = people.map(p=>`
-        <label class="member-choice">
-            <input type="checkbox" value="${esc(p.uid)}" class="group-member-check">
-            <span>${esc(p.displayName||"CYS Member")}</span>
-        </label>
-    `).join("");
+    const people=Object.values(memberProfiles).filter(p=>p.uid!==currentUser?.uid).sort((a,b)=>(a.displayName||"").localeCompare(b.displayName||""));
+    if (!people.length) { $("groupMemberChoices").innerHTML='<div class="empty">No other member profiles are available yet.</div>'; return; }
+    $("groupMemberChoices").innerHTML=people.map(p=>`<label class="member-choice"><input type="checkbox" value="${esc(p.uid)}" class="group-member-check"><span>${esc(p.displayName||"CYS Member")}</span></label>`).join("");
 }
-
 $("createGroupButton").addEventListener("click",async()=>{
     if (!isAdmin()) return notice("Only the CYS administrator can create group chats.");
-    const name = $("groupName").value.trim();
-    const selected = [...new Set([...document.querySelectorAll(".group-member-check:checked")].map(el=>el.value))];
+    const name=$("groupName").value.trim();
+    const selected=[...new Set([...document.querySelectorAll(".group-member-check:checked")].map(el=>el.value))];
     if (!name) return notice("Enter a name for your group chat.");
-    if (selected.length < 2) return notice("Choose at least two other members for a group chat.");
-    const ids = [...new Set([currentUser.uid,...selected])].sort();
-    const button = $("createGroupButton");
-    button.disabled = true;
+    if (selected.length<2) return notice("Choose at least two other members for a group chat.");
+    const ids=[...new Set([currentUser.uid,...selected])].sort(), button=$("createGroupButton");
+    button.disabled=true;
     try {
         for (const uid of selected) {
-            const member = await getDoc(doc(db,"cysMembers",uid));
-            if (!member.exists() || member.data().status!=="approved") {
-                throw new Error("One of the selected accounts is not an approved CYS member.");
-            }
+            const member=await getDoc(doc(db,"cysMembers",uid));
+            if (!member.exists()||member.data().status!=="approved") throw new Error("One of the selected accounts is not an approved CYS member.");
         }
-        const chatRef = await addDoc(collection(db,"cysChats"),{
-            type:"group",
-            groupName:name,
-            memberIds:ids,
-            createdBy:currentUser.uid,
-            groupAdmins:[currentUser.uid],
-            createdAt:serverTimestamp(),
-            lastMessage:"",
-            lastMessageBy:"",
-            lastMessageAt:serverTimestamp()
+        const chatRef=await addDoc(collection(db,"cysChats"),{
+            type:"group",groupName:name,memberIds:ids,createdBy:currentUser.uid,groupAdmins:[currentUser.uid],
+            createdAt:serverTimestamp(),lastMessage:"",lastMessageBy:"",lastMessageAt:serverTimestamp()
         });
-        $("groupName").value = "";
-        $("groupCreator").classList.add("hidden");
-        const createdChat = {
-            id:chatRef.id,
-            type:"group",
-            groupName:name,
-            memberIds:ids,
-            createdBy:currentUser.uid,
-            groupAdmins:[currentUser.uid],
-            lastMessage:"",
-            lastMessageBy:"",
-            lastMessageAt:null
-        };
-        chats.unshift(createdChat);
-        renderChats();
-        await selectChat(chatRef.id);
-    } catch(error) {
-        notice(fail(error));
-    } finally {
-        button.disabled = false;
-    }
+        $("groupName").value=""; $("groupCreator").classList.add("hidden");
+        const createdChat={id:chatRef.id,type:"group",groupName:name,memberIds:ids,createdBy:currentUser.uid,groupAdmins:[currentUser.uid],lastMessage:"",lastMessageBy:"",lastMessageAt:null};
+        chats.unshift(createdChat); renderChats(); await selectChat(chatRef.id);
+    } catch(error) { notice(fail(error)); }
+    finally { button.disabled=false; }
 });
 
-// Block and unblock a direct-message partner without deleting conversation history.
+// Block and unblock direct-message partner without deleting history.
 $("blockButton").addEventListener("click",async()=>{
-    const chat = chats.find(c=>c.id===activeChatId);
-    if (!chat || chat.type!=="direct") return;
-    const otherUid = chat.memberIds.find(uid=>uid!==currentUser.uid);
-    const otherName = memberProfiles[otherUid]?.displayName || "this member";
-    const blockRef = doc(db,"cysBlocks",currentUser.uid,"blocked",otherUid);
+    const chat=chats.find(c=>c.id===activeChatId); if (!chat||chat.type!=="direct") return;
+    const otherUid=chat.memberIds.find(uid=>uid!==currentUser.uid), otherName=memberProfiles[otherUid]?.displayName||"this member";
+    const blockRef=doc(db,"cysBlocks",currentUser.uid,"blocked",otherUid);
     try {
         if (blockedUsers.has(otherUid)) {
             if (!confirm(`Unblock ${otherName}? Your existing conversation will remain saved.`)) return;
-            await deleteDoc(blockRef);
-            blockedUsers.delete(otherUid);
-            notice(`${otherName} has been unblocked. Your conversation history is still saved.`);
+            await deleteDoc(blockRef); blockedUsers.delete(otherUid); notice(`${otherName} has been unblocked. Your conversation history is still saved.`);
         } else {
             if (!confirm(`Block ${otherName}? You will no longer be able to send direct messages to each other.`)) return;
-            await setDoc(blockRef,{uid:otherUid,createdAt:serverTimestamp()});
-            blockedUsers.add(otherUid);
-            notice(`${otherName} has been blocked.`);
+            await setDoc(blockRef,{uid:otherUid,createdAt:serverTimestamp()}); blockedUsers.add(otherUid); notice(`${otherName} has been blocked.`);
         }
-        updateChatHeader();
-        renderBlockedDirectory();
+        updateChatHeader(); renderBlockedDirectory();
     } catch(error) { notice(fail(error)); }
 });
-
 function startBlockedList() {
     if (stopBlocked) stopBlocked();
-    stopBlocked = onSnapshot(collection(db,"cysBlocks",currentUser.uid,"blocked"),snapshot=>{
-        blockedUsers = new Set(snapshot.docs.map(d=>d.id));
-        renderBlockedDirectory();
-        if (activeChatId) updateChatHeader();
+    stopBlocked=onSnapshot(collection(db,"cysBlocks",currentUser.uid,"blocked"),snapshot=>{
+        blockedUsers=new Set(snapshot.docs.map(d=>d.id)); renderBlockedDirectory(); if (activeChatId) updateChatHeader();
     },error=>console.warn("Block list:",error));
 }
-
 function renderBlockedDirectory() {
-    const host = $("blockedDirectory");
-    if (!host) return;
-    const people = [...blockedUsers].map(uid=>({uid,...(memberProfiles[uid]||{})}));
-    if (!people.length) {
-        host.innerHTML = '<div class="empty">You have not blocked anyone.</div>';
-        return;
-    }
-    host.innerHTML = people.map(person=>`
-        <div class="list-item">
-          <div class="item-name">${esc(person.displayName||"CYS Member")}</div>
-          <div class="item-actions"><button class="small gold" data-unblock-user="${esc(person.uid)}">Unblock</button></div>
-        </div>`).join("");
+    const host=$("blockedDirectory"); if (!host) return;
+    const people=[...blockedUsers].map(uid=>({uid,...(memberProfiles[uid]||{})}));
+    if (!people.length) { host.innerHTML='<div class="empty">You have not blocked anyone.</div>'; return; }
+    host.innerHTML=people.map(person=>`<div class="list-item"><div class="item-name">${esc(person.displayName||"CYS Member")}</div><div class="item-actions"><button class="small gold" data-unblock-user="${esc(person.uid)}">Unblock</button></div></div>`).join("");
 }
 $("blockedDirectory").addEventListener("click",async event=>{
-    const button = event.target.closest("[data-unblock-user]");
-    if (!button) return;
-    const uid = button.dataset.unblockUser;
-    const name = memberProfiles[uid]?.displayName || "this member";
+    const button=event.target.closest("[data-unblock-user]"); if (!button) return;
+    const uid=button.dataset.unblockUser, name=memberProfiles[uid]?.displayName||"this member";
     if (!confirm(`Unblock ${name}? Your conversation history will remain saved.`)) return;
     try {
-        await deleteDoc(doc(db,"cysBlocks",currentUser.uid,"blocked",uid));
-        blockedUsers.delete(uid);
-        renderBlockedDirectory();
-        if (activeChatId) updateChatHeader();
-        notice(`${name} has been unblocked.`);
+        await deleteDoc(doc(db,"cysBlocks",currentUser.uid,"blocked",uid)); blockedUsers.delete(uid);
+        renderBlockedDirectory(); if (activeChatId) updateChatHeader(); notice(`${name} has been unblocked.`);
     } catch(error) { notice(fail(error)); }
 });
 
 // Group administrator appointment is controlled exclusively by the main CYS admin.
 function renderGroupAdminChoices(chat) {
-    if (!isAdmin() || chat?.type!=="group") return;
-    const admins = new Set(Array.isArray(chat.groupAdmins) ? chat.groupAdmins : [chat.createdBy]);
-    const members = (chat.memberIds||[]).map(uid=>({
-        uid, displayName:memberProfiles[uid]?.displayName || (uid===currentUser.uid ? "You" : "CYS Member")
-    }));
-    $("groupAdminChoices").innerHTML = members.map(member=>`
-        <label class="member-choice">
-          <input type="checkbox" class="group-admin-check" value="${esc(member.uid)}" ${admins.has(member.uid)?"checked":""}>
-          <span>${esc(member.displayName)}${member.uid===chat.createdBy?" • Creator":""}</span>
-        </label>`).join("");
+    if (!isAdmin()||chat?.type!=="group") return;
+    const admins=new Set(Array.isArray(chat.groupAdmins)?chat.groupAdmins:[chat.createdBy]);
+    const members=(chat.memberIds||[]).map(uid=>({uid,displayName:memberProfiles[uid]?.displayName||(uid===currentUser.uid?"You":"CYS Member")}));
+    $("groupAdminChoices").innerHTML=members.map(member=>`<label class="member-choice"><input type="checkbox" class="group-admin-check" value="${esc(member.uid)}" ${admins.has(member.uid)?"checked":""}><span>${esc(member.displayName)}${member.uid===chat.createdBy?" • Creator":""}</span></label>`).join("");
 }
 $("saveGroupAdminsButton").addEventListener("click",async()=>{
-    const chat = chats.find(c=>c.id===activeChatId);
-    if (!isAdmin() || !chat || chat.type!=="group") return;
-    const admins = [...document.querySelectorAll(".group-admin-check:checked")].map(el=>el.value);
+    const chat=chats.find(c=>c.id===activeChatId); if (!isAdmin()||!chat||chat.type!=="group") return;
+    const admins=[...document.querySelectorAll(".group-admin-check:checked")].map(el=>el.value);
     if (!admins.includes(chat.createdBy)) admins.push(chat.createdBy);
-    try {
-        await updateDoc(doc(db,"cysChats",chat.id),{groupAdmins:[...new Set(admins)]});
-        notice("Group chat administrators updated.");
-    } catch(error) { notice(fail(error)); }
+    try { await updateDoc(doc(db,"cysChats",chat.id),{groupAdmins:[...new Set(admins)]}); notice("Group chat administrators updated."); }
+    catch(error) { notice(fail(error)); }
 });
 
 // Emoji picker and Firebase Storage attachments.
-const EMOJIS = ["😀","😂","🥰","😊","😉","😍","🙏","✝️","❤️","💛","👏","👍","🎉","🔥","😇","📖","🕊️","🙌","💬","🤍"];
-$("emojiPicker").innerHTML = EMOJIS.map(emoji=>`<button type="button" data-emoji="${emoji}" aria-label="Insert ${emoji}">${emoji}</button>`).join("");
+const EMOJIS=["😀","😂","🥰","😊","😉","😍","🙏","✝️","❤️","💛","👏","👍","🎉","🔥","😇","📖","🕊️","🙌","💬","🤍"];
+$("emojiPicker").innerHTML=EMOJIS.map(emoji=>`<button type="button" data-emoji="${emoji}" aria-label="Insert ${emoji}">${emoji}</button>`).join("");
 $("emojiToggle").addEventListener("click",()=>$("emojiPicker").classList.toggle("hidden"));
 $("emojiPicker").addEventListener("click",event=>{
-    const button = event.target.closest("[data-emoji]");
-    if (!button) return;
-    const input = $("messageInput");
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? input.value.length;
-    input.value = input.value.slice(0,start) + button.dataset.emoji + input.value.slice(end);
-    input.focus();
-    input.setSelectionRange(start+button.dataset.emoji.length,start+button.dataset.emoji.length);
+    const button=event.target.closest("[data-emoji]"); if (!button) return;
+    const input=$("messageInput"), start=input.selectionStart??input.value.length, end=input.selectionEnd??input.value.length;
+    input.value=input.value.slice(0,start)+button.dataset.emoji+input.value.slice(end);
+    input.focus(); input.setSelectionRange(start+button.dataset.emoji.length,start+button.dataset.emoji.length);
 });
 $("attachmentButton").addEventListener("click",()=>$("attachmentInput").click());
 $("attachmentInput").addEventListener("change",()=>{
-    const file = $("attachmentInput").files?.[0];
+    const file=$("attachmentInput").files?.[0];
     if (!file) { selectedAttachment=null; $("attachmentName").textContent=""; return; }
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-        notice("Attachments must be 10 MB or smaller.");
-        $("attachmentInput").value="";
-        selectedAttachment=null;
-        $("attachmentName").textContent="";
-        return;
+    if (file.size>MAX_ATTACHMENT_BYTES) {
+        notice("Attachments must be 10 MB or smaller."); $("attachmentInput").value=""; selectedAttachment=null; $("attachmentName").textContent=""; return;
     }
     if (!ALLOWED_ATTACHMENT_TYPES.has(file.type)) {
         notice("That file type is not supported. Choose an image, PDF, text, Word, Excel, or PowerPoint file.");
-        $("attachmentInput").value="";
-        selectedAttachment=null;
-        $("attachmentName").textContent="";
-        return;
+        $("attachmentInput").value=""; selectedAttachment=null; $("attachmentName").textContent=""; return;
     }
-    selectedAttachment=file;
-    $("attachmentName").textContent=`Selected: ${file.name}`;
+    selectedAttachment=file; $("attachmentName").textContent=`Selected: ${file.name}`;
 });
 async function uploadChatAttachment(chatId,file) {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100) || "attachment";
-    const path = `chatAttachments/${chatId}/${currentUser.uid}/${Date.now()}_${safeName}`;
-    const fileRef = storageRef(storage,path);
-    await uploadBytes(fileRef,file,{contentType:file.type});
-    const url = await getDownloadURL(fileRef);
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100)||"attachment";
+    const path=`chatAttachments/${chatId}/${currentUser.uid}/${Date.now()}_${safeName}`;
+    const fileRef=storageRef(storage,path); await uploadBytes(fileRef,file,{contentType:file.type});
+    const url=await getDownloadURL(fileRef);
     return {name:file.name,contentType:file.type,size:file.size,storagePath:path,url};
 }
 function renderAttachment(attachment) {
     if (!attachment?.url) return "";
-    const name = esc(attachment.name || "Attachment");
-    if (String(attachment.contentType||"").startsWith("image/")) {
-        return `<a class="message-attachment" href="${esc(attachment.url)}" target="_blank" rel="noopener"><img src="${esc(attachment.url)}" alt="${name}">${name}</a>`;
-    }
+    const name=esc(attachment.name||"Attachment");
+    if (String(attachment.contentType||"").startsWith("image/")) return `<a class="message-attachment" href="${esc(attachment.url)}" target="_blank" rel="noopener"><img src="${esc(attachment.url)}" alt="${name}">${name}</a>`;
     return `<a class="message-attachment" href="${esc(attachment.url)}" target="_blank" rel="noopener">📎 ${name}</a>`;
 }
 
 // Reporting messages.
 function chooseReportReason() {
-    return new Promise(resolve => {
-        const overlay = document.createElement("div");
-        overlay.style.cssText = `
-            position:fixed;
-            inset:0;
-            z-index:1000;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            padding:20px;
-            background:rgba(0,0,0,.72);
-            backdrop-filter:blur(8px);
-        `;
-
-        const panel = document.createElement("div");
-        panel.style.cssText = `
-            width:min(100%,380px);
-            padding:24px;
-            border-radius:20px;
-            background:#091b3b;
-            border:1px solid rgba(241,217,155,.25);
-            box-shadow:0 20px 60px rgba(0,0,0,.45);
-        `;
-
-        const heading = document.createElement("h3");
-        heading.textContent = "Report message";
-        heading.style.cssText = "font-size:19px;margin-bottom:9px;color:#f9f8f4;";
-
-        const description = document.createElement("p");
-        description.textContent = "Why are you reporting this message? Choose the reason that best describes the issue.";
-        description.style.cssText = "font-size:13px;line-height:1.6;color:rgba(255,255,255,.66);margin-bottom:17px;";
-
-        const select = document.createElement("select");
-        select.style.cssText = `
-            width:100%;
-            min-height:48px;
-            padding:11px 13px;
-            border-radius:12px;
-            border:1px solid rgba(255,255,255,.18);
-            background:#102956;
-            color:white;
-            outline:none;
-            font-size:14px;
-        `;
-
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Select a reason…";
-        placeholder.disabled = true;
-        placeholder.selected = true;
-        select.appendChild(placeholder);
-
-        [
-            ["harassment","Harassment"],
-            ["inappropriate","Inappropriate content"],
-            ["spam","Spam"],
-            ["other","Other"]
-        ].forEach(([value,label]) => {
-            const option = document.createElement("option");
-            option.value = value;
-            option.textContent = label;
-            select.appendChild(option);
-        });
-
-        const actions = document.createElement("div");
-        actions.style.cssText = "display:flex;gap:9px;margin-top:19px;";
-
-        const cancel = document.createElement("button");
-        cancel.type = "button";
-        cancel.textContent = "Cancel";
-        cancel.style.cssText = `
-            flex:1;min-height:43px;border-radius:12px;
-            color:white;background:rgba(255,255,255,.07);
-            border:1px solid rgba(255,255,255,.16);
-            font-size:12px;font-weight:750;
-        `;
-
-        const continueButton = document.createElement("button");
-        continueButton.type = "button";
-        continueButton.textContent = "Continue";
-        continueButton.style.cssText = `
-            flex:1;min-height:43px;border:0;border-radius:12px;
-            color:#211a0d;background:linear-gradient(135deg,#f1d99b,#d7b66d);
-            font-size:12px;font-weight:750;
-        `;
-
-        function close(value) {
-            overlay.remove();
-            resolve(value);
-        }
-
-        cancel.addEventListener("click", () => close(null));
-
-        continueButton.addEventListener("click", () => {
-            if (!select.value) {
-                select.focus();
-                return;
-            }
-            close(select.value);
-        });
-
-        overlay.addEventListener("click", event => {
-            if (event.target === overlay) close(null);
-        });
-
-        actions.append(cancel,continueButton);
-        panel.append(heading,description,select,actions);
-        overlay.appendChild(panel);
-        document.body.appendChild(overlay);
-        select.focus();
+    return new Promise(resolve=>{
+        const overlay=document.createElement("div");
+        overlay.style.cssText="position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);";
+        const panel=document.createElement("div");
+        panel.style.cssText="width:min(100%,380px);padding:24px;border-radius:20px;background:#091b3b;border:1px solid rgba(241,217,155,.25);box-shadow:0 20px 60px rgba(0,0,0,.45);";
+        const heading=document.createElement("h3"); heading.textContent="Report message"; heading.style.cssText="font-size:19px;margin-bottom:9px;color:#f9f8f4;";
+        const description=document.createElement("p"); description.textContent="Why are you reporting this message? Choose the reason that best describes the issue."; description.style.cssText="font-size:13px;line-height:1.6;color:rgba(255,255,255,.66);margin-bottom:17px;";
+        const select=document.createElement("select");
+        select.style.cssText="width:100%;min-height:48px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#102956;color:white;outline:none;font-size:14px;";
+        const placeholder=document.createElement("option"); placeholder.value=""; placeholder.textContent="Select a reason…"; placeholder.disabled=true; placeholder.selected=true; select.appendChild(placeholder);
+        [["harassment","Harassment"],["inappropriate","Inappropriate content"],["spam","Spam"],["other","Other"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);});
+        const actions=document.createElement("div"); actions.style.cssText="display:flex;gap:9px;margin-top:19px;";
+        const cancel=document.createElement("button"); cancel.type="button"; cancel.textContent="Cancel"; cancel.style.cssText="flex:1;min-height:43px;border-radius:12px;color:white;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:750;";
+        const continueButton=document.createElement("button"); continueButton.type="button"; continueButton.textContent="Continue"; continueButton.style.cssText="flex:1;min-height:43px;border:0;border-radius:12px;color:#211a0d;background:linear-gradient(135deg,#f1d99b,#d7b66d);font-size:12px;font-weight:750;";
+        function close(value) { overlay.remove(); resolve(value); }
+        cancel.addEventListener("click",()=>close(null));
+        continueButton.addEventListener("click",()=>{if(!select.value){select.focus();return;}close(select.value);});
+        overlay.addEventListener("click",event=>{if(event.target===overlay)close(null);});
+        actions.append(cancel,continueButton); panel.append(heading,description,select,actions); overlay.appendChild(panel); document.body.appendChild(overlay); select.focus();
     });
 }
-
 $("messages").addEventListener("click",async event=>{
-    const button = event.target.closest("[data-report-message]");
-    if (!button) return;
-
-    const messageId = button.dataset.reportMessage;
-    const reportedUserId = button.dataset.reportUser;
-
-    if (!currentUser || !activeChatId || !messageId || !reportedUserId) return;
-
-    const normalized = await chooseReportReason();
-    if (!normalized) return;
-
-    const details = prompt("Optional: add a little more information (or leave blank).") || "";
-
+    const button=event.target.closest("[data-report-message]"); if (!button) return;
+    const messageId=button.dataset.reportMessage, reportedUserId=button.dataset.reportUser;
+    if (!currentUser||!activeChatId||!messageId||!reportedUserId) return;
+    const normalized=await chooseReportReason(); if (!normalized) return;
+    const details=prompt("Optional: add a little more information (or leave blank).")||"";
     try {
-        const messageSnap = await getDoc(
-            doc(db,"cysChats",activeChatId,"messages",messageId)
-        );
-
-        if (!messageSnap.exists()) {
-            throw new Error("The reported message could not be found.");
-        }
-
-        const messageData = messageSnap.data();
-
-        if (messageData.senderId !== reportedUserId) {
-            throw new Error("The message details changed. Refresh and try again.");
-        }
-
+        const messageSnap=await getDoc(doc(db,"cysChats",activeChatId,"messages",messageId));
+        if (!messageSnap.exists()) throw new Error("The reported message could not be found.");
+        const messageData=messageSnap.data();
+        if (messageData.senderId!==reportedUserId) throw new Error("The message details changed. Refresh and try again.");
         await addDoc(collection(db,"cysMessageReports"),{
-            chatId:activeChatId,
-            messageId,
-            messageText:messageData.text || "",
-            messageAttachment:messageData.attachment || null,
+            chatId:activeChatId,messageId,messageText:messageData.text||"",messageAttachment:messageData.attachment||null,
             reportedBy:currentUser.uid,
-            reporterName:memberProfiles[currentUser.uid]?.displayName
-                || currentUser.displayName
-                || currentUser.email
-                || "CYS Member",
-            reportedUserId,
-            reportedUserName:memberProfiles[reportedUserId]?.displayName
-                || messageData.senderName
-                || "CYS Member",
-            reason:normalized,
-            details:details.slice(0,500),
-            status:"open",
-            createdAt:serverTimestamp()
+            reporterName:memberProfiles[currentUser.uid]?.displayName||currentUser.displayName||currentUser.email||"CYS Member",
+            reportedUserId,reportedUserName:memberProfiles[reportedUserId]?.displayName||messageData.senderName||"CYS Member",
+            reason:normalized,details:details.slice(0,500),status:"open",createdAt:serverTimestamp()
         });
-
         notice("Thank you. Your report has been sent to CYS administrators.");
-    } catch(error) {
-        notice(fail(error));
-    }
+    } catch(error) { notice(fail(error)); }
 });
 
 // Membership request and invitation handling.
 $("requestButton").addEventListener("click",async()=>{
     if (!currentUser) return;
     try {
-        await setDoc(doc(db,"membershipRequests",currentUser.uid),{
-            uid:currentUser.uid,email:currentUser.email||"",
-            displayName:currentUser.displayName||"",status:"pending",
-            createdAt:serverTimestamp()
-        });
-        $("requestActions").classList.add("hidden");
-        $("pendingActions").classList.remove("hidden");
-        notice("Your membership request has been submitted.");
+        await setDoc(doc(db,"membershipRequests",currentUser.uid),{uid:currentUser.uid,email:currentUser.email||"",displayName:currentUser.displayName||"",status:"pending",createdAt:serverTimestamp()});
+        $("requestActions").classList.add("hidden"); $("pendingActions").classList.remove("hidden"); notice("Your membership request has been submitted.");
     } catch(error) { notice(fail(error)); }
 });
-
 $("acceptInviteButton").addEventListener("click",async()=>{
-    if (!currentUser || !activeInviteId) return;
+    if (!currentUser||!activeInviteId) return;
     try {
-        const inviteRef = doc(db,"cysInvites",activeInviteId);
+        const inviteRef=doc(db,"cysInvites",activeInviteId);
         await runTransaction(db,async tx=>{
-            const inviteSnap = await tx.get(inviteRef);
+            const inviteSnap=await tx.get(inviteRef);
             if (!inviteSnap.exists()) throw new Error("Invitation not found.");
-            const invite = inviteSnap.data();
+            const invite=inviteSnap.data();
             if (invite.status!=="pending") throw new Error("This invitation is no longer available.");
-            if ((currentUser.email||"").toLowerCase() !== String(invite.email||"").toLowerCase()) {
-                throw new Error("Sign in with the invited email address.");
-            }
+            if ((currentUser.email||"").toLowerCase()!==String(invite.email||"").toLowerCase()) throw new Error("Sign in with the invited email address.");
             tx.update(inviteRef,{status:"accepted",acceptedBy:currentUser.uid,acceptedAt:serverTimestamp()});
-            tx.set(doc(db,"cysMembers",currentUser.uid),{
-                uid:currentUser.uid,email:currentUser.email||"",
-                displayName:currentUser.displayName||"",status:"approved",
-                joinedAt:serverTimestamp(),inviteId:activeInviteId
-            });
+            tx.set(doc(db,"cysMembers",currentUser.uid),{uid:currentUser.uid,email:currentUser.email||"",displayName:currentUser.displayName||"",status:"approved",joinedAt:serverTimestamp(),inviteId:activeInviteId});
         });
-        location.href = location.pathname;
+        location.href=location.pathname;
     } catch(error) { notice(fail(error)); }
 });
 
 // Administrator membership tools.
 function startAdminTools() {
-    if (stopRequests) stopRequests();
-    if (stopInvites) stopInvites();
-
-    stopRequests = onSnapshot(
-        query(collection(db,"membershipRequests"),where("status","==","pending"),limit(50)),
-        snapshot=>{
-            if (snapshot.empty) {
-                $("requestList").innerHTML='<div class="empty">No pending requests.</div>';
-                return;
-            }
-            $("requestList").innerHTML=snapshot.docs.map(d=>{
-                const data=d.data();
-                return `<div class="list-item">
-                    <div class="item-name">${esc(data.displayName||"CYS account")}</div>
-                    <div class="item-meta">${esc(data.email||"")} • ${esc(d.id)}</div>
-                    <div class="item-actions">
-                        <button class="small gold" data-approve="${esc(d.id)}">Approve</button>
-                        <button class="small" data-reject="${esc(d.id)}">Reject</button>
-                    </div>
-                </div>`;
-            }).join("");
-        },error=>$("requestList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
-    );
-
-    stopInvites = onSnapshot(
-        query(collection(db,"cysInvites"),limit(20)),
-        snapshot=>{
-            $("invitationList").innerHTML=snapshot.empty
-                ? '<div class="empty">No invitations yet.</div>'
-                : snapshot.docs.map(d=>`<div class="list-item">
-                    <div class="item-name">${esc(d.data().email||"")}</div>
-                    <div class="item-meta">${esc(d.data().status||"pending")}</div>
-                </div>`).join("");
-        },error=>$("invitationList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`
-    );
+    if (stopRequests) stopRequests(); if (stopInvites) stopInvites();
+    stopRequests=onSnapshot(query(collection(db,"membershipRequests"),where("status","==","pending"),limit(50)),snapshot=>{
+        if (snapshot.empty) { $("requestList").innerHTML='<div class="empty">No pending requests.</div>'; return; }
+        $("requestList").innerHTML=snapshot.docs.map(d=>{
+            const data=d.data();
+            return `<div class="list-item"><div class="item-name">${esc(data.displayName||"CYS account")}</div><div class="item-meta">${esc(data.email||"")} • ${esc(d.id)}</div><div class="item-actions"><button class="small gold" data-approve="${esc(d.id)}">Approve</button><button class="small" data-reject="${esc(d.id)}">Reject</button></div></div>`;
+        }).join("");
+    },error=>$("requestList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`);
+    stopInvites=onSnapshot(query(collection(db,"cysInvites"),limit(20)),snapshot=>{
+        $("invitationList").innerHTML=snapshot.empty?'<div class="empty">No invitations yet.</div>':snapshot.docs.map(d=>`<div class="list-item"><div class="item-name">${esc(d.data().email||"")}</div><div class="item-meta">${esc(d.data().status||"pending")}</div></div>`).join("");
+    },error=>$("invitationList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`);
 }
-
 $("requestList").addEventListener("click",async event=>{
-    const approveId=event.target.dataset.approve;
-    const rejectId=event.target.dataset.reject;
-    const uid=approveId||rejectId;
+    const approveId=event.target.dataset.approve, rejectId=event.target.dataset.reject, uid=approveId||rejectId;
     if (!uid) return;
     try {
-        const ref=doc(db,"membershipRequests",uid);
-        const snap=await getDoc(ref);
+        const ref=doc(db,"membershipRequests",uid), snap=await getDoc(ref);
         if (!snap.exists()) throw new Error("Request not found.");
-        const data=snap.data();
-        const batch=writeBatch(db);
+        const data=snap.data(), batch=writeBatch(db);
         batch.update(ref,{status:approveId?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});
-        if (approveId) batch.set(doc(db,"cysMembers",uid),{
-            uid,email:data.email||"",displayName:data.displayName||"",
-            status:"approved",joinedAt:serverTimestamp(),approvedBy:currentUser.uid
-        });
+        if (approveId) batch.set(doc(db,"cysMembers",uid),{uid,email:data.email||"",displayName:data.displayName||"",status:"approved",joinedAt:serverTimestamp(),approvedBy:currentUser.uid});
         await batch.commit();
     } catch(error) { notice(fail(error)); }
 });
-
 $("createInviteButton").addEventListener("click",async()=>{
     const email=$("inviteEmail").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return notice("Enter a valid email address.");
     try {
-        const ref=await addDoc(collection(db,"cysInvites"),{
-            email,status:"pending",invitedBy:currentUser.uid,createdAt:serverTimestamp()
-        });
+        const ref=await addDoc(collection(db,"cysInvites"),{email,status:"pending",invitedBy:currentUser.uid,createdAt:serverTimestamp()});
         $("inviteLink").value=`${location.origin}${location.pathname}?invite=${ref.id}`;
-        $("inviteLinkArea").classList.remove("hidden");
-        $("inviteEmail").value="";
-        notice("Invitation created. Copy and share the link.");
+        $("inviteLinkArea").classList.remove("hidden"); $("inviteEmail").value=""; notice("Invitation created. Copy and share the link.");
     } catch(error) { notice(fail(error)); }
 });
 $("copyInviteButton").addEventListener("click",async()=>{
-    try {
-        await navigator.clipboard.writeText($("inviteLink").value);
-        notice("Invitation link copied.");
-    } catch(error) { $("inviteLink").select(); document.execCommand("copy"); }
+    try { await navigator.clipboard.writeText($("inviteLink").value); notice("Invitation link copied."); }
+    catch(error) { $("inviteLink").select(); document.execCommand("copy"); }
 });
 
 // Administrator report review.
 function startReports() {
     if (stopReports) stopReports();
-
-    stopReports = onSnapshot(
-        query(
-            collection(db,"cysMessageReports"),
-            orderBy("createdAt","desc"),
-            limit(50)
-        ),
-        snapshot=>{
-            if (snapshot.empty) {
-                $("reportList").innerHTML =
-                    '<div class="empty">No message reports have been submitted.</div>';
-                return;
-            }
-
-            $("reportList").innerHTML = snapshot.docs.map(d=>{
-                const r = d.data();
-
-                return `
-                    <div class="list-item" style="padding:17px;">
-
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-                            <div class="item-name">Reported Message</div>
-                            <span class="badge">${esc((r.status || "open").toUpperCase())}</span>
-                        </div>
-
-                        <div style="margin-top:13px;padding:13px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--border);">
-                            <div class="section-label">Message content</div>
-                            <div style="font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;">
-                                ${r.messageText
-                                    ? esc(r.messageText)
-                                    : '<span style="color:var(--muted2);">Message content was not saved for this older report.</span>'}
-                            </div>
-
-                            ${r.messageAttachment?.url
-                                ? `<div style="margin-top:10px;">
-                                    <a href="${esc(r.messageAttachment.url)}"
-                                       target="_blank"
-                                       rel="noopener"
-                                       class="secondary small">
-                                       View attachment: ${esc(r.messageAttachment.name || "Attachment")}
-                                    </a>
-                                   </div>`
-                                : ""}
-                        </div>
-
-                        <div style="margin-top:14px;display:grid;gap:10px;">
-                            <div>
-                                <div class="section-label">Who reported it</div>
-                                <div class="item-name">${esc(r.reporterName || r.reportedBy || "Unknown member")}</div>
-                                ${r.reportedBy ? `<div class="item-meta">Account ID: ${esc(r.reportedBy)}</div>` : ""}
-                            </div>
-
-                            <div>
-                                <div class="section-label">Who was reported</div>
-                                <div class="item-name">${esc(r.reportedUserName || r.reportedUserId || "Unknown member")}</div>
-                                ${r.reportedUserId ? `<div class="item-meta">Account ID: ${esc(r.reportedUserId)}</div>` : ""}
-                            </div>
-
-                            <div>
-                                <div class="section-label">Reason for report</div>
-                                <div class="item-name">${esc(r.reason || "Not specified")}</div>
-                            </div>
-
-                            ${r.details ? `
-                                <div>
-                                    <div class="section-label">Additional details</div>
-                                    <div class="description">${esc(r.details)}</div>
-                                </div>
-                            ` : ""}
-
-                            <div class="item-meta">Report ID: ${esc(d.id)}</div>
-                        </div>
-
-                        <div class="actions">
-                            <button
-                                type="button"
-                                class="small"
-                                style="color:#ffb0b0;border-color:rgba(255,100,100,.3);"
-                                data-delete-report="${esc(d.id)}">
-                                Delete Report
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        },
-        error => {
-            $("reportList").innerHTML =
-                `<div class="empty">${esc(fail(error))}</div>`;
-        }
-    );
+    stopReports=onSnapshot(query(collection(db,"cysMessageReports"),orderBy("createdAt","desc"),limit(50)),snapshot=>{
+        if (snapshot.empty) { $("reportList").innerHTML='<div class="empty">No message reports have been submitted.</div>'; return; }
+        $("reportList").innerHTML=snapshot.docs.map(d=>{
+            const r=d.data();
+            return `<div class="list-item" style="padding:17px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="item-name">Reported Message</div><span class="badge">${esc((r.status||"open").toUpperCase())}</span></div>
+                <div style="margin-top:13px;padding:13px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--border);">
+                    <div class="section-label">Message content</div>
+                    <div style="font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;">${r.messageText?esc(r.messageText):'<span style="color:var(--muted2);">Message content was not saved for this older report.</span>'}</div>
+                    ${r.messageAttachment?.url?`<div style="margin-top:10px;"><a href="${esc(r.messageAttachment.url)}" target="_blank" rel="noopener" class="secondary small">View attachment: ${esc(r.messageAttachment.name||"Attachment")}</a></div>`:""}
+                </div>
+                <div style="margin-top:14px;display:grid;gap:10px;">
+                    <div><div class="section-label">Who reported it</div><div class="item-name">${esc(r.reporterName||r.reportedBy||"Unknown member")}</div>${r.reportedBy?`<div class="item-meta">Account ID: ${esc(r.reportedBy)}</div>`:""}</div>
+                    <div><div class="section-label">Who was reported</div><div class="item-name">${esc(r.reportedUserName||r.reportedUserId||"Unknown member")}</div>${r.reportedUserId?`<div class="item-meta">Account ID: ${esc(r.reportedUserId)}</div>`:""}</div>
+                    <div><div class="section-label">Reason for report</div><div class="item-name">${esc(r.reason||"Not specified")}</div></div>
+                    ${r.details?`<div><div class="section-label">Additional details</div><div class="description">${esc(r.details)}</div></div>`:""}
+                    <div class="item-meta">Report ID: ${esc(d.id)}</div>
+                </div>
+                <div class="actions"><button type="button" class="small" style="color:#ffb0b0;border-color:rgba(255,100,100,.3);" data-delete-report="${esc(d.id)}">Delete Report</button></div>
+            </div>`;
+        }).join("");
+    },error=>$("reportList").innerHTML=`<div class="empty">${esc(fail(error))}</div>`);
 }
-
-$("reportList").addEventListener("click", async event => {
-    const button = event.target.closest("[data-delete-report]");
-
-    if (!button || !isAdmin()) return;
-
-    const reportId = button.dataset.deleteReport;
-
-    if (!confirm(
-        "Are you sure you want to permanently delete this report? This cannot be undone."
-    )) {
-        return;
-    }
-
-    button.disabled = true;
-
-    try {
-        await deleteDoc(doc(db,"cysMessageReports",reportId));
-        notice("Report successfully deleted.");
-    } catch (error) {
-        button.disabled = false;
-        notice(fail(error));
-    }
+$("reportList").addEventListener("click",async event=>{
+    const button=event.target.closest("[data-delete-report]"); if (!button||!isAdmin()) return;
+    const reportId=button.dataset.deleteReport;
+    if (!confirm("Are you sure you want to permanently delete this report? This cannot be undone.")) return;
+    button.disabled=true;
+    try { await deleteDoc(doc(db,"cysMessageReports",reportId)); notice("Report successfully deleted."); }
+    catch(error) { button.disabled=false; notice(fail(error)); }
 });
 
 // Authentication state: same Firebase Auth session as profile.html.
 onAuthStateChanged(auth,async user=>{
     currentUser=user;
     if (!user) {
-        stopAllListeners();
-        chats = [];
-        memberProfiles = {};
-        blockedUsers = new Set();
-        activeChatId = null;
-        readTimes = {};
-        Object.values(readListeners).forEach(fn=>fn());
-        readListeners = {};
-        $("chatList").innerHTML = '<div class="empty">Sign in to view your conversations.</div>';
-        $("messages").innerHTML = "";
-        $("activeChat").classList.add("hidden");
-        $("chatPlaceholder").classList.remove("hidden");
-        $("messagingSection").classList.add("hidden");
-        $("directorySection").classList.add("hidden");
-        $("groupCreationActions").classList.add("hidden");
-        $("groupCreator").classList.add("hidden");
-        $("adminPanel").classList.add("hidden");
-        $("adminReports").classList.add("hidden");
+        stopAllListeners(); chats=[]; memberProfiles={}; blockedUsers=new Set(); activeChatId=null; readTimes={}; currentMessageItems=[];
+        Object.values(readListeners).forEach(fn=>fn()); readListeners={};
+        $("chatList").innerHTML='<div class="empty">Sign in to view your conversations.</div>';
+        $("messages").innerHTML=""; $("activeChat").classList.add("hidden"); $("chatPlaceholder").classList.remove("hidden");
+        $("messagingSection").classList.add("hidden"); $("directorySection").classList.add("hidden");
+        $("groupCreationActions").classList.add("hidden"); $("groupCreator").classList.add("hidden");
+        $("adminPanel").classList.add("hidden"); $("adminReports").classList.add("hidden");
         $("signedOutActions").classList.remove("hidden");
+        clearReply(); selectedMentions=[]; hideMentionSuggestions(); renderPinnedMessage();
         setPanel("Sign in to continue","CYS Connect uses your existing CYS account.","Not signed in","Sign in on your CYS Profile page.");
         return;
     }
-
     $("signedOutActions").classList.add("hidden");
-
     if (activeInviteId) {
         try {
             const inviteSnap=await getDoc(doc(db,"cysInvites",activeInviteId));
-            if (inviteSnap.exists() && inviteSnap.data().status==="pending" &&
-                String(inviteSnap.data().email||"").toLowerCase()===(user.email||"").toLowerCase()) {
-                $("inviteActions").classList.remove("hidden");
-            }
+            if (inviteSnap.exists()&&inviteSnap.data().status==="pending"&&String(inviteSnap.data().email||"").toLowerCase()===(user.email||"").toLowerCase()) $("inviteActions").classList.remove("hidden");
         } catch(error) { notice(fail(error)); }
     }
-
     await refreshMembership(user);
 });
 </script>
