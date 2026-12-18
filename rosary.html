@@ -200,7 +200,7 @@ section { margin-top:28px; }
   font-size:11px;
 }
 
-/* MYSTERIES */
+/* CARDS */
 
 .mystery-card,
 .prayer-card,
@@ -301,8 +301,6 @@ section { margin-top:28px; }
   inset:0;
 }
 
-/* Circular rosary string */
-
 .bead-track:before {
   content:"";
   position:absolute;
@@ -315,8 +313,6 @@ section { margin-top:28px; }
   box-shadow:0 0 18px rgba(215,182,109,.06),inset 0 0 18px rgba(215,182,109,.035);
   z-index:0;
 }
-
-/* String connecting the loop to the crucifix */
 
 .rosary-tail-string {
   position:absolute;
@@ -365,7 +361,7 @@ section { margin-top:28px; }
   opacity:.58;
 }
 
-/* Crucifix */
+/* CRUCIFIX */
 
 .bead.cross-wrap {
   width:25px;
@@ -971,7 +967,6 @@ function renderBeads(step) {
 
   const positions = [];
 
-  // Five decades: one large bead followed by ten small beads.
   for(let d=0; d<5; d++) {
     positions.push({
       id:`d${d}-large`,
@@ -992,7 +987,6 @@ function renderBeads(step) {
     }
   }
 
-  // Opening prayers form the short strand below the circular loop.
   const tail = document.createElement("div");
   tail.className = "rosary-tail-string";
   track.appendChild(tail);
@@ -1001,11 +995,10 @@ function renderBeads(step) {
     {id:"opening-father",label:"Opening Our Father",type:"large",x:50,y:76},
     {id:"opening-hail1",label:"Opening Hail Mary 1",type:"small",x:50,y:82},
     {id:"opening-hail2",label:"Opening Hail Mary 2",type:"small",x:50,y:87},
-    {id:"opening-hail3",label:"Opening Hail Mary 3",type:"small",x:50,y:92},
-    {id:"cross",label:"Crucifix",type:"cross",x:50,y:93}
+    {id:"opening-hail3",label:"Opening Hail Mary 3",type:"small",x:50,y:91},
+    {id:"cross",label:"Crucifix",type:"cross",x:50,y:97}
   ];
 
-  // Arrange all 55 decade beads around an oval loop.
   positions.forEach((pos,i) => {
     const angle = (-90 + (i / positions.length) * 360) * Math.PI / 180;
     pos.x = 50 + Math.cos(angle) * 37;
@@ -1041,7 +1034,6 @@ function renderBeads(step) {
     }
   }
 
-  // Draw the circular decade beads.
   positions.forEach(pos => {
     const bead = document.createElement("div");
     const order = pos.decade*11 + pos.bead;
@@ -1059,7 +1051,6 @@ function renderBeads(step) {
     track.appendChild(bead);
   });
 
-  // Draw the opening beads and hanging crucifix.
   const activeTailIndex = tailPositions.findIndex(item=>item.id===activeId);
 
   tailPositions.forEach((pos,i) => {
