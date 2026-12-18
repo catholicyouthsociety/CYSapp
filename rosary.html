@@ -335,13 +335,6 @@ section { margin-top:28px; }
   border:2px solid rgba(255,250,240,.75);
   box-shadow:0 3px 9px rgba(0,0,0,.4);
   transform:translate(-50%,-50%);
-  transition:
-    left .35s ease,
-    top .35s ease,
-    background .3s ease,
-    box-shadow .3s ease,
-    opacity .3s ease,
-    transform .3s ease;
 }
 
 .bead.large {
@@ -361,20 +354,20 @@ section { margin-top:28px; }
   opacity:.58;
 }
 
-/* CRUCIFIX */
+/* SEPARATE CRUCIFIX */
 
-.bead.cross-wrap {
+.rosary-cross {
+  position:absolute;
+  left:50%;
+  top:97%;
   width:25px;
   height:43px;
-  background:none;
-  border:0;
-  box-shadow:none;
-  border-radius:0;
   transform:translate(-50%,-50%);
+  z-index:4;
 }
 
-.bead.cross-wrap:before,
-.bead.cross-wrap:after {
+.rosary-cross:before,
+.rosary-cross:after {
   content:"";
   position:absolute;
   background:var(--gold);
@@ -382,14 +375,14 @@ section { margin-top:28px; }
   box-shadow:0 2px 8px rgba(0,0,0,.3);
 }
 
-.bead.cross-wrap:before {
+.rosary-cross:before {
   width:5px;
   height:40px;
   left:10px;
   top:1px;
 }
 
-.bead.cross-wrap:after {
+.rosary-cross:after {
   height:5px;
   width:25px;
   left:0;
@@ -400,8 +393,6 @@ section { margin-top:28px; }
 
 .prayer-content {
   min-width:0;
-  opacity:1;
-  transform:translateY(0);
 }
 
 .step-meta {
@@ -433,7 +424,6 @@ section { margin-top:28px; }
   width:0;
   background:linear-gradient(90deg,var(--gold),var(--gold-light));
   border-radius:99px;
-  transition:width .35s ease;
 }
 
 .prayer-content h3 {
@@ -885,7 +875,6 @@ add("close");
 add("done");
 
 let current = 0;
-let isTransitioning = false;
 
 const el = id => document.getElementById(id);
 
@@ -989,8 +978,7 @@ function renderBeads(step) {
     {id:"opening-father",label:"Opening Our Father",type:"large",x:50,y:76},
     {id:"opening-hail1",label:"Opening Hail Mary 1",type:"small",x:50,y:82},
     {id:"opening-hail2",label:"Opening Hail Mary 2",type:"small",x:50,y:87},
-    {id:"opening-hail3",label:"Opening Hail Mary 3",type:"small",x:50,y:91},
-    {id:"cross",label:"Crucifix",type:"cross",x:50,y:97}
+    {id:"opening-hail3",label:"Opening Hail Mary 3",type:"small",x:50,y:91}
   ];
 
   positions.forEach((pos,i) => {
@@ -999,15 +987,13 @@ function renderBeads(step) {
     pos.y = 38 + Math.sin(angle) * 30;
   });
 
-  let activeId = "cross";
+  let activeId = "opening-hail3";
 
   if(current===2) {
     activeId = "opening-father";
   } else if(current>=3 && current<=5) {
     activeId = `opening-hail${current-2}`;
-  } else if(current===6) {
-    activeId = "opening-hail3";
-  } else if(step.decade!==undefined) {
+  } else if(current>6 && step.decade!==undefined) {
     if(step.key==="announce" || step.key==="decadeFather") {
       activeId = `d${step.decade}-large`;
     } else if(step.key==="decadeHail") {
@@ -1052,7 +1038,6 @@ function renderBeads(step) {
 
     bead.className = "bead " +
       (pos.type==="large" ? "large " : "") +
-      (pos.type==="cross" ? "cross-wrap " : "") +
       (activeTailIndex>i ? "done " : "") +
       (pos.id===activeId ? "current" : "");
 
@@ -1063,34 +1048,28 @@ function renderBeads(step) {
 
     track.appendChild(bead);
   });
+
+  // The crucifix is separate from the beads.
+  const cross = document.createElement("div");
+  cross.className = "rosary-cross";
+  cross.setAttribute("role","img");
+  cross.setAttribute("aria-label","Rosary crucifix");
+  track.appendChild(cross);
 }
 
 /* =========================================
-   FIXED PRAYER NAVIGATION
+   PRAYER NAVIGATION
 ========================================= */
 
 function changePrayer(direction) {
 
-  if(isTransitioning) return;
-
-  isTransitioning = true;
-
-  // Update the current prayer immediately.
-  // No fading or hiding the prayer text during the update.
   if(direction==="next") {
     current = current===steps.length-1 ? 0 : current+1;
   } else {
     current = Math.max(0,current-1);
   }
 
-  // Render the new prayer and bead position together.
   render();
-
-  // Briefly prevent rapid repeated clicks.
-  // This does not hide or fade the prayer content.
-  window.setTimeout(() => {
-    isTransitioning = false;
-  },180);
 }
 
 el("nextButton").addEventListener("click",()=>{
