@@ -278,77 +278,94 @@ section { margin-top:28px; }
 
 .rosary-layout {
   display:grid;
-  grid-template-columns:minmax(190px,.8fr) minmax(0,1.2fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
   gap:24px;
   align-items:center;
 }
 
 .bead-stage {
-  min-height:420px;
+  width:100%;
+  max-width:390px;
+  aspect-ratio:1 / 1.12;
+  min-height:0;
+  margin:0 auto;
   border-radius:21px;
   background:rgba(0,0,0,.14);
   border:1px solid rgba(255,255,255,.07);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:22px;
   position:relative;
   overflow:hidden;
 }
 
 .bead-track {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:9px;
-  position:relative;
-  padding:8px 0;
+  position:absolute;
+  inset:0;
 }
 
+/* Circular rosary string */
 .bead-track:before {
   content:"";
   position:absolute;
-  top:18px;
-  bottom:18px;
+  width:78%;
+  height:66%;
+  left:11%;
+  top:5%;
+  border:2px solid rgba(215,182,109,.42);
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(215,182,109,.06),inset 0 0 18px rgba(215,182,109,.035);
+  z-index:0;
+}
+
+/* String connecting the loop to the crucifix */
+.rosary-tail-string {
+  position:absolute;
+  left:50%;
+  top:70%;
+  height:20%;
   width:2px;
-  background:linear-gradient(var(--gold),rgba(215,182,109,.22));
+  transform:translateX(-50%);
+  background:linear-gradient(rgba(215,182,109,.5),rgba(215,182,109,.25));
   z-index:0;
 }
 
 .bead {
-  position:relative;
+  position:absolute;
   z-index:1;
-  width:14px;
-  height:14px;
+  width:clamp(9px,2.8vw,14px);
+  height:clamp(9px,2.8vw,14px);
   border-radius:50%;
   background:linear-gradient(145deg,#fff0c5,#a98642);
   border:2px solid rgba(255,250,240,.75);
   box-shadow:0 3px 9px rgba(0,0,0,.4);
-  transition:.25s;
+  transform:translate(-50%,-50%);
+  transition:background .25s,box-shadow .25s,opacity .25s;
 }
 
 .bead.large {
-  width:24px;
-  height:24px;
+  width:clamp(17px,4.8vw,23px);
+  height:clamp(17px,4.8vw,23px);
+  background:linear-gradient(145deg,#fff4d4,#bd984e);
 }
 
 .bead.current {
-  transform:scale(1.5);
-  box-shadow:0 0 0 6px rgba(215,182,109,.18),0 0 18px rgba(241,217,155,.8);
+  transform:translate(-50%,-50%) scale(1.45);
+  box-shadow:0 0 0 5px rgba(215,182,109,.2),0 0 18px rgba(241,217,155,.85);
+  z-index:3;
 }
 
 .bead.done {
   background:var(--gold-light);
-  opacity:.55;
+  opacity:.58;
 }
 
+/* Crucifix */
 .bead.cross-wrap {
-  width:30px;
-  height:52px;
+  width:25px;
+  height:43px;
   background:none;
   border:0;
   box-shadow:none;
   border-radius:0;
+  transform:translate(-50%,-50%);
 }
 
 .bead.cross-wrap:before,
@@ -357,20 +374,21 @@ section { margin-top:28px; }
   position:absolute;
   background:var(--gold);
   border-radius:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
 }
 
 .bead.cross-wrap:before {
   width:5px;
-  height:47px;
-  left:13px;
-  top:2px;
+  height:40px;
+  left:10px;
+  top:1px;
 }
 
 .bead.cross-wrap:after {
   height:5px;
-  width:29px;
-  left:1px;
-  top:14px;
+  width:25px;
+  left:0;
+  top:12px;
 }
 
 .prayer-content { min-width:0; }
@@ -558,22 +576,17 @@ footer strong { color:rgba(241,217,155,.65); }
 @media(max-width:700px) {
   .hero { padding-top:28px; }
   .hero-inner { padding:27px 23px; }
-  .rosary-layout { grid-template-columns:1fr; gap:16px; }
-  .bead-stage { min-height:190px; }
-  .bead-track {
-    flex-direction:row;
-    gap:8px;
-    padding:10px 8px;
+
+  .rosary-layout {
+    grid-template-columns:1fr;
+    gap:20px;
   }
-  .bead-track:before {
-    top:50%;
-    bottom:auto;
-    left:15px;
-    right:15px;
-    width:auto;
-    height:2px;
+
+  .bead-stage {
+    width:min(100%,360px);
+    aspect-ratio:1 / 1.12;
   }
-  .bead.cross-wrap { flex:0 0 30px; }
+
   .prayer-content h3 { font-size:23px; }
 }
 
@@ -581,10 +594,17 @@ footer strong { color:rgba(241,217,155,.65); }
   .container { width:calc(100% - 24px); }
   header { padding-left:12px; padding-right:12px; }
   .brand-text span { display:none; }
-  .mystery-card,.prayer-card,.rosary-card { padding:19px; }
+
+  .mystery-card,
+  .prayer-card,
+  .rosary-card {
+    padding:19px;
+  }
+
   .hero-inner { padding:26px 20px; }
   h1 { font-size:43px; letter-spacing:-2.5px; }
   .prayer-text { font-size:14px; }
+
   .controls { flex-direction:column; }
   .controls button { width:100%; }
 }
@@ -979,85 +999,122 @@ function render() {
 }
 
 /* =========================================
-   ROSARY BEAD VISUALIZATION
+   CIRCULAR ROSARY BEAD VISUALIZATION
 ========================================= */
 
 function renderBeads(step) {
+  const track = el("beadTrack");
+  track.innerHTML = "";
 
- const track = el("beadTrack");
- track.innerHTML = "";
+  const positions = [];
 
- const positions = [];
+  // Five decades: one large bead followed by ten small beads.
+  for(let d=0; d<5; d++) {
+    positions.push({
+      id:`d${d}-large`,
+      label:`${d+1}${["st","nd","rd","th","th"][d]} decade · Our Father`,
+      type:"large",
+      decade:d,
+      bead:0
+    });
 
- positions.push({label:"Cross",type:"cross"});
- positions.push({label:"Creed",type:"large"});
- positions.push({label:"Our Father",type:"large"});
-
- for(let i=0;i<3;i++) {
-  positions.push({label:"Hail Mary",type:"small"});
- }
-
- positions.push({label:"Glory Be",type:"small"});
-
- for(let d=0;d<5;d++) {
-  positions.push({label:"Our Father",type:"large"});
-
-  for(let b=0;b<10;b++) {
-   positions.push({label:"Hail Mary",type:"small"});
+    for(let b=1; b<=10; b++) {
+      positions.push({
+        id:`d${d}-bead${b}`,
+        label:`${d+1}${["st","nd","rd","th","th"][d]} decade · Hail Mary ${b}`,
+        type:"small",
+        decade:d,
+        bead:b
+      });
+    }
   }
 
-  positions.push({label:"Glory Be",type:"small"});
- }
+  // Opening prayers form the short strand below the circular loop.
+  const tail = document.createElement("div");
+  tail.className = "rosary-tail-string";
+  track.appendChild(tail);
 
- let active = -1;
+  const tailPositions = [
+    {id:"opening-father",label:"Opening Our Father",type:"large",x:50,y:76},
+    {id:"opening-hail1",label:"Opening Hail Mary 1",type:"small",x:50,y:82},
+    {id:"opening-hail2",label:"Opening Hail Mary 2",type:"small",x:50,y:87},
+    {id:"opening-hail3",label:"Opening Hail Mary 3",type:"small",x:50,y:92},
+    {id:"cross",label:"Crucifix",type:"cross",x:50,y:93}
+  ];
 
- if(current===0) active=0;
- else if(current===1) active=1;
- else if(current===2) active=2;
- else if(current>=3 && current<=5) active=2+(current-2);
- else if(current===6) active=6;
- else {
+  // Arrange all 55 decade beads around an oval loop.
+  positions.forEach((pos,i) => {
+    const angle = (-90 + (i / positions.length) * 360) * Math.PI / 180;
+    pos.x = 50 + Math.cos(angle) * 37;
+    pos.y = 38 + Math.sin(angle) * 30;
+  });
 
-  for(let d=0;d<5;d++) {
+  let activeId = "cross";
 
-   const decadeStart = 7+d*14;
-
-   if(step.decade===d) {
-
+  if(current===2) {
+    activeId = "opening-father";
+  } else if(current>=3 && current<=5) {
+    activeId = `opening-hail${current-2}`;
+  } else if(current===6) {
+    activeId = "opening-hail3";
+  } else if(step.decade!==undefined) {
     if(step.key==="announce" || step.key==="decadeFather") {
-     active=decadeStart;
+      activeId = `d${step.decade}-large`;
+    } else if(step.key==="decadeHail") {
+      activeId = `d${step.decade}-bead${step.bead}`;
+    } else {
+      activeId = `d${step.decade}-bead10`;
     }
-    else if(step.key==="decadeHail") {
-     active=decadeStart+step.bead;
-    }
-    else {
-     active=decadeStart+11;
-    }
-
-    break;
-   }
+  } else if(current>6) {
+    activeId = "d4-bead10";
   }
 
-  if(active<0) active=positions.length-1;
- }
+  let activeOrder = -1;
 
- positions.forEach((pos,i)=>{
+  if(activeId.startsWith("d")) {
+    const match = activeId.match(/^d(\d+)-(?:large|bead(\d+))$/);
+    if(match) {
+      activeOrder = Number(match[1])*11 + (match[2] ? Number(match[2]) : 0);
+    }
+  }
 
-  const b = document.createElement("div");
+  // Draw the circular decade beads.
+  positions.forEach(pos => {
+    const bead = document.createElement("div");
+    const order = pos.decade*11 + pos.bead;
 
-  b.className =
-   "bead " +
-   (pos.type==="large"?"large ":"") +
-   (pos.type==="cross"?"cross-wrap ":"") +
-   (i<active?"done ":"") +
-   (i===active?"current":"");
+    bead.className = "bead " +
+      (pos.type==="large" ? "large " : "") +
+      (order<activeOrder ? "done " : "") +
+      (pos.id===activeId ? "current" : "");
 
-  b.title=pos.label;
+    bead.style.left = `${pos.x}%`;
+    bead.style.top = `${pos.y}%`;
+    bead.title = pos.label;
+    bead.setAttribute("aria-label",pos.label);
 
-  track.appendChild(b);
+    track.appendChild(bead);
+  });
 
- });
+  // Draw the opening beads and hanging crucifix.
+  const activeTailIndex = tailPositions.findIndex(item=>item.id===activeId);
 
+  tailPositions.forEach((pos,i) => {
+    const bead = document.createElement("div");
+
+    bead.className = "bead " +
+      (pos.type==="large" ? "large " : "") +
+      (pos.type==="cross" ? "cross-wrap " : "") +
+      (activeTailIndex>i ? "done " : "") +
+      (pos.id===activeId ? "current" : "");
+
+    bead.style.left = `${pos.x}%`;
+    bead.style.top = `${pos.y}%`;
+    bead.title = pos.label;
+    bead.setAttribute("aria-label",pos.label);
+
+    track.appendChild(bead);
+  });
 }
 
 /* =========================================
