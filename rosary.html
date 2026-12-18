@@ -339,7 +339,13 @@ section { margin-top:28px; }
   border:2px solid rgba(255,250,240,.75);
   box-shadow:0 3px 9px rgba(0,0,0,.4);
   transform:translate(-50%,-50%);
-  transition:background .25s,box-shadow .25s,opacity .25s;
+  transition:
+    left .35s ease,
+    top .35s ease,
+    background .3s ease,
+    box-shadow .3s ease,
+    opacity .3s ease,
+    transform .3s ease;
 }
 
 .bead.large {
@@ -394,7 +400,19 @@ section { margin-top:28px; }
   top:12px;
 }
 
-.prayer-content { min-width:0; }
+/* SMOOTH PRAYER TRANSITIONS */
+
+.prayer-content {
+  min-width:0;
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .22s ease,transform .22s ease;
+}
+
+.prayer-content.transitioning {
+  opacity:0;
+  transform:translateY(8px);
+}
 
 .step-meta {
   display:flex;
@@ -425,7 +443,7 @@ section { margin-top:28px; }
   width:0;
   background:linear-gradient(90deg,var(--gold),var(--gold-light));
   border-radius:99px;
-  transition:width .25s;
+  transition:width .35s ease;
 }
 
 .prayer-content h3 {
@@ -877,6 +895,7 @@ add("close");
 add("done");
 
 let current = 0;
+let isTransitioning = false;
 
 const el = id => document.getElementById(id);
 
@@ -1062,29 +1081,52 @@ function renderBeads(step) {
 }
 
 /* =========================================
-   NAVIGATION
+   SMOOTH NAVIGATION
 ========================================= */
 
+function changePrayer(direction) {
+
+ if(isTransitioning) return;
+
+ isTransitioning = true;
+
+ const content = document.querySelector(".prayer-content");
+
+ content.classList.add("transitioning");
+
+ setTimeout(() => {
+
+  if(direction==="next") {
+   current = current===steps.length-1 ? 0 : current+1;
+  } else {
+   current = Math.max(0,current-1);
+  }
+
+  render();
+
+  requestAnimationFrame(() => {
+   requestAnimationFrame(() => {
+
+    content.classList.remove("transitioning");
+
+    setTimeout(() => {
+     isTransitioning = false;
+    },250);
+
+   });
+  });
+
+ },220);
+}
+
 el("nextButton").addEventListener("click",()=>{
-
- if(current===steps.length-1) {
-  current=0;
- } else {
-  current++;
- }
-
- render();
-
+ changePrayer("next");
 });
 
 el("backButton").addEventListener("click",()=>{
-
  if(current>0) {
-  current--;
+  changePrayer("back");
  }
-
- render();
-
 });
 
 render();
